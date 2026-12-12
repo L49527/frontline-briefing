@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+AI-ROLLOVER-CONTRACT v3.1 (Single-File Data-Driven PWA Edition | 單檔資料驅動 PWA 版)
+================================================================================
+RULES FOR AUTOMATED SCHEDULING AI (ChatGPT Tasks / Antigravity / Claude / Codex):
+
+[Rule 0: Shell Lock / 外殼鎖定]
+- Keep this entire contract comment, head (including PWA meta tags, manifest link,
+  apple-touch-icon, and inline SVG favicon), style, header, nav.site-nav, main,
+  footer, and script#frontline-renderer VERBATIM.
+- Do NOT hand-write article HTML, market cards, impact bars, or archive HTML.
+- Do NOT add duplicate :root blocks, inline style="..." attributes, raw hex colors,
+  or colored emojis anywhere in the document.
+
+[Rule 1: Single-Slot Update / 單槽更新]
+- To publish a new edition, ONLY update:
+  1) title tag with the new edition date
+  2) JSON inside SLOT:FRONTLINE_DATA_START ... SLOT:FRONTLINE_DATA_END
+- script#frontline-renderer builds every DOM section, computes all impact metrics,
+  selects .lead-grid / .single-grid / .duo-grid / .news-grid, enforces ASCII
+  data-score, and runs live Auto-QA checks in #audit.
+
+[Rule 2: Pre-Run State Read / 開工前必讀排程狀態]
+- Read `watchlist`: prioritize items with `status === "active"` and
+  `check_after_date <= today` for follow-up verification.
+- Read `dedup_index` (previous 48h) + current `articles` (past 24h) to avoid
+  re-reporting stories without verifiable new developments.
+- Read `run_metadata.previous_cutoff_at` to anchor the new 24h primary window.
+
+[Rule 3: 3-Tier Daily Rollover / 三層跨日封存四步驟]
+1) Move yesterday's edition into `archives[0]` (`archive_mode: "full"`, zero emojis).
+2) Enforce `rollover_policy`: `max_full_archives: 1` (yesterday stays `"full"`),
+   `max_digest_archives: 6` (demote days 2..7 to `archive_mode: "digest"`, keeping
+   100% of titles, categories, scores, market data, audit notes, and all `sources[]`
+   URLs while dropping old `fact`/`analysis`/`watch` prose); move entries beyond 7
+   days into `archive_index.rows`.
+3) Roll `recent_7d_trends` (7 calendar days; missing days `missing: true`, `counts: null`).
+4) Refresh `run_metadata`, `watchlist` (relational via `article_id`), and `dedup_index`
+   (previous 48h `date`, `event_id`, `title`).
+
+[Rule 4: Schema & Data Hygiene / 型別與查核紀律]
+- `impact_score`: JSON integer -2, -1, 0, 1, 2, or null (when UNCERTAIN / N/A).
+- `impact_direction`: strictly "POSITIVE" | "NEGATIVE" | "NEUTRAL" | "UNCERTAIN".
+- Never alter, fabricate, or drop verified source URLs in `sources[]`.
+================================================================================
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14191a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="前線早報">
+  <meta name="application-name" content="前線早報">
+  <title>前線早報｜2026 年 12 月 12 日</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23faf7f0'/%3E%3Cpath d='M16 20l16 3 16-3v20l-16 2-16-2V20z' fill='none' stroke='%23192528' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M32 23v19M20 26h8M20 31h8M36 26h8M36 31h8' stroke='%23192528' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M14 48h36M21 48a11 11 0 0 1 22 0' fill='none' stroke='%23192528' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M19 38l8-6 6 2 14-14' fill='none' stroke='%23145d5b' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='19' r='2.8' fill='%23145d5b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--paper:#faf7f0;--paper-tint:#edf0e7;--paper-soft:#f2efe6;--ink:#192528;--ink-s:#11191b;--muted:#465558;--rule:#c9cbc0;--rule-s:#192528;--accent:#145d5b;--link:#12565e;--focus:#9a5518;--pos:#226143;--neg:#923b2b;--neu:#4d5659;--unc:#66665e;--unc-b:#c7c5bd;--fact:#1d497f;--watch:#6a4077;--c-bg:#eceae2;--c-fg:#2b3436;--l0-bg:#8e3939;--l0-fg:#fff;--l1-bg:#f1cece;--l1-fg:#5f2121;--l2-bg:#e1e1da;--l2-fg:#24292b;--l3-bg:#cde0d1;--l3-fg:#1d412d;--l4-bg:#226143;--l4-fg:#fff;--nav:rgba(250,247,240,.92);--p-bg:#f0eee6;--p-bd:#c5c7bc;--p-hv:#e3e7dc;--serif:"Noto Serif TC","Songti TC",Georgia,serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14191a;--paper-tint:#1d2526;--paper-soft:#1a2122;--ink:#e8e6df;--ink-s:#f6f4ee;--muted:#aeb8ba;--rule:#344042;--rule-s:#c8cec8;--accent:#5ec2ba;--link:#73d0c9;--focus:#f0a85a;--pos:#63c795;--neg:#f08a7b;--neu:#b4bec0;--unc:#b8b6ad;--unc-b:#4f5452;--fact:#7db4f0;--watch:#cca0dc;--c-bg:#242c2e;--c-fg:#d6dcde;--l0-bg:#a33f3f;--l1-bg:#542829;--l1-fg:#f8d2d2;--l2-bg:#32393b;--l2-fg:#e7ecee;--l3-bg:#224632;--l3-fg:#d0eed9;--l4-bg:#256e4c;--nav:rgba(20,25,26,.92);--p-bg:#21292b;--p-bd:#3a4648;--p-hv:#2a3436}}
+:root[data-theme="dark"]{--paper:#14191a;--paper-tint:#1d2526;--paper-soft:#1a2122;--ink:#e8e6df;--ink-s:#f6f4ee;--muted:#aeb8ba;--rule:#344042;--rule-s:#c8cec8;--accent:#5ec2ba;--link:#73d0c9;--focus:#f0a85a;--pos:#63c795;--neg:#f08a7b;--neu:#b4bec0;--unc:#b8b6ad;--unc-b:#4f5452;--fact:#7db4f0;--watch:#cca0dc;--c-bg:#242c2e;--c-fg:#d6dcde;--l0-bg:#a33f3f;--l1-bg:#542829;--l1-fg:#f8d2d2;--l2-bg:#32393b;--l2-fg:#e7ecee;--l3-bg:#224632;--l3-fg:#d0eed9;--l4-bg:#256e4c;--nav:rgba(20,25,26,.92);--p-bg:#21292b;--p-bd:#3a4648;--p-hv:#2a3436}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;transition:background-color 180ms ease,color 180ms ease}
+a{color:var(--link);text-underline-offset:.22em;transition:color 180ms ease,background-color 180ms ease,border-color 180ms ease}
+button{font-family:inherit;cursor:pointer;transition:color 180ms ease,background-color 180ms ease,border-color 180ms ease}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;background:var(--ink-s);color:var(--paper);padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:16px}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{padding-top:max(22px,env(safe-area-inset-top))}
+.edition{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-top:4px solid var(--accent);padding-top:12px;color:var(--muted);font-size:.84rem}
+.edition-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pwa-only{display:none}
+@media(display-mode:standalone){.pwa-only{display:inline-flex}}
+:root.is-standalone .pwa-only{display:inline-flex}
+.btn-ghost,.back-top,.filter-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 13px;border:1px solid var(--p-bd);border-radius:999px;background:var(--p-bg);color:var(--ink);font-size:.82rem;font-weight:700;text-decoration:none}
+.btn-ghost:hover,.back-top:hover,.filter-pill:hover{background:var(--p-hv);border-color:var(--accent)}
+.btn-ghost svg,.back-top svg{width:16px;height:16px;flex-shrink:0}
+.masthead{display:flex;align-items:center;gap:24px;margin:18px 0 10px}
+.masthead h1{font-family:var(--serif);font-size:clamp(2.8rem,6.8vw,5rem);letter-spacing:.055em;margin:0;line-height:1.08;color:var(--ink-s)}
+.masthead p{border-left:1px solid var(--rule);padding-left:22px;margin:0;line-height:1.5;font-weight:700;color:var(--accent)}
+.edition-sub{font-size:.74rem;letter-spacing:.1em;font-weight:800;margin:0 0 12px;color:var(--accent)}
+.edition-sub span{font-weight:500;letter-spacing:.02em;color:var(--muted)}
+.site-nav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--rule);margin-bottom:18px}
+.site-nav-inner{display:flex;flex-wrap:wrap;gap:4px 18px;padding:4px 0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
+.site-nav a:hover{color:var(--accent);text-decoration:underline}
+section[id],details[id]{scroll-margin-top:72px}
+.market{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--paper-tint);border-block:1px solid var(--rule);padding:12px 0;gap:8px 0}
+.quote{padding:0 16px;border-left:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;column-gap:7px;align-items:baseline;font-size:.9rem;font-variant-numeric:tabular-nums}
+.quote:first-child{border-left:0}.quote span:first-child{grid-column:1/-1;font-size:.78rem;color:var(--muted)}.quote b{font-size:clamp(.95rem,1.6vw,1.2rem);color:var(--ink-s)}
+.quote .up{color:var(--pos);font-weight:700}.quote .down{color:var(--neg);font-weight:700}.quote .pending{color:var(--muted);font-weight:700}
+.meta{font-size:.83rem;color:var(--muted);margin:10px 0 20px}.edition-note{border-bottom:1px solid var(--rule);padding:10px 0 14px;margin:0 0 18px}.market-context{border-top:1px solid var(--rule);padding:14px 0}
+.section-title{font-size:1.05rem;color:var(--accent);font-weight:800;margin:0 0 10px}
+.impact-desk{border-top:2px solid var(--rule-s);border-bottom:1px solid var(--rule);padding:18px 0;margin:12px 0 28px}
+.data-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.data-heading h2,.trend-desk h2{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:5px 0 15px;color:var(--ink-s)}
+.data-kicker{font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--muted)}.sample-count{font-size:.85rem;color:var(--muted);white-space:nowrap;margin-bottom:15px}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px}
+.impact-metric{display:flex;flex-direction:column;padding:0 14px;border-left:1px solid var(--rule)}.impact-metric:first-child{border-left:0;padding-left:0}
+.impact-metric span{font-size:.69rem;font-weight:800;letter-spacing:.06em}.impact-metric strong{font-family:Georgia,serif;font-size:2.5rem;line-height:1.2;font-variant-numeric:tabular-nums}.impact-metric small{font-size:.8rem;color:var(--muted)}
+.positive{--dir:var(--pos)}.negative{--dir:var(--neg)}.neutral{--dir:var(--neu)}.unknown{--dir:var(--unc)}
+.impact-metric,.impact-label{color:var(--dir)}
+.dist-bar{display:flex;gap:2px;min-width:0;height:24px;overflow:hidden;border-radius:3px}.dist-bar.overall{height:16px;margin-bottom:16px}
+.segment{background:var(--dir);color:#fff;display:flex;align-items:center;justify-content:center;font:700 .74rem var(--sans);min-width:0}
+.segment.unknown{background:var(--unc-b);color:var(--ink-s);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.32) 5px 7px)}.overall .segment{font-size:0}
+.distribution-row,.trend-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:.83rem}
+.trend-row{grid-template-columns:128px minmax(0,1fr) 52px}.trend-row small{text-align:right;color:var(--muted);font-size:.76rem}
+.direction-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;font-size:.78rem;color:var(--muted)}
+.direction-legend span{display:inline-flex;align-items:center;gap:6px}.direction-legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.data-note{font-size:.8rem;color:var(--muted);margin:8px 0}
+.scale-method{border-top:1px solid var(--rule);margin:14px 0 0;padding:10px 0 0}.scale-method summary{font-size:.85rem}.scale-method p{font-size:.8rem;margin:8px 0}
+.scale-key{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.scale-key span{flex:1;min-width:105px;text-align:center;padding:5px 8px;font-size:.79rem;font-weight:700;border-radius:2px}
+.level-0{background:var(--l0-bg);color:var(--l0-fg)}.level-1{background:var(--l1-bg);color:var(--l1-fg)}.level-2{background:var(--l2-bg);color:var(--l2-fg)}.level-3{background:var(--l3-bg);color:var(--l3-fg)}.level-4{background:var(--l4-bg);color:var(--l4-fg)}
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.filter-label{font-size:.82rem;font-weight:700;color:var(--muted);margin-right:4px}
+.filter-pill[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .filter-pill[aria-pressed="true"]{color:#0e1616}
+.filter-status{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.lead-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;border-top:2px solid var(--rule-s);border-bottom:1px solid var(--rule)}
+.lead-grid .story:first-child{grid-row:span 2;padding:24px 28px 24px 0;border-right:1px solid var(--rule)}
+.lead-grid .story:not(:first-child){padding:20px 0 20px 24px}.lead-grid .story:nth-child(n+3){border-top:1px solid var(--rule)}
+.single-grid{display:grid;grid-template-columns:minmax(0,1fr)}.duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.single-grid .story,.duo-grid .story,.news-grid .story{border-top:1px solid var(--rule);padding:16px 0 14px}.single-grid .story{max-width:74ch}
+.story.is-hidden{display:none}.kicker{color:var(--accent);font-weight:800;font-size:.79rem;letter-spacing:.02em}.kicker span,.date{color:var(--muted);font-weight:500}
+.story h3,.desk h2{font-family:var(--serif);line-height:1.26;margin:6px 0;font-weight:800;color:var(--ink-s)}
+.story h3{font-size:1.28rem}.lead-grid .story h3{font-size:1.52rem}.story p{margin:10px 0;font-size:.93rem}.story .date,.story .sources{font-size:.8rem}
+.story p b{margin-right:.35em}.fact b{color:var(--fact)}.watch b{color:var(--watch)}.story .analysis b{color:var(--dir)}.story .analysis{border-left:2px solid var(--dir);padding-left:10px}
+.lead-grid .story:first-child .fact{font-size:1.03rem;max-width:42em}
+.impact-line{margin:10px 0 8px;border-block:1px solid var(--rule);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,160px);gap:6px 10px;align-items:center}
+.impact-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}.impact-en{font-weight:900;font-size:.69rem;letter-spacing:.07em;border-bottom:2px solid var(--dir)}.impact-zh{font-size:.8rem;font-weight:700}
+.mini-scale{display:flex;align-items:center;gap:3px;min-width:0}
+.scale-cell{flex:1;min-width:0;text-align:center;font-size:.75rem;font-weight:600;line-height:1.75;background:var(--c-bg);color:var(--c-fg);border-bottom:3px solid transparent;border-radius:2px}
+.scale-cell.level-0:not(.selected){border-bottom-color:var(--l0-bg)}.scale-cell.level-1:not(.selected){border-bottom-color:var(--l1-bg)}.scale-cell.level-2:not(.selected){border-bottom-color:var(--l2-bg)}.scale-cell.level-3:not(.selected){border-bottom-color:var(--l3-bg)}.scale-cell.level-4:not(.selected){border-bottom-color:var(--l4-bg)}
+.scale-cell.selected{outline:2px solid var(--ink-s);outline-offset:1px;font-weight:900}
+.scale-cell.level-0.selected{background:var(--l0-bg);color:var(--l0-fg)}.scale-cell.level-1.selected{background:var(--l1-bg);color:var(--l1-fg)}.scale-cell.level-2.selected{background:var(--l2-bg);color:var(--l2-fg)}.scale-cell.level-3.selected{background:var(--l3-bg);color:var(--l3-fg)}.scale-cell.level-4.selected{background:var(--l4-bg);color:var(--l4-fg)}
+.no-score{font-size:.72rem;color:var(--muted);border:1px dashed var(--rule);text-align:center;width:100%;padding:2px 4px;border-radius:2px}
+.impact-target{grid-column:1/-1;color:var(--muted);font-size:.76rem}
+.supply-split{background:var(--paper-soft);border-left:2px solid var(--accent);padding:8px 12px;margin:10px 0;font-size:.87rem}.supply-split p{margin:4px 0;font-size:.86rem}
+.sources{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.sources a{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border:1px solid var(--p-bd);border-radius:999px;background:var(--p-bg);text-decoration:none;font-size:.78rem;font-weight:600;overflow-wrap:anywhere}
+.sources a:hover{background:var(--p-hv);border-color:var(--accent)}
+.desk{margin-top:34px;border-top:2px solid var(--rule-s);padding-top:4px}.desk>h2{font-size:1.85rem;margin:14px 0}
+.desk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.watchlist-sub{margin-top:22px;padding-top:14px;border-top:1px dashed var(--rule)}
+.watchlist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.watch-card{background:var(--paper-soft);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:10px 12px;font-size:.84rem}
+.watch-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:.76rem;color:var(--muted)}
+.watch-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-weight:700;font-size:.72rem;background:var(--p-bg);border:1px solid var(--p-bd);color:var(--ink)}
+.watch-badge.due-soon{border-color:var(--neg);color:var(--neg)}.watch-card h4{margin:2px 0 6px;font-size:.92rem;line-height:1.35;color:var(--ink-s)}
+.trend-desk{padding-bottom:10px}.trend-desk h2{margin-top:6px}.missing{border-bottom:1px dashed var(--rule);font-size:.78rem;color:var(--muted);padding:2px 0}
+details{border-top:2px solid var(--rule-s);margin:26px 0 0;padding:12px 0;color:var(--muted);font-size:.9rem}
+summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:.98rem;font-weight:800;color:var(--ink-s);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform 180ms ease;flex-shrink:0;margin-left:4px}
+details[open]>summary::before{transform:rotate(45deg)}details li+li{margin-top:6px}
+.archive{border-top:1px solid var(--rule);margin:8px 0;padding:8px 0}.archive-body{content-visibility:auto;contain-intrinsic-size:auto 480px;padding-top:8px}
+.archive-title{font-family:var(--serif);font-size:1.28rem;margin:10px 0 6px;color:var(--ink-s)}
+.archive-story{border-top:1px solid var(--rule);padding:10px 0}.archive-story h4{font-family:var(--serif);font-size:1.05rem;margin:4px 0 6px;color:var(--ink-s)}.archive-story p{margin:5px 0;font-size:.87rem}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot-pos{background:var(--pos)}.dot-neg{background:var(--neg)}.dot-neu{background:var(--neu)}.dot-unc{background:var(--unc)}.dot-fact{background:var(--fact)}.dot-watch{background:var(--watch)}
+.history-index table{border-collapse:collapse;width:100%;font-size:.88rem;margin-bottom:12px}.history-index td,.history-index th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}.history-index th.num,.history-index td.num{text-align:right}
+.qa-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.qa-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid var(--rule);background:var(--paper-soft);color:var(--ink)}
+.qa-pill.pass{border-color:var(--pos);color:var(--pos)}.qa-pill.warn{border-color:var(--neg);color:var(--neg)}
+footer{border-top:1px solid var(--rule);padding:16px 0 max(28px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:.83rem;color:var(--muted)}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}.masthead{gap:12px}.masthead h1{font-size:2.65rem}.masthead p{padding-left:12px;font-size:.8rem}.site-nav-inner{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:6px 0}.site-nav a{border:1px solid var(--p-bd);border-radius:999px;padding:4px 12px;background:var(--p-bg)}.market{grid-template-columns:1fr}.quote{border-left:0;border-bottom:1px solid var(--rule);padding:6px 12px}.quote:last-child{border-bottom:0}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.impact-metric:nth-child(3){border-left:0;padding-left:0}.impact-metric strong{font-size:2rem}.distribution-row{grid-template-columns:98px minmax(0,1fr);gap:8px}.trend-row{grid-template-columns:96px minmax(0,1fr) 42px;gap:6px}.lead-grid,.duo-grid,.news-grid{display:block}.lead-grid .story:first-child{border-right:0;padding:18px 0}.lead-grid .story:not(:first-child){padding:16px 0}.lead-grid .story:nth-child(2){border-top:1px solid var(--rule)}.impact-line{grid-template-columns:1fr 140px}.sources a{min-height:44px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:#fff;color:#111}.site-nav,.filter-bar,#theme-toggle,#toggle-archives,footer{display:none!important}.wrap{width:100%}.story{break-inside:avoid}.segment,.scale-cell,.scale-key span,.status-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="wrap">
+    <div class="edition">
+      <time id="edition-time" datetime="2026-12-11">2026 年 12 月 11 日　星期五</time>
+      <div class="edition-actions">
+        <span id="edition-cutoff">台北 14:00 查核截止（UTC+8）</span>
+        <button id="pwa-reload" class="btn-ghost pwa-only" type="button" aria-label="重新載入最新早報">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+          <span>更新最新一期</span>
+        </button>
+        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="切換淺色或深色主題">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <span id="theme-label">切換護眼深色</span>
+        </button>
+      </div>
+    </div>
+    <div class="masthead">
+      <h1>前線早報</h1>
+      <p>全球 AI 產經<br>與國際政治</p>
+    </div>
+    <p class="edition-sub">DATA JOURNALISM EDITION ／ 3.1 · 單檔資料驅動 PWA<span>｜IMF 2026.10 WEO 前十大經濟體聚焦</span></p>
+  </header>
+
+  <nav class="site-nav" aria-label="版面導覽">
+    <div class="wrap site-nav-inner">
+      <a href="#highlights">今日焦點</a>
+      <a href="#impact">影響量表</a>
+      <a href="#ai">AI 產經</a>
+      <a href="#politics">國際政治</a>
+      <a href="#tracking">事件追蹤</a>
+      <a href="#trend">歷史趨勢</a>
+      <a href="#history">歷史早報</a>
+      <a href="#audit">查核短記</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main-content">
+    <noscript><p class="meta">本檔採用 v3.0 單檔資料驅動架構，請啟用 JavaScript 以渲染當期早報內容，或直接檢視內嵌之 <code>#frontline-data</code> JSON。</p></noscript>
+    <section id="market-section" aria-labelledby="market-heading"><h2 id="market-heading" class="visually-hidden">主要股市收盤行情與市場背景</h2></section>
+    <p id="edition-note" class="meta edition-note"></p>
+    <section id="impact" class="impact-desk"></section>
+    <section id="filter-section"></section>
+    <section id="highlights"></section>
+    <section id="ai" class="desk"></section>
+    <section id="politics" class="desk"></section>
+    <section id="tracking" class="desk"></section>
+    <section id="trend" class="desk trend-desk"></section>
+    <section id="history" class="desk"></section>
+    <details id="audit" open></details>
+  </main>
+
+  <footer class="wrap">
+    <span id="footer-label">前線早報 · 2026.12.11｜Data Journalism 3.0 單檔資料驅動版</span>
+    <a class="back-top" href="#top"><span>回到頂端</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></a>
+  </footer>
+
+<!-- SLOT:FRONTLINE_DATA_START -->
+<script id="frontline-data" type="application/json">
+{
+  "schema_version": 3,
+  "issue_id": "frontline-2026-12-12",
+  "edition_date": "2026-12-12",
+  "cutoff_at": "2026-12-12T08:00:00+08:00",
+  "run_metadata": {
+    "edition_version": "3.1",
+    "scheduled_slot": "08:00+08:00",
+    "previous_issue_id": "frontline-2026-12-11",
+    "previous_cutoff_at": "2026-12-11T14:00:00+08:00",
+    "window_gap_hours": 18.0,
+    "rollover_policy": {
+      "max_full_archives": 1,
+      "max_digest_archives": 6,
+      "older_archives_mode": "index_only"
+    }
+  },
+  "coverage_window": {
+    "timezone": "Asia/Taipei (UTC+8)",
+    "primary_24h_start": "2026-12-11T08:00:00+08:00",
+    "primary_24h_end": "2026-12-12T08:00:00+08:00",
+    "supplement_72h_start": "2026-12-09T08:00:00+08:00",
+    "note": "銜接前一期截止點（12/11 14:00），本期 10 則新聞全數落於過去 24 小時主區間（12/11 14:00–12/12 08:00），無須動用 72 小時補充區間。"
+  },
+  "imf_scope": {
+    "weo_version": "IMF World Economic Outlook (WEO), October 2026 — Resilience Under Strain, Urgent Choices",
+    "metric": "2026 年當年度美元名目 GDP（GDP, current prices, US$ billions）前十大個別經濟體",
+    "cross_border_rule": "非前十大經濟體（如台灣、以色列）僅於與前十大經濟體具明確直接供應鏈或元首外交／安全協議關聯時納入並標明關聯國。",
+    "sources": [
+      {
+        "title": "IMF World Economic Outlook, October 2026",
+        "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
+      },
+      {
+        "title": "IMF DataMapper (NGDPD)",
+        "url": "https://www.imf.org/external/datamapper/NGDPD@WEO/OEMDC/ADVEC/WEOWORLD"
+      },
+      {
+        "title": "World at Scale 2026 Nominal GDP Cross-Reference",
+        "url": "https://worldatscale.com/economy/largest-economies-in-the-world-2026/"
+      }
+    ],
+    "top_10_economies": [
+      {
+        "rank": 1,
+        "country_zh": "美國",
+        "country_en": "United States",
+        "gdp_usd_billion": 32642
+      },
+      {
+        "rank": 2,
+        "country_zh": "中國",
+        "country_en": "China",
+        "gdp_usd_billion": 21546
+      },
+      {
+        "rank": 3,
+        "country_zh": "德國",
+        "country_en": "Germany",
+        "gdp_usd_billion": 5471
+      },
+      {
+        "rank": 4,
+        "country_zh": "日本",
+        "country_en": "Japan",
+        "gdp_usd_billion": 4342
+      },
+      {
+        "rank": 5,
+        "country_zh": "英國",
+        "country_en": "United Kingdom",
+        "gdp_usd_billion": 4268
+      },
+      {
+        "rank": 6,
+        "country_zh": "印度",
+        "country_en": "India",
+        "gdp_usd_billion": 4060
+      },
+      {
+        "rank": 7,
+        "country_zh": "法國",
+        "country_en": "France",
+        "gdp_usd_billion": 3554
+      },
+      {
+        "rank": 8,
+        "country_zh": "俄羅斯",
+        "country_en": "Russia",
+        "gdp_usd_billion": 2861
+      },
+      {
+        "rank": 9,
+        "country_zh": "義大利",
+        "country_en": "Italy",
+        "gdp_usd_billion": 2702
+      },
+      {
+        "rank": 10,
+        "country_zh": "巴西",
+        "country_en": "Brazil",
+        "gdp_usd_billion": 2655
+      }
+    ]
+  },
+  "market_closes": [
+    {
+      "index_id": "TAIEX",
+      "name": "台灣加權",
+      "trading_date": "2026-12-11",
+      "close": 36814.39,
+      "close_display": "36,814.39",
+      "change_points": -2065.73,
+      "change_percent": -5.31,
+      "change_display": "−2,065.73（−5.31%，週六休市）",
+      "status": "complete",
+      "sources": [
+        {
+          "title": "工商時報指數行情",
+          "url": "https://www.ctee.com.tw/stock/indices"
+        },
+        {
+          "title": "群益期貨盤後快訊",
+          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26121100510"
+        }
+      ]
+    },
+    {
+      "index_id": "SPX",
+      "name": "標普 500",
+      "trading_date": "2026-12-11",
+      "close": 7066.17,
+      "close_display": "7,066.17",
+      "change_points": 19.6,
+      "change_percent": 0.28,
+      "change_display": "+19.60（+0.28%）",
+      "status": "complete",
+      "sources": [
+        {
+          "title": "美聯社盤後統計",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-33be69a04075b597a0b49321d8698ea1"
+        },
+        {
+          "title": "CEO Economy 收盤數據",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        }
+      ]
+    },
+    {
+      "index_id": "IXIC",
+      "name": "那斯達克綜合",
+      "trading_date": "2026-12-11",
+      "close": 23587.96,
+      "close_display": "23,587.96",
+      "change_points": 253.62,
+      "change_percent": 1.09,
+      "change_display": "+253.62（+1.09%）",
+      "status": "complete",
+      "sources": [
+        {
+          "title": "美聯社盤後統計",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-33be69a04075b597a0b49321d8698ea1"
+        },
+        {
+          "title": "CEO Economy 收盤數據",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        }
+      ]
+    },
+    {
+      "index_id": "DJI",
+      "name": "道瓊工業",
+      "trading_date": "2026-12-11",
+      "close": 48993.88,
+      "close_display": "48,993.88",
+      "change_points": -154.71,
+      "change_percent": -0.31,
+      "change_display": "−154.71（−0.31%）",
+      "status": "complete",
+      "sources": [
+        {
+          "title": "美聯社盤後統計",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-33be69a04075b597a0b49321d8698ea1"
+        },
+        {
+          "title": "CEO Economy 收盤數據",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        }
+      ]
+    },
+    {
+      "index_id": "SOX",
+      "name": "費城半導體",
+      "trading_date": "2026-12-11",
+      "close": 9167.84,
+      "close_display": "9,167.84",
+      "change_points": 372.89,
+      "change_percent": 4.24,
+      "change_display": "+372.89（+4.24%）",
+      "status": "complete",
+      "sources": [
+        {
+          "title": "CEO Economy 收盤數據",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        },
+        {
+          "title": "MLQ.ai 盤後核對",
+          "url": "https://mlq.ai/news/nasdaq-gains-11-as-chips-rebound-but-dow-and-sp-500-lose-3-on-week/"
+        }
+      ]
+    }
+  ],
+  "market_context_uncounted": {
+    "title": "布蘭特原油單日重挫 6.12% 緩解通膨焦慮，費半勁揚 4.24% 止穩惟 AI 新雲端類股續跌",
+    "event_date": "2026-12-11",
+    "time_note": "美東 12/11 16:00 收盤（台北 12/12 05:00）",
+    "fact": "受美國眾院前日通過伊朗戰爭權力決議引發停火預期影響，布蘭特原油 12/11 急跌 6.12% 至每桶 84.66 美元，美債 10 年期殖利率回落 5 個基點至 4.88%，VIX 下滑 11.36% 至 23.25。費城半導體指數反彈 4.24%（博通 +8.72%、美光 +6.62%、輝達 +1.56%），但受 Nscale 融資風波餘波影響，Iren（−12.23%）與 CoreWeave（−7.24%）等新雲端（Neocloud）連二日重挫。",
+    "analysis": "油價急跌與晶片股強彈有助緩和週一（12/14）台股開盤恐慌情緒，但資金明顯向高毛利核心晶片龍頭集中、撤離高槓桿算力租賃商，結構分化加劇。",
+    "watch": "觀察下週一（12/14）台股開盤外資回補力道、油價是否守穩 85 美元下方，以及芝加哥聯準銀行總裁古爾斯比（Austan Goolsbee）點出 AI 晶片成本推升核心通膨後的利率定價。",
+    "sources": [
+      {
+        "title": "美聯社華爾街盤後報導",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-33be69a04075b597a0b49321d8698ea1"
+      },
+      {
+        "title": "MLQ.ai 盤後深度整理",
+        "url": "https://mlq.ai/news/nasdaq-gains-11-as-chips-rebound-but-dow-and-sp-500-lose-3-on-week/"
+      },
+      {
+        "title": "CEO Economy 收盤數據",
+        "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+      }
+    ]
+  },
+  "articles": [
+    {
+      "article_id": "20261212-01",
+      "event_id": "openai-shanghai-supply-chain-subsidiary",
+      "category": "AI 產經",
+      "countries": [
+        "美國",
+        "中國"
+      ],
+      "title": "OpenAI 於上海自貿區設立首家中國大陸子公司，佈局消費級 AI 硬體供應鏈",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "路透 12/11 揭露企業登記資料（24 小時主區間）",
+      "window": "24h",
+      "fact": "路透引述中國企業工商登記紀錄報導，OpenAI 透過新加坡控股實體於上海臨港自貿區設立「奧聯（上海）供應鏈管理有限公司」（Aolian (Shanghai) Supply Chain Management Co., Ltd.），為 OpenAI 首家中國大陸子公司，核心業務鎖定消費級 AI 硬體之供應鏈管理、零組件採購與製造協調。",
+      "evidence_level": "高（工商登記紀錄＋路透等多家外電交叉確認）",
+      "impact_target": "美中消費級 AI 硬體供應鏈及台系 EMS／零組件廠",
+      "impact_direction": "POSITIVE",
+      "impact_score": 1,
+      "impact_reason": "標誌 OpenAI 從純軟體模型正式邁向實體消費裝置量產籌備，為亞洲硬體製造與聲學、光學、電源管理生態帶來新終端品類需求。",
+      "short_term_sentiment": "偏正向；台系組裝代工（EMS）與邊緣 AI 裝置零組件題材獲市場關注，有助修復科技股信心。",
+      "medium_term_orders": "中性待驗證；目前仍處供應鏈建置與產品規格驗證期，實質放量須待首代硬體發表及美中關稅適用條款明確。",
+      "observation_period": "未來 1 至 2 季觀察 OpenAI 硬體產品線發表時程、主要組裝合作夥伴與美方出口管制態度。",
+      "revision_conditions": "若美方以國安理由限制 OpenAI 在陸供應鏈運作，或硬體量產延後至 2028 年，評分下修至 0 或 −1。",
+      "sources": [
+        {
+          "title": "Reuters / StreetInsider",
+          "url": "https://www.streetinsider.com/Reuters/OpenAI+sets+up+first+mainland+China+subsidiary/27464339.html"
+        },
+        {
+          "title": "Quartz 報導",
+          "url": "https://qz.com/openai-first-mainland-china-subsidiary-supply-chain-121126"
+        },
+        {
+          "title": "Unite.AI 供應鏈分析",
+          "url": "https://www.unite.ai/openai-establishes-shanghai-supply-chain-unit-for-consumer-hardware/"
+        }
+      ],
+      "is_highlight": true
+    },
+    {
+      "article_id": "20261212-02",
+      "event_id": "volkswagen-dresden-silicon-saxony-ai-soc-hub",
+      "category": "AI 產經",
+      "countries": [
+        "德國",
+        "台灣"
+      ],
+      "title": "福斯汽車於德國「矽薩克森」設車用 AI 晶片研發中心，緊鄰台積電德勒斯登 ESMC 廠",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "路透 12/11 德國當地發布（24 小時主區間）",
+      "window": "24h",
+      "fact": "路透 12/11 報導，德國福斯汽車（Volkswagen）宣布在德勒斯登「矽薩克森」（Silicon Saxony）設立車用晶片專屬研發中心，自主開發新一代自動駕駛與車載 AI 系統單晶片（SoC）；該據點緊鄰台積電主導之歐洲合資晶圓廠 ESMC（預計 2027 年量產），強化歐洲車廠與先進成熟製程晶圓代工之在地協同。",
+      "evidence_level": "高（企業正式宣布＋路透多管道刊載）",
+      "impact_target": "德國車用半導體自主化與台積電歐洲 ESMC 廠生態系",
+      "impact_direction": "POSITIVE",
+      "impact_score": 1,
+      "impact_reason": "歐洲最大車廠直接於台積電 ESMC 廠區周邊落地 SoC 研發，提高歐洲廠 2027 年投產後的長期產能利用率與車用高階製程黏著度。",
+      "short_term_sentiment": "偏正向；對台積電歐洲廠長線接單能見度具情緒支撐，呼應 12/11 費半強彈。",
+      "medium_term_orders": "中期偏正向但節奏較長；車用晶片認證週期達 2 至 3 年，實質晶圓代工與車規封測營收貢獻落於 2027 下半年至 2029 年。",
+      "observation_period": "未來 2 至 4 季追蹤福斯首顆自研車用 SoC 流片（tape-out）進度與 ESMC 德勒斯登廠設備裝機時程。",
+      "revision_conditions": "若福斯因歐洲電動車銷量承壓而縮減研發資本支出，或將代工轉向歐美競爭晶圓廠，評分下修至 0。",
+      "sources": [
+        {
+          "title": "BNN Bloomberg / Reuters",
+          "url": "https://www.bnnbloomberg.ca/business/company-news/2026/12/11/volkswagen-to-develop-own-automotive-chips-at-silicon-saxony-hub/"
+        },
+        {
+          "title": "CTV News / Reuters",
+          "url": "https://www.ctvnews.ca/business/autos/article/volkswagen-to-develop-own-automotive-chips-at-silicon-saxony-hub/"
+        }
+      ],
+      "is_highlight": true
+    },
+    {
+      "article_id": "20261212-03",
+      "event_id": "anthropic-russell-1000-year-end-reset",
+      "category": "AI 產經",
+      "countries": [
+        "美國"
+      ],
+      "title": "Anthropic 12/11 盤後納入富時羅素 1000 指數，觸發 1988 年來首度年底指數再平衡",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "美東 12/11 16:00 盤後生效調整（24 小時主區間）",
+      "window": "24h",
+      "fact": "富時羅素（FTSE Russell）於美東 12/11 收盤後執行自 1988 年以來首次年度末指數重組（12/14 開盤正式生效，市場估算牽動約 880 億美元被動資金換倉），上市前沿 AI 實驗室 Anthropic（ANT）正式納入 Russell 1000 與 Top 200 指數。Anthropic 股價 12/11 收漲 4.68% 至 121.64 美元。",
+      "evidence_level": "高（那斯達克交易所公告＋市場收盤紀錄交叉確認）",
+      "impact_target": "美股 AI 模型龍頭資本流動性與機構持股基礎",
+      "impact_direction": "POSITIVE",
+      "impact_score": 1,
+      "impact_reason": "納入美國主流大型股指數帶來結構性被動資金配置，提升 AI 模型龍頭之股權融資彈性，部分對沖前日 Nscale 資料中心停工引發的市場疑慮。",
+      "short_term_sentiment": "偏正向；有助穩定市場對前沿 AI 企業資本市場籌資能力的信心，間接緩和台系 AI 伺服器族群賣壓。",
+      "medium_term_orders": "中性；被動指數資金屬次級市場籌碼效應，不直接等同 Anthropic 追加硬體或算力採購訂單。",
+      "observation_period": "未來 1 至 2 週觀察 12/14 生效後股價表現與機構持股變化，並續追 Nscale 西維吉尼亞州廠過橋融資進度。",
+      "revision_conditions": "若再平衡過後股價回吐並伴隨主要雲端建置專案取消，評分回調至 0。",
+      "sources": [
+        {
+          "title": "Nasdaq Trader 官方公告",
+          "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-74"
+        },
+        {
+          "title": "Unite.AI 報導",
+          "url": "https://www.unite.ai/anthropic-set-to-join-russell-1000-in-first-year-end-reset-since-1988/"
+        },
+        {
+          "title": "CEO Economy 收盤數據",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-04",
+      "event_id": "lseg-lipper-global-equity-outflows-ai-fed",
+      "category": "AI 產經",
+      "countries": [
+        "美國"
+      ],
+      "title": "LSEG Lipper：AI 估值與升息擔憂觸發美股基金單週失血 209.2 億美元，科技基金逆勢淨流入 6.3 億",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "路透 12/11 發布 LSEG Lipper 週報（24 小時主區間）",
+      "window": "24h",
+      "fact": "路透 12/11 引述 LSEG Lipper 最新資金流向數據，因投資人擔憂 AI 資本支出回報與聯準會 2027 年續升息，美國股票基金單週淨流出 209.2 億美元，拖累全球股票基金淨流出 73.1 億美元，同期貨幣市場基金湧入 335.6 億美元避險；惟細分產業中科技類股基金逆勢錄得 6.3 億美元淨流入。",
+      "evidence_level": "高（LSEG Lipper 機構統計數據＋路透報導）",
+      "impact_target": "全球科技與 AI 概念股評價倍數及外資風險胃納",
+      "impact_direction": "NEGATIVE",
+      "impact_score": -1,
+      "impact_reason": "廣義美股基金大幅贖回並轉入貨幣市場，顯示高利率環境正收緊風險資產流動性，雖然科技專戶仍有低接買盤，但整體估值修復空間受壓。",
+      "short_term_sentiment": "偏負向；外資風險偏好收縮易放大台股權值半導體與 AI 伺服器族群的籌碼波動。",
+      "medium_term_orders": "中性；金融市場基金流向屬資金面指標，尚未顯示雲端巨頭 2027 年實質資本支出下修。",
+      "observation_period": "未來 2 至 4 週追蹤 LSEG Lipper 連續週資金流向及 10 年期美債殖利率能否回落至 4.75% 以下。",
+      "revision_conditions": "若美股股票基金連續兩週轉為淨流入且貨幣市場資金回流股市，評分上修至 0。",
+      "sources": [
+        {
+          "title": "BNN Bloomberg / Reuters",
+          "url": "https://www.bnnbloomberg.ca/investing/2026/12/11/global-equity-funds-see-renewed-outflows-on-ai-concerns-fed-rate-hike-bets/"
+        },
+        {
+          "title": "Global Banking \u0026 Finance",
+          "url": "https://www.globalbankingandfinance.com/global-equity-funds-see-renewed-outflows-ai-concerns-fed/"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-05",
+      "event_id": "trump-federal-cybersecurity-review-ai-attacks",
+      "category": "AI 產經",
+      "countries": [
+        "美國"
+      ],
+      "title": "川普下令啟動聯邦網路安全審查，因應 AI 驅動駭客攻擊擴及美國多州系統",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "美東 12/11 16:57 美聯社發布（台北 12/12 05:57，24 小時主區間）",
+      "window": "24h",
+      "fact": "美聯社 12/11 下午報導，繼至少 17 州失業救濟等公部門系統遭 AI 自動化攻擊工具入侵後（追蹤前一期觀察項 watch-20261211-06），美國總統川普下令展開聯邦層級網路安全審查，指示相關部會檢視政府資訊系統漏洞、強化針對 AI 生成滲透攻擊的防禦準則。",
+      "evidence_level": "高（美聯社多地轉載報導，延續官方通報脈絡）",
+      "impact_target": "美國聯邦與州政府資安採購、AI 資安法規標準",
+      "impact_direction": "NEUTRAL",
+      "impact_score": 0,
+      "impact_reason": "屬政府因應 AI 資安威脅的政策防禦與制度盤點，短期對資安軟體屬題材面利多，但尚未涉及限制商業 AI 算力部署或額外強制硬體規範。",
+      "short_term_sentiment": "中性；對台灣主流 AI 伺服器與晶圓代工情緒無直接影響，台系網通資安族群略有題材關注。",
+      "medium_term_orders": "中性；後續若轉化為聯邦與州政府網安硬體汰換預算，台系網通防火牆與加密設備廠可望間接受惠，仍待審查報告定案。",
+      "observation_period": "未來 2 至 6 週追蹤白宮與 CISA 審查報告結論及是否提出強制資安合規標準。",
+      "revision_conditions": "若審查結果新增對 AI 模型訓練或商用晶片之強制安全認證門檻，評分下修至 −1。",
+      "sources": [
+        {
+          "title": "CityNews / Associated Press",
+          "url": "https://toronto.citynews.ca/2026/12/11/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+        },
+        {
+          "title": "News4JAX / Associated Press",
+          "url": "https://www.news4jax.com/news/politics/2026/12/11/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+        },
+        {
+          "title": "The Business Journal / AP",
+          "url": "https://thebusinessjournal.com/trump-federal-cybersecurity-review-ai-cyberattacks/"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-06",
+      "event_id": "us-commerce-section-232-batteries-bess-probe",
+      "category": "國際政治",
+      "countries": [
+        "美國",
+        "中國",
+        "台灣"
+      ],
+      "title": "美國商務部啟動進口電池與儲能系統 232 國安關稅調查，涵蓋電網、電動車與資料中心電力轉換設備",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "美東 12/11 17:30 路透發布（台北 12/12 06:30，24 小時主區間）",
+      "window": "24h",
+      "fact": "路透 12/11 晚間報導，美國商務部宣布依《貿易擴張法》第 232 條，對進口電池、高效能儲能系統（BESS）及相關關鍵組件（含正負極材料、電解液、電芯、逆變器與電力轉換系統）展開國家安全調查。該調查涵蓋電網、電動車、國防與資料中心電力備援設備，可作為美國進一步課徵高額關稅之法源。",
+      "evidence_level": "高（美國商務部正式宣布＋路透華盛頓專電）",
+      "impact_target": "中國電池／儲能出口、美國 AI 資料中心與電網電力設備成本、台灣電源與儲能供應鏈",
+      "impact_direction": "NEGATIVE",
+      "impact_score": -1,
+      "impact_reason": "調查範圍直指電網、BESS 與電力轉換系統，不僅升高美中在能源基礎設施的貿易壁壘，也可能推升美國 AI 資料中心不斷電系統（UPS）與儲能建置成本。",
+      "short_term_sentiment": "偏負向；台灣電源管理、UPS、逆變器及儲能系統廠若供應鏈含陸製電芯或材料，短期面臨關稅風險重估。",
+      "medium_term_orders": "分化待觀察；具備北美或東南亞非中產能之台廠有望承接去中化轉單，但若 232 關稅採無差別課徵將壓縮整體毛利。",
+      "observation_period": "未來 1 至 3 個月追蹤商務部公眾意見徵詢範圍、豁免機制及是否波及台系電源大廠輸美產品。",
+      "revision_conditions": "若商務部明確排除盟友產地並僅針對特定實體課稅，對台廠影響上修至 0 或 +1；若宣布全面高關稅則下修至 −2。",
+      "sources": [
+        {
+          "title": "Reuters / Macon Telegraph",
+          "url": "https://www.macon.com/news/business/article318516621.html"
+        }
+      ],
+      "is_highlight": true
+    },
+    {
+      "article_id": "20261212-07",
+      "event_id": "us-senate-cloture-hr1520-rick-scott-lifts-hold",
+      "category": "國際政治",
+      "countries": [
+        "美國"
+      ],
+      "title": "美參院 85 比 14 通過撥款案終止辯論，史考特撤回技術阻擋、午夜關門風險大幅緩解",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "美東 12/11 12:35 參院表決、18:43 撤回阻擋（台北 12/12 07:43，24 小時主區間）",
+      "window": "24h",
+      "fact": "追蹤到期觀察項 watch-20261211-08：美國參議院官方議事公報顯示，美東 12/11 中午 12:35 參院以 85 比 14 壓倒性通過眾院版臨時撥款案（H.R. 1520，延續聯邦經費至 2027/03/19）之終止辯論動議。原本以《日光節約法案》阻擋一致同意加速表決的佛州參議員史考特（Rick Scott），亦於美東 18:43 與川普及多數黨領袖圖恩通話後撤回阻擋，為午夜前（台北 12/12 13:00）完成最終過關清除關鍵障礙。",
+      "evidence_level": "高（美國參議院官方議事公報＋美聯社與地方媒體現場更新）",
+      "impact_target": "美國聯邦政府財政運作穩定性與美債短期風險溢價",
+      "impact_direction": "POSITIVE",
+      "impact_score": 1,
+      "impact_reason": "兩黨跨過程序門檻並排除單一議員技術性杯葛，大幅降低美東週五午夜聯邦政府停擺與經濟數據發布中斷的尾部風險。",
+      "short_term_sentiment": "偏正向；消除下週一金融市場開盤面對美國政府停擺的額外不確定性。",
+      "medium_term_orders": "中性；臨時撥款僅延續至 2027/03/19，待新國會上任後仍須重新協商全年度預算，對台灣產業訂單無直接影響。",
+      "observation_period": "未來 24 小時（美東 12/11 午夜前）確認參院最終表決通過並由川普簽署生效。",
+      "revision_conditions": "若午夜前再有其他參議員臨時反對一致同意導致短暫技術性關門，評分回調至 0。",
+      "sources": [
+        {
+          "title": "U.S. Senate Daily Press 官方公報",
+          "url": "https://www.dailypress.senate.gov/friday-december-11-2026/"
+        },
+        {
+          "title": "First Coast News 18:45 更新",
+          "url": "https://www.firstcoastnews.com/article/news/politics/national-politics/rick-scott-government-shutdown-vote-daylight-savings/77-0f5db5f0-09d7-43f6-8ea1-5b7bdda8887a"
+        },
+        {
+          "title": "美聯社國會即時報導",
+          "url": "https://apnews.com/live/trump-congress-politics-news-updates-12-11-2026"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-08",
+      "event_id": "china-mfa-xi-miami-g20-dec13-16-response",
+      "category": "國際政治",
+      "countries": [
+        "中國",
+        "美國"
+      ],
+      "title": "中國外交部確認習近平 12/13–16 赴邁阿密出席 G20 峰會，對貿易休戰延長與輝達改制審慎回應",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "台北 12/11 晚間中國外交部官方例行記者會（24 小時主區間）",
+      "window": "24h",
+      "fact": "中華人民共和國外交部 12/11 例行記者會英文官方紀要正式確認，國家主席習近平將於 12/13 至 16 日赴美國邁阿密出席 G20 領導人峰會。針對外媒追問川普釋出延長貿易休戰訊號及輝達海外晶片改制防轉運，發言人重申願在相互尊重基礎上保持經貿對話、反對將科技經貿政治化，未釋出具體讓步或新反制措施。",
+      "evidence_level": "高（中國外交部官方記者會原文紀錄）",
+      "impact_target": "美中元首雙邊互動預期與貿易科技談判基調",
+      "impact_direction": "NEUTRAL",
+      "impact_score": 0,
+      "impact_reason": "正式確認元首行程維持溝通管道暢通，但中方在峰會前未對關稅休戰細節或半導體管制釋出突破訊號，市場維持觀望。",
+      "short_term_sentiment": "中性；行程確認已大致反映，投資人靜待 12/14–15 邁阿密川習雙邊會晤實質成果。",
+      "medium_term_orders": "中性；須觀察峰會是否產出具體關稅休戰書面條款或科技管制緩衝，目前不改變供應鏈去風險趨勢。",
+      "observation_period": "未來 4 天（12/13–16）密集追蹤邁阿密 G20 峰會川習會談內容與聯合聲明。",
+      "revision_conditions": "若川習會達成正式延長關稅休戰至 2027 年底之框架協議，評分上修至 +1；若會談破局或互祭新制裁則下修至 −1。",
+      "sources": [
+        {
+          "title": "中華人民共和國外交部 12/11 記者會原文",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261211_12078063.html"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-09",
+      "event_id": "japan-hokkaido-hvgp-missile-deployment-russia-china",
+      "category": "國際政治",
+      "countries": [
+        "日本",
+        "俄羅斯",
+        "中國"
+      ],
+      "title": "日本於北海道上富良野駐屯地部署 25 式極音速滑翔飛彈，俄國抗議、中國外交部表嚴重關切",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "12/11 防務外電與中國外交部晚間記者會回應（24 小時主區間）",
+      "window": "24h",
+      "fact": "綜合防務媒體與中國外交部 12/11 官方紀錄，日本陸上自衛隊於北海道上富良野駐屯地正式部署 25 式島嶼防衛用高速滑翔彈（Type-25 HVGP）長程飛彈系統。俄羅斯隨即向日方提出外交抗議，中國外交部亦於 12/11 例行記者會表態對此深表關切，並稱日方加速發展進攻性武力破壞區域穩定。",
+      "evidence_level": "高（中國外交部官方回應＋法新社與防務媒體交叉確認）",
+      "impact_target": "東北亞軍事威懾平衡、日俄與日中安全關係",
+      "impact_direction": "NEGATIVE",
+      "impact_score": -1,
+      "impact_reason": "日本首波實戰部署長程極音速滑翔飛彈引發俄中同步反彈，推升東北亞軍備競賽與海空摩擦風險。",
+      "short_term_sentiment": "偏負向；增添東亞地緣風險溢價，但目前屬常規威懾部署，尚未衝擊區域航運與商業貿易。",
+      "medium_term_orders": "中性；對台灣半導體與資通訊出口無直接影響，區域國防航太供應鏈長線維持結構性需求。",
+      "observation_period": "未來 2 至 4 週觀察俄中是否於日本海或北海道周邊舉行針對性聯合軍演回應。",
+      "revision_conditions": "若引發俄中大規模實彈封鎖演訓干擾東北亞海空航道，評分下修至 −2。",
+      "sources": [
+        {
+          "title": "中華人民共和國外交部 12/11 記者會原文",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261211_12078063.html"
+        },
+        {
+          "title": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/11/japan-glide-missile-system-hokkaido/"
+        },
+        {
+          "title": "Inquirer / AFP",
+          "url": "https://globalnation.inquirer.net/352331/japan-deploys-long-range-missiles-near-russia"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261212-10",
+      "event_id": "france-pm-lecornu-survives-no-confidence-votes",
+      "category": "國際政治",
+      "countries": [
+        "法國"
+      ],
+      "title": "法國總理勒科爾尼挺過兩項不信任動議，國民聯盟棄權後隨即再度動用憲法 49.3 條",
+      "event_date": "2026-12-11",
+      "publication_date": "2026-12-11",
+      "time_detail": "歐洲時間 12/11 國會表決（24 小時主區間）",
+      "window": "24h",
+      "fact": "美聯社 12/11 報導，法國國民議會表決兩項針對總理勒科爾尼（Sébastien Lecornu）政府的不信任動議，分別僅獲 125 票與 172 票，未達 288 票倒閣門檻；極右翼「國民聯盟」（RN）在政府於退休金條款作出讓步後決定棄權。勒科爾尼過關後隨即再度援引憲法第 49.3 條強行推進預算法案，恐再觸發新一輪倒閣程序。",
+      "evidence_level": "高（法國國民議會公開票數＋美聯社現場報導）",
+      "impact_target": "法國 2027 預算案穩定度與歐元區主權債利差",
+      "impact_direction": "NEUTRAL",
+      "impact_score": 0,
+      "impact_reason": "內閣涉險過關暫時避免法國陷入即刻憲政危機，但高度依賴極右翼默許與 49.3 條款，顯示法國財政整頓與政策執行仍處脆弱平衡。",
+      "short_term_sentiment": "中性；法德公債利差與歐元匯率未現劇烈失序，對台股無直接外溢效應。",
+      "medium_term_orders": "中性；對台灣科技與製造業出口無實質訂單影響。",
+      "observation_period": "未來 2 至 4 週追蹤新一輪 49.3 條預算表決及歐盟對法國赤字整頓路徑的評估。",
+      "revision_conditions": "若國民聯盟於後續預算階段轉投贊成倒閣導致法國政府垮台並推升法債利差，評分下修至 −1。",
+      "sources": [
+        {
+          "title": "WSLS / Associated Press",
+          "url": "https://www.wsls.com/news/world/2026/12/11/french-pm-lecornu-survives-no-confidence-votes-as-far-right-declines-to-topple-government/"
+        }
+      ],
+      "is_highlight": false
+    }
+  ],
+  "event_tracking": [
+    {
+      "event_id": "us-congress-dec2026-stopgap-funding",
+      "title": "美國聯邦政府 12/11 臨時撥款與關門期限",
+      "timeline": "12/09 眾院以 344–74 通過臨時撥款案（延續至 2027/03/19）；12/11 參院以 85–14 通過終止辯論；美東 12/11 18:43 參議員史考特在與川普、圖恩通話後撤回技術阻擋，午夜前最終表決清障。",
+      "assessment": "由前日觀望轉為偏正向 +1；停擺尾部風險大幅降溫，僅待美東午夜前完成最終過關與簽署。",
+      "source": {
+        "title": "U.S. Senate Daily Press",
+        "url": "https://www.dailypress.senate.gov/friday-december-11-2026/"
+      }
+    },
+    {
+      "event_id": "us-china-trade-truce-extension-2027",
+      "title": "美中貿易休戰延長與邁阿密 G20 川習會",
+      "timeline": "12/10 川普表態有意延長美中貿易休戰；12/11 中國外交部正式確認習近平 12/13–16 赴邁阿密出席 G20 峰會，惟同時美商務部於 12/11 晚間啟動進口電池與儲能 232 國安關稅調查。",
+      "assessment": "元首會晤維持溝通管道，但 232 調查顯示美方在關鍵基礎設施持續加碼籌碼，供應鏈去中化壓力不減。",
+      "source": {
+        "title": "中國外交部 12/11 原文",
+        "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261211_12078063.html"
+      }
+    },
+    {
+      "event_id": "us-states-unemployment-ai-cyberattacks",
+      "title": "美國多州公部門遭 AI 自動化網攻與聯邦審查",
+      "timeline": "12/10 美聯社揭露至少 17 州失業救濟系統遭 AI 攻擊工具滲透；12/11 川普正式下令展開聯邦跨部會網路安全審查。",
+      "assessment": "由州層級通報升級為聯邦政策審查，目前維持中性 0，後續觀察是否納入強制 AI 資安合規成本。",
+      "source": {
+        "title": "CityNews / AP",
+        "url": "https://toronto.citynews.ca/2026/12/11/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+      }
+    },
+    {
+      "event_id": "nscale-anthropic-wv-datacenter-financing",
+      "title": "AI 資料中心融資壓力與晶片／新雲端股價分化",
+      "timeline": "12/10 Nscale 暫停 Anthropic 西維吉尼亞州資料中心工程引發費半重挫 4.69%；12/11 費半強彈 4.24%、Anthropic 盤後納羅素 1000 漲 4.68%，但 CoreWeave（−7.24%）與 Iren（−12.23%）連二日大跌。",
+      "assessment": "核心晶片龍頭與高槓桿新雲端呈現劇烈分化，需續追高利率下算力基建專案融資落實狀況。",
+      "source": {
+        "title": "MLQ.ai 盤後深度整理",
+        "url": "https://mlq.ai/news/nasdaq-gains-11-as-chips-rebound-but-dow-and-sp-500-lose-3-on-week/"
+      }
+    }
+  ],
+  "watchlist": [
+    {
+      "watch_id": "watch-20261212-07",
+      "article_id": "20261212-07",
+      "event_id": "us-senate-cloture-hr1520-rick-scott-lifts-hold",
+      "check_after_date": "2026-12-13",
+      "horizon": "確認美東 12/11 午夜前參院最終通過與川普簽署 H.R. 1520",
+      "status": "active"
+    },
+    {
+      "watch_id": "watch-20261211-03",
+      "article_id": "20261211-03",
+      "event_id": "us-china-trade-truce-extension-2027",
+      "check_after_date": "2026-12-14",
+      "horizon": "12/14–15 邁阿密 G20 川習會",
+      "status": "active",
+      "category": "國際政治",
+      "topic": "川普稱美中將於邁阿密 G20 峰會前夕延長 1 月 10 日到期之貿易休戰協議",
+      "observation_note": "觀察期：12 月 14 至 15 日邁阿密 G20 川習會公報及 2027 年 1 月 10 日休戰協議原到期日。"
+    },
+    {
+      "watch_id": "watch-20261211-04",
+      "article_id": "20261211-04",
+      "event_id": "nvidia-export-compliance-overhaul",
+      "check_after_date": "2026-12-17",
+      "horizon": "12/17 商務部長參院作證與 NDAA",
+      "status": "active",
+      "category": "AI 產經",
+      "topic": "黃仁勳赴美眾院情報委員會閉門作證，承諾海外改採「整機供貨並保留所有權」防堵轉運",
+      "observation_note": "觀察期：12 月 17 日美商務部長盧特尼克（Howard Lutnick）參院作證、年底 NDAA 最終條文及未來一至兩季海外系統認列模式。"
+    },
+    {
+      "watch_id": "watch-20261211-01",
+      "article_id": "20261211-01",
+      "event_id": "nscale-anthropic-wv-datacenter-financing",
+      "check_after_date": "2026-12-18",
+      "horizon": "1–4 週董事會過橋融資與輝達支持",
+      "status": "active",
+      "category": "AI 產經",
+      "topic": "Nscale 暫停 Anthropic 西維吉尼亞州 450 億美元資料中心工程並評估出售園區",
+      "observation_note": "觀察期：未來 1 至 4 週觀察 Nscale 董事會融資方案與輝達是否提供信用支持，以及 2027 年第 1 季專案融資交割期限。"
+    },
+    {
+      "watch_id": "watch-20261212-05",
+      "article_id": "20261212-05",
+      "event_id": "trump-federal-cybersecurity-review-ai-attacks",
+      "check_after_date": "2026-12-25",
+      "horizon": "2–6 週聯邦網安審查報告與 CISA 州系統防護標準",
+      "status": "active"
+    },
+    {
+      "watch_id": "watch-20261211-09",
+      "article_id": "20261211-09",
+      "event_id": "france-china-russia-ukraine-diplomacy-dec2026",
+      "check_after_date": "2026-12-25",
+      "horizon": "2–4 週巴黎烏克蘭安全磋商",
+      "status": "active",
+      "category": "國際政治",
+      "topic": "法國外長訪北京籲中方協助防止烏戰升級，馬克宏指俄羅斯持續規避實質和談",
+      "observation_note": "觀察期：未來 2 至 4 週觀察巴黎烏克蘭安全磋商結論及中方是否提出具體斡旋行動。"
+    },
+    {
+      "watch_id": "watch-20261211-02",
+      "article_id": "20261211-02",
+      "event_id": "tsmc-2026-11-monthly-revenue",
+      "check_after_date": "2027-01-10",
+      "horizon": "2027/01/10 台積電 12 月營收與 Q4 法說",
+      "status": "active",
+      "category": "AI 產經",
+      "topic": "台積電 11 月營收 5,619.1 億元年增 63.5%，前 11 月累計突破 5 兆元",
+      "observation_note": "觀察期：2027 年 1 月 10 日（12 月營收公布）及 1 月中旬第 4 季法說會（2027 年資本支出與首季展望）。"
+    },
+    {
+      "watch_id": "watch-20261211-10",
+      "article_id": "20261211-10",
+      "event_id": "israel-eisenkot-government-us-ties",
+      "check_after_date": "2027-01-15",
+      "horizon": "1–3 個月艾森科特訪美與少數政府測試",
+      "status": "active",
+      "category": "國際政治",
+      "topic": "以色列國會表決通過艾森科特接任總理終結納坦雅胡執政，旋即與川普通話獲邀訪美",
+      "observation_note": "觀察期：未來 1 至 3 個月觀察艾森科特訪美白宮會談成果、加薩停火協議進展及極端正統派兵役豁免爭議對少數政府穩定度之考驗。"
+    },
+    {
+      "watch_id": "watch-20261212-06",
+      "article_id": "20261212-06",
+      "event_id": "us-commerce-section-232-batteries-bess-probe",
+      "check_after_date": "2027-01-15",
+      "horizon": "美商務部 232 電池與儲能調查公眾意見徵詢與豁免範圍",
+      "status": "active"
+    },
+    {
+      "watch_id": "watch-20261211-cpi",
+      "article_id": "market-context-cpi",
+      "event_id": "us-cpi-nov-2026-rates",
+      "category": "市場背景",
+      "topic": "美國 11 月 CPI 年增率維持 3.7% 高檔，強化 2027 緊縮預期並觸發美台科技股重挫",
+      "check_after_date": "2027-01-27",
+      "horizon": "1–2 個月美債殖利率與 2027/01 FOMC",
+      "status": "active",
+      "observation_note": "未來一至兩個月觀察美債 10 年期殖利率（目前約 4.92–4.93%）、企業發債利差及 2027 年 1 月 FOMC 政策訊號。"
+    },
+    {
+      "watch_id": "watch-20261212-01",
+      "article_id": "20261212-01",
+      "event_id": "openai-shanghai-supply-chain-subsidiary",
+      "check_after_date": "2027-02-01",
+      "horizon": "OpenAI 消費級 AI 硬體規格發表與供應鏈合作夥伴",
+      "status": "active"
+    },
+    {
+      "watch_id": "watch-20261212-02",
+      "article_id": "20261212-02",
+      "event_id": "volkswagen-dresden-silicon-saxony-ai-soc-hub",
+      "check_after_date": "2027-03-01",
+      "horizon": "福斯車用 AI SoC 流片進度與台積電 ESMC 德勒斯登廠裝機",
+      "status": "active"
+    },
+    {
+      "watch_id": "watch-20261211-05",
+      "article_id": "20261211-05",
+      "event_id": "smbc-asia-datacenter-loan-srt",
+      "check_after_date": "2027-03-15",
+      "horizon": "1–2 季亞太銀行 SRT 定價與授信利差",
+      "status": "active",
+      "category": "AI 產經",
+      "topic": "日本三井住友銀行傳洽談至少 10 億美元風險轉移，擬將資料中心貸款占比壓至一成以下",
+      "observation_note": "觀察期：未來一至兩季觀察 SMBC 及亞太同業（如大華銀行等）是否正式完成 SRT 定價，以及亞太資料中心專案貸款利差變化。"
+    },
+    {
+      "watch_id": "watch-20261211-07",
+      "article_id": "20261211-07",
+      "event_id": "eu-digital-euro-political-agreement",
+      "check_after_date": "2027-03-31",
+      "horizon": "2027 數位歐元試點方案與持有上限",
+      "status": "active",
+      "category": "國際政治",
+      "topic": "歐盟理事會與歐洲議會就「數位歐元」及現金保障立法架構達成政治協議",
+      "observation_note": "觀察期：2027 年歐洲央行試點方案、個人持有上限金額核定及歐盟兩大機構正式立法批准進度。"
+    }
+  ],
+  "dedup_index": [
+    {
+      "date": "2026-12-11",
+      "event_id": "nscale-anthropic-wv-datacenter-financing",
+      "title": "Nscale 暫停 Anthropic 西維吉尼亞州 450 億美元資料中心工程並評估出售園區"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "tsmc-2026-11-monthly-revenue",
+      "title": "台積電 11 月營收 5,619.1 億元年增 63.5%，前 11 月累計突破 5 兆元"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "us-china-trade-truce-extension-2027",
+      "title": "川普稱美中將於邁阿密 G20 峰會前夕延長 1 月 10 日到期之貿易休戰協議"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "nvidia-export-compliance-overhaul",
+      "title": "黃仁勳赴美眾院情報委員會閉門作證，承諾海外改採「整機供貨並保留所有權」防堵轉運"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "smbc-asia-datacenter-loan-srt",
+      "title": "日本三井住友銀行傳洽談至少 10 億美元風險轉移，擬將資料中心貸款占比壓至一成以下"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "us-states-unemployment-ai-cyberattacks",
+      "title": "美國至少 17 州失業救濟系統遭 AI 驅動網攻，7 州被迫暫時關閉線上入口"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "eu-digital-euro-political-agreement",
+      "title": "歐盟理事會與歐洲議會就「數位歐元」及現金保障立法架構達成政治協議"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "us-congress-dec2026-stopgap-funding",
+      "title": "美參院放棄年底綜合包裹法案，轉向推進眾院版臨時撥款案以避開週五政府關門"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "france-china-russia-ukraine-diplomacy-dec2026",
+      "title": "法國外長訪北京籲中方協助防止烏戰升級，馬克宏指俄羅斯持續規避實質和談"
+    },
+    {
+      "date": "2026-12-11",
+      "event_id": "israel-eisenkot-government-us-ties",
+      "title": "以色列國會表決通過艾森科特接任總理終結納坦雅胡執政，旋即與川普通話獲邀訪美"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "openai-shanghai-supply-chain-subsidiary",
+      "title": "OpenAI 於上海自貿區設立首家中國大陸子公司，佈局消費級 AI 硬體供應鏈"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "volkswagen-dresden-silicon-saxony-ai-soc-hub",
+      "title": "福斯汽車於德國「矽薩克森」設車用 AI 晶片研發中心，緊鄰台積電德勒斯登 ESMC 廠"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "anthropic-russell-1000-year-end-reset",
+      "title": "Anthropic 12/11 盤後納入富時羅素 1000 指數，觸發 1988 年來首度年底指數再平衡"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "lseg-lipper-global-equity-outflows-ai-fed",
+      "title": "LSEG Lipper：AI 估值與升息擔憂觸發美股基金單週失血 209.2 億美元，科技基金逆勢淨流入 6.3 億"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "trump-federal-cybersecurity-review-ai-attacks",
+      "title": "川普下令啟動聯邦網路安全審查，因應 AI 驅動駭客攻擊擴及美國多州系統"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "us-commerce-section-232-batteries-bess-probe",
+      "title": "美國商務部啟動進口電池與儲能系統 232 國安關稅調查，涵蓋電網、電動車與資料中心電力轉換設備"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "us-senate-cloture-hr1520-rick-scott-lifts-hold",
+      "title": "美參院 85 比 14 通過撥款案終止辯論，史考特撤回技術阻擋、午夜關門風險大幅緩解"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "china-mfa-xi-miami-g20-dec13-16-response",
+      "title": "中國外交部確認習近平 12/13–16 赴邁阿密出席 G20 峰會，對貿易休戰延長與輝達改制審慎回應"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "japan-hokkaido-hvgp-missile-deployment-russia-china",
+      "title": "日本於北海道上富良野駐屯地部署 25 式極音速滑翔飛彈，俄國抗議、中國外交部表嚴重關切"
+    },
+    {
+      "date": "2026-12-12",
+      "event_id": "france-pm-lecornu-survives-no-confidence-votes",
+      "title": "法國總理勒科爾尼挺過兩項不信任動議，國民聯盟棄權後隨即再度動用憲法 49.3 條"
+    }
+  ],
+  "recent_7d_trends": [
+    {
+      "label": "12/06",
+      "missing": true,
+      "counts": null,
+      "total": null
+    },
+    {
+      "label": "12/07 · 06:27",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 2,
+        "UNCERTAIN": 4
+      },
+      "total": 12
+    },
+    {
+      "label": "12/08 · 06:33",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 7,
+        "NEGATIVE": 5,
+        "NEUTRAL": 5,
+        "UNCERTAIN": 3
+      },
+      "total": 20
+    },
+    {
+      "label": "12/08 · 12:25",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 6,
+        "UNCERTAIN": 1
+      },
+      "total": 13
+    },
+    {
+      "label": "12/09 · 06:34",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 1,
+        "NEGATIVE": 2,
+        "NEUTRAL": 5,
+        "UNCERTAIN": 0
+      },
+      "total": 8
+    },
+    {
+      "label": "12/10 · 08:17",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 1,
+        "NEGATIVE": 3,
+        "NEUTRAL": 3,
+        "UNCERTAIN": 0
+      },
+      "total": 7
+    },
+    {
+      "label": "12/11 · 14:00",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 3,
+        "UNCERTAIN": 1
+      },
+      "total": 10
+    },
+    {
+      "label": "12/12 · 08:00",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 4,
+        "NEGATIVE": 3,
+        "NEUTRAL": 3,
+        "UNCERTAIN": 0
+      },
+      "total": 10
+    }
+  ],
+  "audit_notes": [
+    "本期以台北時間 2026/12/12 08:00（UTC+8，週六）為查核截止基準；共收錄 10 則（AI 產經 5 則、國際政治 5 則），全數落於過去 24 小時主區間（12/11 14:00–12/12 08:00），三大焦點各計入所屬類別一次，不重複計數。布蘭特原油急跌與晶片／新雲端盤面分化列為市場背景，不計入兩類新聞則數。",
+    "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體：美國（32.64 兆美元）、中國（21.55 兆）、德國（5.47 兆）、日本（4.34 兆）、英國（4.27 兆）、印度（4.06 兆）、法國（3.55 兆）、俄羅斯（2.86 兆）、義大利（2.70 兆）、巴西（2.66 兆）。台灣於福斯德勒斯登 ESMC 鄰近設廠及美國 232 電池儲能調查案中具明確直接供應鏈關聯，依規標註。",
+    "五大指數收盤皆完成多源核對：台股因週六休市，採用最近完整交易日（12/11 13:30）收盤 36,814.39 點（−5.31%）；美股四大指數採用美東 12/11 完整收盤（標普 500 漲 0.28%、那指漲 1.09%、道瓊跌 0.31%、費城半導體強彈 4.24% 至 9,167.84 點），已由美聯社、CEO Economy 與 MLQ.ai 交叉確認。",
+    "到期觀察項追查：已於開工前核查到期項目 watch-20261211-08（美國國會臨時撥款案），確認參院 12/11 以 85–14 通過終止辯論且參議員史考特於美東 18:43 撤回技術阻擋；同時更新 17 州 AI 網攻事件（watch-20261211-06）已升級為川普下令聯邦網安審查。",
+    "量表與證據獨立原則：本期 10 則皆具官方公報、企業登記或主要外電交叉查核，無需列為 UNCERTAIN／N/A；所有分數均依具體影響對象與觀察期主觀評估，首頁四類方向分布圖僅反映當期收錄事件結構，不解讀為市場多空預測模型。",
+    "三層滾動封存（AI-ROLLOVER-CONTRACT v3.1）：已程式切片讀取前一期《前線早報_2026-12-11.html》（v3.1 PWA 母版），將 12/11 14:00 版轉入 archives[0]（full 完整封存），將原 12/10 full 降階為 digest（現行結構 1 full + 5 digest，完整保留所有歷史標題、評分與來源 URL），同步滾動更新近七日分布（12/06–12/12）與 48 小時去重索引；舊原刊未覆寫或刪除。"
+  ],
+  "counts": {
+    "total": 10,
+    "by_category": {
+      "AI 產經": 5,
+      "國際政治": 5
+    },
+    "by_window": {
+      "24h": 10,
+      "72h": 0
+    },
+    "by_direction": {
+      "POSITIVE": 4,
+      "NEGATIVE": 3,
+      "NEUTRAL": 3,
+      "UNCERTAIN": 0
+    },
+    "by_direction_percent": {
+      "POSITIVE": 40.0,
+      "NEGATIVE": 30.0,
+      "NEUTRAL": 30.0,
+      "UNCERTAIN": 0.0
+    },
+    "by_category_and_direction": {
+      "AI 產經": {
+        "POSITIVE": 3,
+        "NEGATIVE": 1,
+        "NEUTRAL": 1,
+        "UNCERTAIN": 0
+      },
+      "國際政治": {
+        "POSITIVE": 1,
+        "NEGATIVE": 2,
+        "NEUTRAL": 2,
+        "UNCERTAIN": 0
+      }
+    },
+    "highlights_count": 3
+  },
+  "archives": [
+    {
+      "issue_label": "2026/12/11 · 14:00",
+      "edition_date": "2026-12-11",
+      "cutoff_time": "14:00",
+      "archive_mode": "full",
+      "format": "數據新聞 3.1 PWA 版",
+      "edition_type": "前一期完整封存",
+      "edition_note": "收錄 10 則（AI 產經 5 則、國際政治 5 則；24h 主區間 8 則、72h 補充 2 則）。台股 12/11 完整收盤、美股 12/10 完整收盤。",
+      "impact_counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 3,
+        "UNCERTAIN": 1
+      },
+      "market_closes": [
+        {
+          "name": "台灣加權",
+          "close": "36,814.39",
+          "change": "−5.31%",
+          "trend": "down"
+        },
+        {
+          "name": "標普 500",
+          "close": "7,046.57",
+          "change": "−2.91%",
+          "trend": "down"
+        },
+        {
+          "name": "那斯達克綜合",
+          "close": "23,334.34",
+          "change": "−3.03%",
+          "trend": "down"
+        },
+        {
+          "name": "道瓊工業",
+          "close": "49,148.59",
+          "change": "−3.13%",
+          "trend": "down"
+        },
+        {
+          "name": "費城半導體",
+          "close": "8,794.95",
+          "change": "−4.69%",
+          "trend": "down"
+        }
+      ],
+      "market_note": "台股採 2026/12/11 收盤 36,814.39（−5.31%），美股採 2026/12/10 完整收盤（費半 −4.69%）。",
+      "market_links": [
+        {
+          "title": "工商時報指數行情",
+          "url": "https://www.ctee.com.tw/stock/indices"
+        },
+        {
+          "title": "群益期貨盤後快訊",
+          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26121100510"
+        },
+        {
+          "title": "美聯社（AP News）",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-e236400c210bfe20ab0fd642a35c89a8"
+        },
+        {
+          "title": "CEO Economy 收盤統計",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-10"
+        },
+        {
+          "title": "Investing.com 費半歷史資料",
+          "url": "https://www.investing.com/indices/phlx-semiconductor-historical-data"
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "countries": [
+            "英國",
+            "美國"
+          ],
+          "is_highlight": true,
+          "title": "Nscale 暫停 Anthropic 西維吉尼亞州 450 億美元資料中心工程並評估出售園區",
+          "direction": "NEGATIVE",
+          "score": -2,
+          "target": "美歐 AI 資料中心專案融資與算力擴建供應鏈",
+          "date_note": "事件 12/10；發布 12/10–12/11（台北 24 小時主區間內多家外電披露） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+            },
+            {
+              "title": "Morningstar / MarketWatch",
+              "url": "https://www.morningstar.com/news/marketwatch/20261210218/a-446-billion-ai-deal-with-anthropic-is-on-the-line-as-nvidia-backed-nscale-pauses-data-center-construction"
+            },
+            {
+              "title": "CEO Economy（引述 FT／Bloomberg）",
+              "url": "https://ceoeconomy.com/article/nscale-weighs-selling-flagship-45b-anthropic-data-center-site-after-ip"
+            }
+          ],
+          "fact": "輝達投資逾 20 億美元之英國 AI 雲端新創 Nscale 證實，因原定 350 億美元 IPO 延宕且專案融資尚未到位，暫停美國西維吉尼亞州 2,250 英畝 Monarch 運算園區建設（首棟建築與算力設備預計耗資至少 310 億美元），盼於 2027 年首季完成融資後復工。金融時報等報導指出，該園區支撐與美國 Anthropic 約 450 億美元算力租賃合約（占 Nscale 積壓訂單約四成），若錯過融資或交付期限 Anthropic 有權解約；董事會本週正評估過橋融資、爭取輝達信用擔保或出售該旗艦園區。",
+          "analysis": "已由融資壓力轉為實質停工與潛在解約／出售資產危機，直接衝擊高槓桿 AI 算力建設信心並拖累全球晶片與電力設備類股。 台灣供應鏈短期情緒：顯著偏負：高利率環境下二線 AI 雲端商融資斷鏈疑慮擴散，成為 12/10 費半大跌 4.69% 與 12/11 台股重挫逾兩千點之核心導火線。 中期訂單：分化待驗：一線雲端巨頭（CSP）自有現金流充裕、尚未下修資本支出，但台灣伺服器 ODM、散熱與重電廠對二線算力租賃商（Neocloud）之出貨排程須防範遞延風險，目前尚無台廠公告遭砍單。",
+          "watch": "觀察期：未來 1 至 4 週觀察 Nscale 董事會融資方案與輝達是否提供信用支持，以及 2027 年第 1 季專案融資交割期限。。改判條件：若 Nscale 取得過橋融資或由大型雲端業者接手園區並維持原硬體採購規模，上修至 −1 或 0；若 Anthropic 正式解約或引發其他大型算力園區連鎖停工，維持 −2。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "台灣"
+          ],
+          "is_highlight": true,
+          "title": "台積電 11 月營收 5,619.1 億元年增 63.5%，前 11 月累計突破 5 兆元",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "全球先進製程與台灣 AI 半導體供應鏈",
+          "date_note": "事件／發布：12/10 新竹盤後官網公告並提交美 SEC Form 6-K · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "台積電官方新聞稿",
+              "url": "https://pr.tsmc.com/english/news/3361"
+            },
+            {
+              "title": "美國 SEC Form 6-K 申報文件",
+              "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
+            }
+          ],
+          "fact": "承接美系 AI 晶片與雲端客戶核心先進製程訂單的台積電（TWSE: 2330 / NYSE: TSM）於 12/10 公告 2026 年 11 月合併營收約新台幣 5,619.07 億元（約 5,619.1 億元），較 10 月歷史高點 5,868.90 億元小幅月減 4.3%，較 2025 年同期大幅成長 63.5%；2026 年 1 至 11 月累計營收達 5 兆 475.24 億元，年增 45.3%。",
+          "analysis": "法定營收實績證實先進製程與 AI 晶片出貨維持歷史高檔區間，惟單月較 10 月微幅季節性回落 4.3%，屬穩健達標而非額外上修財測。 台灣供應鏈短期情緒：短期受制宏觀賣壓：儘管年增逾六成，市場情緒遭美股通膨與 AI 融資疑慮主導，未能阻擋 12/11 台積電與台股同步重挫。 中期訂單：具實質支撐：連續兩月單月營收站穩 5,600 億元以上，顯示美系主力客戶在先進晶圓投片與 CoWoS 封裝之實際拉貨動能依然穩固，與二線算力商融資雜音形成基本面區隔。",
+          "watch": "觀察期：2027 年 1 月 10 日（12 月營收公布）及 1 月中旬第 4 季法說會（2027 年資本支出與首季展望）。。改判條件：若第 4 季總營收超越財測高標且法說會上調 2027 年 AI 成長率與資本支出，上修至 +2；若客戶因融資緊縮或出口管制下修 2027 上半年投片量，下修至 0 或 −1。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": true,
+          "title": "川普稱美中將於邁阿密 G20 峰會前夕延長 1 月 10 日到期之貿易休戰協議",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "美中關稅稅率、稀土供應與跨國電子製造供應鏈",
+          "date_note": "事件 12/10 美東午間受訪；發布 12/10–12/11（台北 12/11 凌晨） · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "Quartz",
+              "url": "https://qz.com/trump-us-extend-china-trade-truce-january-10-121026"
+            },
+            {
+              "title": "CEO Economy（彙整美聯社／南華早報／法新社）",
+              "url": "https://ceoeconomy.com/article/trump-says-us-will-extend-china-trade-truce-past-jan-10-deadline-ahead"
+            }
+          ],
+          "fact": "美國總統川普於 12/10 向媒體表示，美中將延長原定於 2027 年 1 月 10 日到期的雙邊貿易休戰協議，並稱中方已承諾增購美國大豆等商品。該休戰架構源於 2025 年 10 月釜山協議（美方調降部分關稅並暫緩新增貿易限制、中方暫緩稀土出口管制），曾於 2026 年 9 月展延兩個月；川習兩人預計於 12/14–15 佛州邁阿密 G20 峰會舉行今年第四度會晤。惟北京近期仍就美方其他新增關稅措施警告保留必要反制。",
+          "analysis": "有助解除明年 1 月關稅急升與稀土管制重啟之迫切風險，但仍屬口頭承諾階段且未涵蓋國會推動中之高階晶片出口管制。 台灣供應鏈短期情緒：溫和緩衝：降低跨國電子組裝與原材料鏈在年初面臨全面關稅升級的恐慌，惟被聯準會緊縮與 AI 融資利空掩蓋。 中期訂單：成熟品項受惠、高階 AI 仍受限：若稀土出口持續放行有利半導體材料與馬達零組件穩定供應，但美國針對先進 AI 伺服器與晶片對中出口之國安審查獨立收緊，台廠高階 AI 對中訂單難因此鬆綁。",
+          "watch": "觀察期：12 月 14 至 15 日邁阿密 G20 川習會公報及 2027 年 1 月 10 日休戰協議原到期日。。改判條件：若川習會正式簽署展延文本並確立稀土與關稅穩定機制，維持 +1 或上修至 +2；若會談破局或美中互祭新關稅／稀土禁令，下修至 −1 或 −2。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": false,
+          "title": "黃仁勳赴美眾院情報委員會閉門作證，承諾海外改採「整機供貨並保留所有權」防堵轉運",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "輝達海外銷售模式、資產負債表與台灣 AI 伺服器整機供應鏈",
+          "date_note": "事件 12/10 華府聽證；發布 12/10 美東 13:19（台北 12/11 02:19） · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "美眾院情報委員會聽證公告",
+              "url": "https://intelligence.house.gov/2026/12/04/nvidias-jensen-huang-set-to-appear-for-classified-hearing-before-house-intel-committee-on-december-10/"
+            },
+            {
+              "title": "NPR / OPB",
+              "url": "https://www.opb.org/article/2026/12/10/nvidia-says-it-will-overhaul-chip-sales-outside-the-u-s/"
+            },
+            {
+              "title": "英國衛報（The Guardian）",
+              "url": "https://www.theguardian.com/technology/2026/dec/10/jensen-huang-testify-house-intelligence-committee"
+            }
+          ],
+          "fact": "輝達執行長黃仁勳於 12/10 出席美國眾議院常設情報特別委員會機密聽證會（本月第三度赴國會作證），就個人安全判斷失誤致歉，並依輝達公開之書面證詞宣布重大海外銷售改制：未來對美國以外「區域雲端服務商」不再單賣 AI 晶片，改為供應完整整合電腦系統，且在設備整個使用年限內由輝達保留所有權以追蹤系統位置與實際使用者，回應新加坡 Megaspeed 涉轉運晶片赴中之調查。惟多名兩黨議員會後仍批證詞不令人滿意，國會正推動於年度國防授權法案（NDAA）增列三項跨黨派晶片出口限制條款。",
+          "analysis": "主動改制雖試圖降低違規轉運風險，但輝達須自持海外整機資產將加重資本占用與合規審查摩擦，且國會跨黨派立法收緊與司法調查壓力未解。 台灣供應鏈短期情緒：偏負向：輝達 12/10 股價續跌 5.46%，國會聽證爭議與潛在巨額罰款風險持續壓抑台灣 AI 概念股評價。 中期訂單：結構轉向整機但區域交期恐拉長：改供「完整整合系統」強化輝達對原廠整機櫃規格之主導權，有利台灣核心整機系統組裝（ODM）夥伴維持市占，但東南亞與中東等區域雲端訂單出貨節奏恐因所有權架構轉換與出口審查而遞延。",
+          "watch": "觀察期：12 月 17 日美商務部長盧特尼克（Howard Lutnick）參院作證、年底 NDAA 最終條文及未來一至兩季海外系統認列模式。。改判條件：若商務部認可自持整機模式並穩定核發海外出口許可，上修至 0；若國會立法大幅封殺非美區域雲端供貨或司法部開出重大處分，下修至 −2。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "日本"
+          ],
+          "is_highlight": false,
+          "title": "日本三井住友銀行傳洽談至少 10 億美元風險轉移，擬將資料中心貸款占比壓至一成以下",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "target": "亞太區 AI 資料中心銀行授信與信用風險定價",
+          "date_note": "事件／發布：12/11 上午彭博引述知情人士報導 · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "Emergent（引述彭博 12/11 報導）",
+              "url": "https://emergent.sh/news/smbc-weighs-1b-risk-transfer-asia-data-center"
+            }
+          ],
+          "fact": "彭博引述匿名知情人士報導，日本三井住友銀行（SMBC）亞太部門正與潛在投資人初步討論規模至少 10 億美元的重大風險轉移（SRT）交易，以對沖基礎設施與亞太資料中心貸款信用風險（母集團截至今年 6 月資料中心曝險約 163 億美元）。報導稱因外部投資人對 AI 資料中心集中度心存顧慮，銀行考慮重組資產池使資料中心貸款占比低於 10%；目前交易規模、定價與時間表均未定案，SMBC 官方拒絕評論。",
+          "analysis": "傳聞仍處早期磋商且條件未定，SRT 既可能反映投資人要求更高風險溢價，亦可能替銀行釋放資本以維持後續放款，現階段證據不足以判定淨影響方向，依規列為 N/A。 台灣供應鏈短期情緒：微幅偏保守：與歐美資料中心融資緊縮消息疊加，加深市場對銀行業控管 AI 授信曝險之關注。 中期訂單：尚無實質影響證據：SRT 為銀行保留帳面貸款並移轉部分違約風險之金融工具，不等同停止核貸或抽銀根，無法據此推論亞太資料中心對台廠伺服器採購縮減。",
+          "watch": "觀察期：未來一至兩季觀察 SMBC 及亞太同業（如大華銀行等）是否正式完成 SRT 定價，以及亞太資料中心專案貸款利差變化。。改判條件：若銀行業因風險移轉困難而實質縮減亞太資料中心放款額度，改判為偏負向 −1；若交易順利完成並帶動新增基礎設施核貸，改判為中性 0 或偏正向 +1。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "美國至少 17 州失業救濟系統遭 AI 驅動網攻，7 州被迫暫時關閉線上入口",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "美國州級公部門數位服務與 AI 代理存取資安管制",
+          "date_note": "事件 12/04–12/09 通報；首發台北 12/10 11:29、美東 12/10 下午更新 · 72 小時補充區間 · 72 小時補充區間",
+          "sources": [
+            {
+              "title": "美聯社／WBAL",
+              "url": "https://www.wbal.com/ai-attacks-hit-maryland-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says"
+            },
+            {
+              "title": "SecurityWeek",
+              "url": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
+            }
+          ],
+          "fact": "美聯社引述受影響州政府官員及官方公告報導，美國至少 17 個州的失業保險系統於過去六天遭受 AI 自動化工具驅動之網攻（出現大量冒用亡者身分申領及異常變更收款銀行與電郵資料），迫使馬里蘭州、威斯康辛州等至少 7 州暫時關閉線上入口以保護申請人資料；各州已於 12/9 向美國勞工部通報，部分州改採電話與臨櫃人工審理。因外電首發早於台北 12/10 14:00 約 2.5 小時，依規列為 72 小時補充。",
+          "analysis": "已實際導致多州公共福利申辦網站停擺與防詐成本上升，並引發資安界呼籲公部門暫時封鎖外部 AI 代理程式連線。 台灣供應鏈短期情緒：無直接連動：屬美國州政府軟體系統資安與反詐欺事件，未直接牽動台灣硬體類股盤面情緒。 中期訂單：潛在間接需求待觀察：政府與金融機構對身分驗證及硬體資安閘道需求可能增加，但目前尚無對應台灣網通或資安硬體廠之具體標案證據。",
+          "watch": "觀察期：未來 2 至 6 週觀察各州系統修復時程、美國勞工部與 CISA 調查結果及是否頒布公部門封鎖 AI Agent 規範。。改判條件：若網攻擴散至聯邦支付或州稅務系統並引發嚴格 AI 代理合規禁令，下修至 −2；若各州短期內完成修補恢復上線且無重大損失，上修至 0。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "德國",
+            "法國",
+            "義大利"
+          ],
+          "is_highlight": false,
+          "title": "歐盟理事會與歐洲議會就「數位歐元」及現金保障立法架構達成政治協議",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐元區支付基礎設施戰略自主與跨國支付體系",
+          "date_note": "事件／發布：12/10 歐盟官方新聞稿（台北 12/10 09:30 首發） · 72 小時補充區間 · 72 小時補充區間",
+          "sources": [
+            {
+              "title": "歐盟理事會官方新聞稿",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/"
+            },
+            {
+              "title": "歐洲議會官方新聞稿",
+              "url": "https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/digital-euro-deal-innovation-to-secure-sovereignty-privacy-and-stability"
+            }
+          ],
+          "fact": "涵蓋德、法、義等歐元區核心經濟體之歐盟理事會與歐洲議會於 12/10 宣布就單一貨幣立法套案達成政治協議，確立歐洲央行（ECB）發行「數位歐元」之法律框架，並同步強制保障實體歐元現金接受度（禁止商家張貼拒收現金標示）。協議規定個人基本數位歐元服務免費、支援離線支付、設個人錢包持有上限以防存款流失，商家於正式發行後有 18 個月過渡期導入；法案仍待理事會與議會正式表決批准，預計 2027 年啟動試點。",
+          "analysis": "確立歐洲公共數位支付主權里程碑並降低對非歐盟卡組織依賴，但設有持有上限且距全面商轉仍有數年過渡期，短期對金融與商業體系淨衝擊受控。 台灣供應鏈短期情緒：無直接影響：屬歐元區中長期金融基礎設施立法，不影響台灣電子股短期交投情緒。 中期訂單：尚待規格落地：未來離線支付功能與歐元區商家 POS 終端升級可能衍生工業電腦（IPC）與安全晶片換機需求，惟須待 2027 年試點規格敲定後始能評估台廠訂單。",
+          "watch": "觀察期：2027 年歐洲央行試點方案、個人持有上限金額核定及歐盟兩大機構正式立法批准進度。。改判條件：若後續公布強制性離線支付終端硬體規格與換機補助時程，對台灣工業電腦／POS 供應鏈上修至 +1；若正式批准程序受阻延宕，維持 0。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "美參院放棄年底綜合包裹法案，轉向推進眾院版臨時撥款案以避開週五政府關門",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "美國聯邦政府運作連續性與國防／科研採購撥款時程",
+          "date_note": "事件 12/10 華府國會協商；發布美東 12/10 16:23（台北 12/11 05:23） · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "美聯社（眾院通過臨時撥款）",
+              "url": "https://apnews.com/article/house-senate-government-shutdown-deadline-funding-5d2a74b96dc631f635f292c504b1c45b"
+            },
+            {
+              "title": "美聯社／KHOU（參院推進排程）",
+              "url": "https://www.khou.com/article/news/nation-world/government-shutdown-senate-poised-to-pass-house-bill-friday-deadline/507-8632a06f-ce7f-40c4-98f1-eab75a89fa23"
+            }
+          ],
+          "fact": "在美東 12/11 午夜聯邦資金到期前夕，美國參議院多數黨領袖圖恩（John Thune）於 12/10 宣布放棄原先捆綁五角大廈武器彈藥增補、農業法案與《外國情報監聽法》第 702 條展延之大型包裹方案，改推進眾議院前一日以 344 比 74 跨黨派通過的臨時撥款法案（CR），將多數聯邦機構經費延續至 2027 年 3 月 19 日；參院民主黨領袖舒默亦表態支持，預計於週五午夜期限前完成最終表決。",
+          "analysis": "雖化解年底聯邦政府停擺之立即危機，但將正式年度預算與國防增補法案推遲至明年 1 月民主黨接掌新國會後重談，財政與政策延續過渡狀態。 台灣供應鏈短期情緒：中性偏穩：避免美國政府關門對年底航空、海關與金融監理造成額外混亂，未再加深市場恐慌。 中期訂單：新預算案時程遞延：臨時撥款僅維持既有支出水準，五角大廈額外彈藥庫存增補與新年度聯邦科技採購案須待 2027 年首季重新協商，對相關供應商屬撥款遞延而非取消。",
+          "watch": "觀察期：美東 12 月 11 日午夜前參院最終表決與白宮簽署結果，以及 2027 年 1 月 3 日新國會開議後之預算談判。。改判條件：若個別參議員程序杯葛導致週末出現短暫技術性停擺，下修至 −1；若順利簽署且於休會前單獨通過關鍵國防與商務法案，上修至 +1。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "法國",
+            "中國",
+            "俄羅斯"
+          ],
+          "is_highlight": false,
+          "title": "法國外長訪北京籲中方協助防止烏戰升級，馬克宏指俄羅斯持續規避實質和談",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐中外交溝通與俄烏衝突停火談判前景",
+          "date_note": "事件 12/10–12/11 北京與巴黎；發布台北 12/11 凌晨至上午 · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "法新社／Arab News（北京會談）",
+              "url": "https://www.arabnews.com/world/french-fm-calls-on-china-to-help-avoid-ukraine-war-escalation-3016073"
+            },
+            {
+              "title": "Arab News（馬克宏巴黎談話）",
+              "url": "https://www.arabnews.pk/world/france-regrets-russia-continues-to-evade-engaging-in-ukraine-talks-macron-3009623"
+            }
+          ],
+          "fact": "法國外交部長巴霍（Jean-Noël Barrot）於北京會晤中共中央對外聯絡部部長劉海星等中方高層時，呼籲同為聯合國安理會常任理事國的中國共同防止烏克蘭戰爭升級並推動符合國際法之持久方案；法國總統馬克宏同日在巴黎指出，歐洲盟國正準備磋商如何保護烏克蘭免受進一步攻擊，但遺憾俄羅斯「持續規避」參與實質談判，目前仍無俄方承諾會談之具體日程。",
+          "analysis": "繼德、波高層訪華後歐洲持續透過外交管道敦促北京施壓莫斯科，但中俄既有戰略協調與俄方拒絕承諾談判日期之立場均未出現實質改變。 台灣供應鏈短期情緒：無顯著波動：市場已充分反映俄烏和談僵局，對台灣科技與製造類股短期情緒無直接影響。 中期訂單：無直接變動：歐洲國防自主支出與能源轉型需求延續既有趨勢，台灣對歐工控與網通中期訂單未見因單次外交會晤而改變。",
+          "watch": "觀察期：未來 2 至 4 週觀察巴黎烏克蘭安全磋商結論及中方是否提出具體斡旋行動。。改判條件：若促成俄烏雙方敲定實質停火談判日程，上修至 +1；若前線空襲與戰事顯著擴大並衝擊歐洲能源供應，下修至 −1。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "美國",
+            "以色列"
+          ],
+          "is_highlight": false,
+          "title": "以色列國會表決通過艾森科特接任總理終結納坦雅胡執政，旋即與川普通話獲邀訪美",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "美以同盟中東政策協調與區域衝突降溫前景",
+          "date_note": "事件 12/10 耶路撒冷表決；發布美東 12/10 15:35–19:34（台北 12/11 04:35–08:34） · 24 小時主區間 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "美聯社／WFMY",
+              "url": "https://www.wfmynews2.com/article/news/nation-world/gadi-eisenkot-wins-vote-to-become-israels-prime-minister-unseating-benjamin-netanyahu/507-bc62b9df-1d73-4ffb-b9e2-acd469f4369b"
+            },
+            {
+              "title": "半島電視台（Al Jazeera）",
+              "url": "https://www.aljazeera.com/news/2026/12/11/world-reacts-as-gadi-eisenkot-prepares-to-lead-israel"
+            },
+            {
+              "title": "Times of Israel",
+              "url": "https://www.timesofisrael.com/trump-invites-eisenkot-to-us-as-world-leaders-hail-israels-change-of-government/"
+            }
+          ],
+          "fact": "以色列國會於 12/10 以 58 票贊成、50 票反對（12 票棄權或缺席）通過信任投票，由前參謀總長艾森科特（Gadi Eisenkot）組成少數政府宣誓就任總理，終結納坦雅胡執政。艾森科特承諾數週內成立 10 月 7 日安全失職國定調查委員會，並明確表態配合美國總統川普停滯中之加薩停火計畫及修補美以關係；白宮官員證實兩人於宣誓後立即通話，川普公開致賀並邀其訪美，惟新聯合政府在 120 席國會中未滿 61 席過半門檻，執政基礎仍屬脆弱。",
+          "analysis": "新內閣明確轉向配合美方加薩停火框架並抑制約旦河西岸摩擦，有利降低美以政策對立與中東衝突外溢風險，但少數政府面臨反對黨隨時倒閣挑戰，故評為偏正向 +1。 台灣供應鏈短期情緒：溫和正面：有助緩和中東地緣衝突再度引爆油價與紅海航運危機之擔憂（布蘭特原油維持約 90 美元附近）。 中期訂單：無直接電子訂單關聯：對台灣半導體與伺服器中期訂單無直接影響，惟若後續推進加薩停火，間接有利歐亞海運航線費率與交期穩定。",
+          "watch": "觀察期：未來 1 至 3 個月觀察艾森科特訪美白宮會談成果、加薩停火協議進展及極端正統派兵役豁免爭議對少數政府穩定度之考驗。。改判條件：若達成加薩實質停火並顯著改善紅海／中東安全局勢，上修至 +2；若少數政府短期內遭倒閣瓦解或區域戰事再起，下修至 0 或 −1。"
+        }
+      ],
+      "tracking": [
+        {
+          "title": "輝達出口合規與海外銷售改制",
+          "summary": "輝達出口合規與海外銷售改制｜12/08 國會證詞公開及財報延遲；12/09 美司法部公布 Megaspeed 相關轉運案追加起訴；12/10 提交延遲季報揭露潛在裁罰風險；12/11 本期黃仁勳赴眾院情報委員會閉門作證，宣布海外區域雲端改採「整機系統供貨並終身保留所有權」，惟國會兩黨仍擬於 NDAA 增列限制。 短期維持偏負向 −1；中期台廠高階整機代工（ODM）地位受原廠整機模式支撐，但非美區域雲端拉貨時程恐因審查遞延。",
+          "sources": [
+            {
+              "title": "NPR / OPB",
+              "url": "https://www.opb.org/article/2026/12/10/nvidia-says-it-will-overhaul-chip-sales-outside-the-u-s/"
+            }
+          ]
+        },
+        {
+          "title": "AI 資料中心資本支出與融資壓力",
+          "summary": "AI 資料中心資本支出與融資壓力｜12/08 Applied Digital 擬發債 14.9 億美元擴建算力；12/10 Nscale 放棄 16.5 億美元收購 Anyscale；12/11 本期 Nscale 因 350 億美元 IPO 延宕及融資未到位，暫停西維吉尼亞州 Anthropic 450 億美元園區工程並評估出售，同日亦傳出日系 SMBC 評估 10 億美元亞太資料中心貸款風險轉移。 二線 AI 雲端商融資風險升至顯著負向 −2 並引發美台科技股重挫；惟台積電同日公布 11 月營收年增 63.5%，證實一線雲端巨頭中期晶圓訂單尚未鬆動。",
+          "sources": [
+            {
+              "title": "CEO Economy",
+              "url": "https://ceoeconomy.com/article/nscale-weighs-selling-flagship-45b-anthropic-data-center-site-after-ip"
+            }
+          ]
+        },
+        {
+          "title": "以色列政局更替與美以停火協調",
+          "summary": "以色列政局更替與美以停火協調｜12/08 原刊載以色列新政府案進入國會七日表決期限；12/11 本期國會以 58 比 50 表決通過艾森科特接任總理終結納坦雅胡執政，旋即與美總統川普通話承諾配合加薩停火方案並獲邀訪美。 短期美以協調與中東降溫前景轉為偏正向 +1，惟未滿 61 席之少數政府仍面臨兵役爭議與倒閣考驗。",
+          "sources": [
+            {
+              "title": "美聯社／WFMY",
+              "url": "https://www.wfmynews2.com/article/news/nation-world/gadi-eisenkot-wins-vote-to-become-israels-prime-minister-unseating-benjamin-netanyahu/507-bc62b9df-1d73-4ffb-b9e2-acd469f4369b"
+            }
+          ]
+        }
+      ],
+      "audit_notes": [
+        "本期以台北時間 2026/12/11 14:00（UTC+8）為查核截止基準；共收錄 10 則（AI 產經 5 則、國際政治 5 則），今日三大焦點各計入所屬類別一次，不重複計數。美國 11 月 CPI 總體通膨數據列為市場背景，不計入兩類新聞則數。",
+        "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體：美國（32.64 兆美元）、中國（21.55 兆）、德國（5.47 兆）、日本（4.34 兆）、英國（4.27 兆）、印度（4.06 兆）、法國（3.55 兆）、俄羅斯（2.86 兆）、義大利（2.70 兆）、巴西（2.66 兆）。台積電（美系 AI 晶片核心晶圓代工）與以色列新內閣（美以元首通話及配合美方停火計畫）皆具明確直接跨國關聯。",
+        "時效區間核定：8 則確認落於過去 24 小時主區間（12/10 14:00–12/11 14:00）；「美 17 州失業救濟系統 AI 網攻」（台北 12/10 11:29 首發）與「歐盟數位歐元政治協議」（台北 12/10 09:30 官方新聞稿）距截止約 26–28.5 小時，依規保守標註為 72 小時補充區間。",
+        "五大指數收盤皆完成多源核對：台股採用今日（12/11 13:30）最新完整收盤 36,814.39 點（跌 2,065.73 點／−5.31%），美股四大指數採用美東 12/10 完整收盤（含前一期曾因來源不一致暫缺之費城半導體指數，本期已交叉確認 12/10 收 8,794.95 點、跌 4.69%）。",
+        "量表與證據獨立原則：日本三井住友銀行（SMBC）10 億美元風險轉移案僅有單一匿名消息且條件未定，影響方向列 UNCERTAIN、分數列 N/A（JSON 為 null），不以 0 分替代。首頁影響分布統計僅反映當期收錄事件結構，非市場多空預測模型。",
+        "歷史資料整合：已實際讀取前一期《前線早報_2026-12-10.html》，將 12/10 主版面與查核短記完整轉入「歷史早報」摺疊存檔（保留全部既有 11/25–12/09 歷史索引與原刊），同步滾動更新「近七日新聞方向分布」（12/05–12/11，缺刊日維持標示未取得原刊）與「重大事件追蹤」，舊檔原刊未覆寫或刪除。"
+      ],
+      "market_context": {
+        "title": "美國 11 月 CPI 年增率維持 3.7% 高檔，強化 2027 緊縮預期並觸發美台科技股重挫",
+        "event_date": "2026-12-10",
+        "time_note": "12/10 美東 08:30 勞工統計局公布，台北 12/10 21:30",
+        "fact": "美國勞工統計局（BLS）公布 11 月消費者物價指數（CPI）雖受汽油跌價帶動月減 0.1%，但年增率仍維持 3.7% 高檔。繼聯準會 12/9 升息一碼至 4.00–4.25% 後，市場對 2027 年續升息及高融資成本的擔憂升溫，VIX 恐慌指數跳升 26.5% 至 26.23。",
+        "analysis": "利率高檔拉高 AI 資料中心專案舉債門檻，與 Nscale 停工消息共振引發 12/10 費半重挫 4.69% 及 12/11 台股大跌 2,065.73 點；惟總體通膨數據本身不等同雲端巨頭實質砍單。",
+        "watch": "未來一至兩個月觀察美債 10 年期殖利率（目前約 4.92–4.93%）、企業發債利差及 2027 年 1 月 FOMC 政策訊號。",
+        "sources": [
+          {
+            "title": "美國勞工統計局（BLS）",
+            "url": "https://www.bls.gov/cpi/"
+          },
+          {
+            "title": "美聯社華爾街盤後報導",
+            "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-e236400c210bfe20ab0fd642a35c89a8"
+          },
+          {
+            "title": "HousingWire CPI 摘要",
+            "url": "https://www.housingwire.com/articles/november-cpi-gasoline-shelter/"
+          }
+        ]
+      }
+    },
+    {
+      "issue_label": "2026/12/10 08:17｜數據新聞版原刊｜AI 4 則、政治 3 則",
+      "edition_date": "2026-12-10",
+      "cutoff_time": "08:17",
+      "archive_mode": "digest",
+      "format": "data_journalism",
+      "edition_type": "數據新聞版原刊",
+      "edition_note": "本期 7 則｜AI 4 則、政治 3 則｜24 小時已核定 1 則、72 小時補充／精確時刻未核定 6 則。台北主區間 12/9 08:17–12/10 08:17；補充自 12/7 08:17。市場背景與歷史另計。",
+      "impact_counts": {
+        "POSITIVE": 1,
+        "NEGATIVE": 3,
+        "NEUTRAL": 3,
+        "UNKNOWN": 0
+      },
+      "market_closes": [
+        {
+          "name": "台灣加權",
+          "close": "38,633.29",
+          "change": "−0.88%",
+          "trend": "down"
+        },
+        {
+          "name": "標普 500",
+          "close": "7,258.07",
+          "change": "+0.01%",
+          "trend": "up"
+        },
+        {
+          "name": "那斯達克綜合",
+          "close": "24,063.38",
+          "change": "+0.16%",
+          "trend": "up"
+        },
+        {
+          "name": "道瓊工業",
+          "close": "50,735.17",
+          "change": "−0.01%",
+          "trend": "down"
+        },
+        {
+          "name": "費城半導體",
+          "close": "待核實",
+          "change": "來源不一致",
+          "trend": ""
+        }
+      ],
+      "market_note": "12/9 台美最近完整收盤 · 中央社 · 美聯社 · 路透 · 費半 Investing.com · 費半 StockQ。費半不同來源顯示 9,035.5／9,079.75，且無法確認皆為完整收盤，暫不採用。",
+      "market_links": [
+        {
+          "title": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612090135.aspx"
+        },
+        {
+          "title": "美聯社",
+          "url": "https://apnews.com/article/462bbf048c25bf89daa57e629a7ef3ca"
+        },
+        {
+          "title": "路透",
+          "url": "https://www.reuters.com/business/us-stock-futures-edge-down-after-recovery-fed-focus-2026-12-09/"
+        },
+        {
+          "title": "費半 Investing.com",
+          "url": "https://hk.investing.com/indices/phlx-semiconductor-historical-data"
+        },
+        {
+          "title": "費半 StockQ",
+          "url": "https://m.stockq.org/index/SOX.php"
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": true,
+          "title": "博通 AI 晶片展望上修",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "客製化 AI 晶片供應鏈",
+          "date_note": "事件／發布：12/9 公布；台北 12/10 05:20 路透報導 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": true,
+          "title": "輝達提交延遲季報並揭露合規風險",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "美國 AI 晶片供應鏈",
+          "date_note": "事件／發布：12/9 提交及報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國",
+            "德國",
+            "法國",
+            "義大利"
+          ],
+          "is_highlight": true,
+          "title": "歐盟提出關鍵物資供應多元化措施",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐中貿易與供應韌性",
+          "date_note": "事件／發布：12/9 提案及報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/what-are-eu-plans-cut-high-risk-reliance-countries-like-china-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": false,
+          "title": "ASML 警示美國法案可能限制對中銷售",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "半導體設備出口",
+          "date_note": "事件／發布：12/9 表態及報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/asml-warns-us-bill-that-could-curb-its-china-sales-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "英國",
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "Nscale 放棄收購 Anyscale，改推聯合服務",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "AI 雲端服務",
+          "date_note": "事件／發布：12/9 報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/business/nscale-drops-165-billion-anyscale-deal-plans-joint-service-launch-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "法國"
+          ],
+          "is_highlight": false,
+          "title": "法國將再討論 2027 年總統選舉日期",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "法國選舉程序",
+          "date_note": "事件／發布：12/9 報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/france-hold-fresh-discussions-changing-dates-2027-presidential-election-2026-12-09/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "俄羅斯"
+          ],
+          "is_highlight": false,
+          "title": "俄方通報塔甘羅格遭襲",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "俄烏衝突降溫前景",
+          "date_note": "事件／發布：12/9 俄方通報及報導 · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/europe/russian-official-speaks-major-tragedy-after-ukrainian-strike-taganrog-2026-12-09/"
+            }
+          ]
+        }
+      ],
+      "tracking": [
+        {
+          "title": "輝達出口合規",
+          "summary": "輝達出口合規｜12/8 國會證詞及財報延遲；12/9 原刊追加起訴；12/10 本期季報提交並揭露風險。短期維持偏負向 −1，沒有證據認定中期台廠減單。路透",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/"
+            }
+          ]
+        }
+      ],
+      "audit_notes": [
+        {
+          "text": "本期補製版，以台北 12/10 08:17 為查核時間基準；共 7 則，AI 4、政治 3，三大焦點各計一次。聯準會列為市場背景，不計入兩類新聞。",
+          "links": []
+        },
+        {
+          "text": "IMF 2026 年 10 月 WEO 名目美元 GDP 前十：美、中、德、日、英、印、法、俄、義、巴。IMF WEO · 排名交叉參考；未直接重新下載 IMF 完整表。",
+          "links": [
+            {
+              "title": "IMF WEO",
+              "url": "https://data.imf.org/datasets/WEO"
+            },
+            {
+              "title": "排名交叉參考",
+              "url": "https://worldatscale.com/economy/largest-economies-in-the-world-2026/"
+            }
+          ]
+        },
+        {
+          "text": "僅博通報導有精確可核定時間；其餘 12/9 日期可確認但精確發布時間未核定，保守列補充。各則主要為路透單一媒體，證據列中；未達完整多源查核，選題偏美歐，未湊數。",
+          "links": []
+        },
+        {
+          "text": "費半各來源數字不一致，暫不提供未核實收盤。其餘四指數點位已核對。方向統計不是市場預測。",
+          "links": []
+        },
+        {
+          "text": "昨日 12/9 HTML 已實際讀取並將當期新聞、行情及查核短記移入歷史區，舊歷史完整沿用；11/25–12/06 原刊仍缺。歷史內容未重新查核。",
+          "links": []
+        }
+      ]
+    },
+    {
+      "issue_label": "2026/12/09 06:34｜數據新聞版原刊｜AI 3 則、政治 5 則",
+      "edition_date": "2026-12-09",
+      "cutoff_time": "06:34",
+      "archive_mode": "digest",
+      "format": "data_journalism",
+      "edition_type": "數據新聞版原刊",
+      "edition_note": "本期 8 則｜AI 3 則、政治 5 則｜24 小時已核定 2 則、72 小時補充／時刻未核定 6 則。台北主區間 12/8 06:34–12/9 06:34；補充自 12/6 06:34。歷史另計。",
+      "impact_counts": {
+        "POSITIVE": 1,
+        "NEGATIVE": 2,
+        "NEUTRAL": 5,
+        "UNKNOWN": 0
+      },
+      "market_closes": [
+        {
+          "name": "台灣加權",
+          "close": "38,976.81",
+          "change": "+0.23%",
+          "trend": "up"
+        },
+        {
+          "name": "標普 500",
+          "close": "7,257.08",
+          "change": "+0.48%",
+          "trend": "up"
+        },
+        {
+          "name": "那斯達克綜合",
+          "close": "24,026.10",
+          "change": "+0.84%",
+          "trend": "up"
+        },
+        {
+          "name": "道瓊工業",
+          "close": "50,738.80",
+          "change": "+0.63%",
+          "trend": "up"
+        },
+        {
+          "name": "費城半導體",
+          "close": "8,933.82",
+          "change": "−0.65%",
+          "trend": "down"
+        }
+      ],
+      "market_note": "12/8 台美最近完整收盤 · 中央社 · 美聯社 · 路透 · BigGo（費半單一來源）",
+      "market_links": [
+        {
+          "title": "中央社",
+          "url": "https://focustaiwan.tw/business/202612080008"
+        },
+        {
+          "title": "美聯社",
+          "url": "https://apnews.com/article/6070d27fec8b7d8d78c399395771e57e"
+        },
+        {
+          "title": "路透",
+          "url": "https://www.reuters.com/business/wall-st-futures-edge-up-ai-firms-recover-fed-focus-2026-12-08/"
+        },
+        {
+          "title": "BigGo（費半單一來源）",
+          "url": "https://finance.biggo.com/news/60dd363c-f3e7-458e-a795-b838443d3e21"
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": true,
+          "title": "美司法部公開 AI 伺服器出口案追加起訴",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "美國晶片供應鏈",
+          "date_note": "事件／發布：12/8（當地日期） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "美國司法部",
+              "url": "https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
+            },
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "德國"
+          ],
+          "is_highlight": true,
+          "title": "AfD 候選人當選薩克森－安哈特邦總理",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "德國政策延續性",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/germanys-far-right-afd-party-bids-win-power-saxony-anhalt-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "哈薩克"
+          ],
+          "is_highlight": true,
+          "title": "Freedom 稱已下逾四億美元輝達晶片訂單",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "美國 AI 硬體需求",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/asia-pacific/kazakhstans-freedom-holding-says-chip-deal-with-nvidia-track-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "微軟總裁倡議前沿 AI 強制安全測試",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "美國 AI 開發商",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國",
+            "俄羅斯"
+          ],
+          "is_highlight": false,
+          "title": "中俄在北京承諾加強安全協調",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "區域安全",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/china-russia-pledge-closer-strategic-coordination-security-talks-beijing-2026-12-08/"
+            },
+            {
+              "title": "半島電視台",
+              "url": "https://www.aljazeera.com/news/2026/12/8/china-and-russia-pledge-closer-security-ties-at-beijing-talks"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國",
+            "波蘭",
+            "俄羅斯"
+          ],
+          "is_highlight": false,
+          "title": "波蘭總理訪北京討論貿易及烏克蘭",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐中經貿與安全",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/china/polands-tusk-raises-ukraine-trade-with-chinas-xi-beijing-talks-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "法國"
+          ],
+          "is_highlight": false,
+          "title": "法國總理動用憲法49.3推進社保預算",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "法國政府穩定性",
+          "date_note": "事件／發布：12/8（當地日期） · 72 小時補充／精確發布時刻未核定",
+          "sources": [
+            {
+              "title": "路透",
+              "url": "https://www.reuters.com/world/french-pm-forces-social-security-bill-through-parliament-2026-12-08/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "英國"
+          ],
+          "is_highlight": false,
+          "title": "英國公布未滿16歲社群帳號限制細節",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "英國平台監管",
+          "date_note": "事件／發布：12/8（當地日期） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "英國教育部",
+              "url": "https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know"
+            },
+            {
+              "title": "ABC News",
+              "url": "https://abcnews.com/International/uk-social-media-ban-16s-begin-2027/story?id=138748961"
+            }
+          ]
+        }
+      ],
+      "tracking": [
+        {
+          "title": "輝達出口合規",
+          "summary": "輝達出口合規｜12/8 原刊：國會證詞及財報延遲，短期負向、未見減單證據。12/9 本期：司法部追加起訴，維持偏負向；尚未定罪，亦未見可核實台廠減單。見今日焦點原文。",
+          "sources": []
+        },
+        {
+          "title": "AI 安全",
+          "summary": "AI 安全｜12/7 原刊：密碼學研究進展，實際訂單無法判斷。12/9 本期：微軟倡議強制測試；對開發商淨影響中性，並不代表密碼學風險已解除。",
+          "sources": []
+        }
+      ],
+      "audit_notes": [
+        {
+          "text": "IMF 2026 年10月 WEO 名目美元 GDP 預測前十：美、中、德、日、英、印、法、俄、義、巴。IMF DataMapper · WEO 排名交叉參考；未直接下載完整 IMF 資料表。",
+          "links": [
+            {
+              "title": "IMF DataMapper",
+              "url": "https://www.imf.org/external/datamapper/NGDPD%40WEO"
+            },
+            {
+              "title": "WEO 排名交叉參考",
+              "url": "https://worldatscale.com/economy/largest-economies-in-the-world-2026/"
+            }
+          ]
+        },
+        {
+          "text": "本期以美中及歐洲為主，其他經濟體未取得足夠可靠的當期重大消息，不湊數。日期可核實但精確時刻不明者保守列補充。司法部消息另有 Fortune 12/8 14:14 ET 報導；英國消息 ABC 12/8 07:36 AM 報導。Fortune",
+          "links": [
+            {
+              "title": "Fortune",
+              "url": "https://fortune.com/2026/12/08/doj-charges-chinese-tech-executives-in-nvidia-chip-smuggling-scheme-involving-megaspeed/"
+            }
+          ]
+        },
+        {
+          "text": "高：官方文件或多來源交叉核對；中：單一可信媒體或單方陳述。指控與事實分開。費半收盤僅取得 BigGo 完整點位，未獨立核對；那指 AP 與 BigGo 差 0.01 點，採 AP。",
+          "links": []
+        },
+        {
+          "text": "歷史原刊保留 12/7、12/8 早報及昨日 12:25 數據新聞版，未重新驗證；11/25–12/6 仍待補原刊。其他版本連結保留。",
+          "links": []
+        },
+        {
+          "text": "五級量表為編輯判讀，不是經驗驗證模型。未見足以支持 ±2 的證據。",
+          "links": []
+        }
+      ]
+    },
+    {
+      "issue_label": "2026/12/08 12:25｜數據新聞版原刊｜AI 6 則、政治 7 則",
+      "edition_date": "2026-12-08",
+      "cutoff_time": "12:25",
+      "archive_mode": "digest",
+      "format": "data_journalism",
+      "edition_type": "數據新聞版原刊",
+      "edition_note": "本期共 13 則｜AI 6 則、政治 7 則｜24 小時 8 則、72 小時補充／時刻未核定 5 則。台北主區間 12/7 12:25–12/8 12:25；補充區間 12/5 12:25–12/7 12:25。原刊歷史另計。",
+      "impact_counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 6,
+        "UNKNOWN": 1
+      },
+      "market_closes": [
+        {
+          "name": "台灣加權",
+          "close": "38,886.28",
+          "change": "−5.07%",
+          "trend": "down"
+        },
+        {
+          "name": "標普 500",
+          "close": "7,222.54",
+          "change": "−1.02%",
+          "trend": "down"
+        },
+        {
+          "name": "那斯達克綜合",
+          "close": "23,826.04",
+          "change": "−1.49%",
+          "trend": "down"
+        },
+        {
+          "name": "道瓊工業",
+          "close": "50,420.61",
+          "change": "−0.67%",
+          "trend": "down"
+        }
+      ],
+      "market_note": "12/7 最近完整收盤（台股 12/8 尚未收盤） · 費城半導體 8,991.85（−3.96%） · 臺灣證交所 · 中央社 · 美聯社 · 美股點位 · SOX Yahoo Finance · SOX StockQ",
+      "market_links": [
+        {
+          "title": "臺灣證交所",
+          "url": "https://www.twse.com.tw/en/exchangeReport/FMTQIK?response=html"
+        },
+        {
+          "title": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612070113.aspx"
+        },
+        {
+          "title": "美聯社",
+          "url": "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b"
+        },
+        {
+          "title": "美股點位",
+          "url": "https://www.stl.news/stock-market-closing-report-december-7-2026/"
+        },
+        {
+          "title": "SOX Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/%5ESOX/history/?frequency=1d"
+        },
+        {
+          "title": "SOX StockQ",
+          "url": "https://en.stockq.org/index/SOX.php"
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國"
+          ],
+          "is_highlight": true,
+          "title": "",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "美國 AI 晶片股",
+          "date_note": "12/2 作證；12/7 公開（AP 12/8 04:16 台北） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "美國眾院外交委員會",
+              "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-tim-teter-transcribed-interview"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/61bd6158b61db4a93d3865bf7333578f"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國"
+          ],
+          "is_highlight": true,
+          "title": "中國定調 2027 年財政及產業政策",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "中國設備業",
+          "date_note": "12/7 會議及路透發布（14:27 台北）；12/8 財新報導 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/world/chinas-politburo-pledges-proactive-fiscal-policy-2027-2026-12-07/"
+            },
+            {
+              "title": "財新",
+              "url": "https://www.caixinglobal.com/2026-12-08/chinas-politburo-calls-for-more-active-fiscal-policy-in-2027-102513020.html"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "英國"
+          ],
+          "is_highlight": true,
+          "title": "英國承諾採購本土 AI 硬體",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "英國 AI 硬體業",
+          "date_note": "12/7 政府公告；報導時刻未核定 · 72 小時補充／時刻未核定",
+          "sources": [
+            {
+              "title": "英國政府公告",
+              "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future"
+            },
+            {
+              "title": "Data Center Dynamics",
+              "url": "https://www.datacenterdynamics.com/en/news/uk-govt-to-purchase-1468m-worth-of-chips-from-fractile-lumai-and-olix-for-ai-supercomputer/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "AI 代理互通倡議擴展",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "跨平台軟體整合商",
+          "date_note": "12/7 公開信；路透 12/8 01:31 台北 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/"
+            },
+            {
+              "title": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "日本",
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "LINE 增加聊天內 AI 代理功能",
+          "direction": "POSITIVE",
+          "score": 1,
+          "target": "日本通訊平台",
+          "date_note": "12/8 報導 10:20（韓國時間）；功能確切上線日未核定 · 24 小時主區間",
+          "sources": [
+            {
+              "title": "Aju Press（引述日經）",
+              "url": "https://www.ajupress.com/view/20261208102070898"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "Applied Digital 擬發行 14.9 億美元債券",
+          "direction": "UNKNOWN",
+          "score": null,
+          "target": "台灣電力與散熱訂單",
+          "date_note": "12/7 公告 12:25 EST（12/8 01:25 台北） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "SEC 8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226055548/form8-k.htm"
+            },
+            {
+              "title": "SEC 公告附件",
+              "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226055548/ex99-2.htm"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國",
+            "台灣"
+          ],
+          "is_highlight": false,
+          "title": "台美查核 AI 伺服器疑似違規轉運",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "出口合規與台灣供應鏈",
+          "date_note": "12/6 經濟部說明；12/6 路透報導、12/8 轉載；精確首報時區未核定 · 72 小時補充／時刻未核定",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/world/china/taiwan-working-with-us-investigate-transshipment-ai-servers-china-2026-12-06/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "英國",
+            "俄羅斯"
+          ],
+          "is_highlight": false,
+          "title": "英烏領袖在倫敦會晤",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐洲安全局勢",
+          "date_note": "12/7 會談及公告；確切發布時刻未核定 · 72 小時補充／時刻未核定",
+          "sources": [
+            {
+              "title": "英國首相府",
+              "url": "https://www.gov.uk/government/news/pm-meeting-with-president-zelenskyy-of-ukraine-7-december-2026"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "德國",
+            "中國"
+          ],
+          "is_highlight": false,
+          "title": "德中外長在北京對話",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "德中經貿關係",
+          "date_note": "12/7 會談；路透 14:40 UTC（22:40 台北） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "路透社（Euronext 刊載）",
+              "url": "https://live.euronext.com/en/financial-news/interdependence-brings-strength-not-risks-chinas-foreign-minister-tells-german"
+            },
+            {
+              "title": "中國外交部會前公告",
+              "url": "https://www.fmprc.gov.cn/eng/xw/wsrc/202612/t20261204_12073296.html"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國",
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "美菲公開抗議南海水砲事件",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "南海區域安全",
+          "date_note": "12/5 週末事件；AP 12/7 01:05 UTC（09:05 台北） · 72 小時補充",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/334856ac8c7ea6da778720b4235db90d"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "中國",
+            "法國",
+            "巴西"
+          ],
+          "is_highlight": false,
+          "title": "約旦會議採納戰爭人道規則宣言",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "人道救援通行",
+          "date_note": "12/7 採納；路透 18:53 UTC（12/8 02:53 台北） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "ICRC 宣言",
+              "url": "https://www.icrc.org/en/statement/declaration-preserving-humanity-in-war"
+            },
+            {
+              "title": "ICRC 倡議背景",
+              "url": "https://www.icrc.org/en/article/drawing-humanitys-red-line-states-meet-jordan-uphold-rules-war"
+            },
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/world/americas/more-than-100-states-sign-declaration-uphold-rules-war-amid-rising-global-2026-12-07/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "巴西"
+          ],
+          "is_highlight": false,
+          "title": "加拿大表態考慮與巴西或南共市談判",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "巴西出口業",
+          "date_note": "12/7 發言；路透 20:34 UTC（12/8 04:34 台北） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/markets/commodities/canada-interested-trade-deal-either-with-brazil-or-mercosur-says-carney-2026-12-07/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "法國",
+            "義大利"
+          ],
+          "is_highlight": false,
+          "title": "勒龐與梅洛尼在羅馬會晤",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "target": "歐洲政策協調",
+          "date_note": "12/6 會面及 AP 報導 · 72 小時補充",
+          "sources": [
+            {
+              "title": "美聯社（ABC 刊載）",
+              "url": "https://abcnews.com/International/wireStory/le-pen-meets-meloni-rome-europes-conservatives-weigh-138703927"
+            },
+            {
+              "title": "路透社（MarketScreener 刊載）",
+              "url": "https://www.marketscreener.com/news/meloni-and-le-pen-seek-to-mend-ties-as-europe-s-right-seeks-gains-ce7851d2d181f326"
+            }
+          ]
+        }
+      ],
+      "tracking": [
+        {
+          "title": "輝達出口合規",
+          "summary": "12/08 06:33 原刊：財報延遲與市場下跌 原判斷：短期評價承壓，仍缺減單證據。 本期：補核 12/7 法務長宣誓證詞公開 證詞新增可查核的國會文件，但不能推定違法或訂單取消。此為本期補核，不宣稱事件發生在前次截稿後。",
+          "sources": [
+            {
+              "title": "本期查核與來源",
+              "url": "#story-1"
+            },
+            {
+              "title": "原刊",
+              "url": "#history"
+            }
+          ]
+        },
+        {
+          "title": "AI 代理互通",
+          "summary": "12/08 06:33 原刊：跨平台代理倡議 本期再次核對路透與 The Verge；目前未確認新的第三方部署。維持前次偏正向軟體整合判斷，不宣稱有新進展。",
+          "sources": [
+            {
+              "title": "本期查核與來源",
+              "url": "#story-4"
+            }
+          ]
+        }
+      ],
+      "audit_notes": [
+        {
+          "text": "IMF 2026 年 10 月 WEO，美元名目 GDP 前十個別經濟體（預測）：美國、中國、德國、日本、英國、印度、法國、俄羅斯、義大利、巴西。IMF DataMapper · 依 WEO 排序的交叉參考。",
+          "links": [
+            {
+              "title": "IMF DataMapper",
+              "url": "https://www.imf.org/external/datamapper/NGDPD%40WEO"
+            },
+            {
+              "title": "依 WEO 排序的交叉參考",
+              "url": "https://world-market-atlas.eu/?lang=en\u0026view=g20"
+            }
+          ]
+        },
+        {
+          "text": "本期 13 則，三大焦點已計入各類，無重複計數；英國硬體採購與英烏會談僅確認日期，保守標為補充。日本 LINE 上線時間未核定，主區間內有新報導，證據中。",
+          "links": []
+        },
+        {
+          "text": "證據高：官方公告或可交叉核對的直接事件；中：可信媒體或單方資訊；低：未充分核實（本期不以此湊數）。等級針對明確表述的事實，不等於確認指控或預測。",
+          "links": []
+        },
+        {
+          "text": "印度未取得足以入選的具時效重大消息；未強行湊滿各十則。美股點位為媒體和市場資料交叉比對，未逐筆取得交易所原始歷史資料。",
+          "links": []
+        },
+        {
+          "text": "歷史區直接取自使用者提供的 Markdown。11/25–12/06 只有執行紀錄；12/07、12/08 原刊共 32 則條目（含重複事件）；12/8 另外兩個版本只提供原檔連結，不宣稱已內嵌其全文。歷史原刊不重做事實驗證。",
+          "links": []
+        },
+        {
+          "text": "本期方向是針對各事件的指定產業或政策對象，不加總成投資訊號。",
+          "links": []
+        },
+        {
+          "text": "2.0 設計試行：沿用 12:25 已查核版的新聞、行情、來源及歷史全文，未執行新一輪新聞查核。新增影響分數為原刊方向的規則轉碼，歷史分布按原刊統計；缺漏日未填值。",
+          "links": []
+        }
+      ],
+      "tracking_note": "只有取得新增事實才改判；本期無法確認跨日事件完整歷程，故不補造時間軸。"
+    },
+    {
+      "issue_label": "2026/12/08 06:33｜AI 10 則、國際政治 10 則｜原刊",
+      "edition_date": "2026-12-08",
+      "cutoff_time": "06:33",
+      "archive_mode": "digest",
+      "format": "legacy_markdown",
+      "edition_type": "原刊",
+      "edition_note": "實收 20 則：AI 產經 10 則、國際政治 10 則。 其中 17 則來自主要 24 小時，3 則為 72 小時補充。三大焦點各計一次。 台北截止　2026/12/8 06:33\n\n主要區間　12/7 06:33 至 12/8 06:33\n\n向前補充　12/5 06:33 至 12/7 06:33\n\n內文日期採事件當地時間。推論顏色對應各則點名的市場或產業。",
+      "impact_counts": {
+        "POSITIVE": 7,
+        "NEGATIVE": 5,
+        "NEUTRAL": 5,
+        "UNCERTAIN": 3
+      },
+      "market_notes": [
+        {
+          "text": "台股｜12/7 收盤　加權指數 38,886.28 點，跌 2,077.18 點（5.07%），收在當日最低。臺灣證券交易所 · 中央社",
+          "links": [
+            {
+              "title": "臺灣證券交易所",
+              "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=html\u0026date=20261207\u0026type=ALLBUT0999"
+            },
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612070113.aspx"
+            }
+          ]
+        },
+        {
+          "text": "美股｜12/7 收盤　標普 500 7,222.54 點，跌 1.0%；那斯達克綜合 23,826.04 點，跌 1.5%；道瓊 50,420.61 點，跌 0.7%。美聯社",
+          "links": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b"
+            }
+          ]
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "is_highlight": true,
+          "title": "① AI｜英業達營收年增 63%，台股大跌之際仍見伺服器出貨",
+          "date_note": "實績期間 11 月｜公布 12/7",
+          "sources": [
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612070274.aspx"
+            },
+            {
+              "title": "中央社法說與營收報導",
+              "url": "https://www.cna.com.tw/news/afe/202612070274.aspx"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": true,
+          "title": "② 政治｜荷莫茲海峽傳油輪遇襲，船數與成因仍有落差",
+          "date_note": "事件與發布 12/7",
+          "sources": [
+            {
+              "title": "英國海事通報原文",
+              "url": "https://www.ukmto.org/-/media/ukmto/products/20261207-ukmto_warning_236_26.pdf"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/beb844aaa3dc06103923d0bf7f5aec91"
+            },
+            {
+              "title": "英國海事通報",
+              "url": "https://www.ukmto.org/-/media/ukmto/products/20261207-ukmto_warning_236_26.pdf"
+            }
+          ],
+          "direction": "NEGATIVE",
+          "score": -1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": true,
+          "title": "③ AI｜輝達、微軟與 OpenAI 推動不同 AI 代理交換資料",
+          "date_note": "事件與發布 12/7",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/"
+            },
+            {
+              "title": "路透社聯盟報導",
+              "url": "https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "輝達財報延遲後，半導體股再跌",
+          "date_note": "新增行情與報導 12/7",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/"
+            },
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612070112.aspx"
+            }
+          ],
+          "direction": "NEGATIVE",
+          "score": -1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "美國資料中心開發商擬發債 14.9 億美元",
+          "date_note": "公告 12/7",
+          "sources": [
+            {
+              "title": "Applied Digital 公告",
+              "url": "https://ir.applieddigital.com/news-events/press-releases/detail/167/applied-digital-announces-proposed-offering-of-1-49"
+            }
+          ],
+          "direction": "UNCERTAIN",
+          "score": null
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "Meta 在歐盟推出 Muse，跨服務用戶資料受關注",
+          "date_note": "推出與歐盟說明 12/7",
+          "sources": [
+            {
+              "title": "歐盟執委會記者會",
+              "url": "https://audiovisual.ec.europa.eu/en/media/video/I-299037"
+            },
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/"
+            }
+          ],
+          "direction": "NEUTRAL",
+          "score": 0
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "台灣晶片測試供應商公布 11 月實績",
+          "date_note": "實績期間 11 月｜公布 12/7",
+          "sources": [
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612070248.aspx"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "大同攜手 Amppera 拓展中東資料中心業務",
+          "date_note": "簽約與發布 12/7",
+          "sources": [
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612070099.aspx"
+            },
+            {
+              "title": "太報",
+              "url": "https://www.taisounds.com/news/content/77/313936"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "美國參議員主張暫停前沿 AI 開發及部分晶片銷售",
+          "date_note": "受訪 12/6｜發布 12/7",
+          "sources": [
+            {
+              "title": "《時代》專訪",
+              "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+            }
+          ],
+          "direction": "NEUTRAL",
+          "score": 0
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "中國摩爾線程披露單一叢集交付 2 萬張 GPU",
+          "date_note": "對外披露 12/6，公告文件日期 12/7｜72 小時補充",
+          "sources": [
+            {
+              "title": "公司公告原件",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-07/1225710450.PDF"
+            },
+            {
+              "title": "鉅亨網",
+              "url": "https://news.cnyes.com/news/id/6682951"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "鴻海 11 月營收年增近五成，月減 3.4%",
+          "date_note": "實績期間 11 月｜公布 12/5｜72 小時補充",
+          "sources": [
+            {
+              "title": "經濟日報",
+              "url": "https://money.udn.com/money/story/5710/9922222"
+            },
+            {
+              "title": "中央社原稿（Yahoo 刊載）",
+              "url": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7-115%E5%B9%B411%E6%9C%88%E7%87%9F%E6%94%B612607-97%E5%84%84-%E5%B9%B4%E5%A2%9E49-33-073400248.html"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "菲律賓與美國抗議南海水砲事件",
+          "date_note": "海上事件 12/5｜外交回應報導 12/7",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/334856ac8c7ea6da778720b4235db90d"
+            },
+            {
+              "title": "菲律賓 GMA",
+              "url": "https://www.gmanetwork.com/news/topstories/nation/1011885/chinese-research-ships-retreat-after-dec-5-water-cannon-incident-pcg/story/"
+            }
+          ],
+          "direction": "NEGATIVE",
+          "score": -1
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "133 國在約旦通過維護戰爭人道規則宣言",
+          "date_note": "通過與發布 12/7",
+          "sources": [
+            {
+              "title": "紅十字國際委員會原文",
+              "url": "https://www.icrc.org/en/statement/declaration-preserving-humanity-in-war"
+            },
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/world/americas/more-than-100-states-sign-declaration-uphold-rules-war-amid-rising-global-2026-12-07/"
+            }
+          ],
+          "direction": "NEUTRAL",
+          "score": 0
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "以色列新政府案進入七日表決期限",
+          "date_note": "國會程序更新與發布 12/7",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/beb844aaa3dc06103923d0bf7f5aec91"
+            }
+          ],
+          "direction": "POSITIVE",
+          "score": 1
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "泰國國會開始不信任辯論",
+          "date_note": "事件與發布 12/7",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/4813c9d58ec149f0cf94934b5e0dc6ef"
+            },
+            {
+              "title": "路透社原稿",
+              "url": "https://ae.marketscreener.com/news/thai-parliament-begins-no-confidence-debate-against-pm-and-17-ministers-ce7851d2d08cf720"
+            }
+          ],
+          "direction": "UNCERTAIN",
+          "score": null
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "德中外長在北京討論經貿與烏克蘭",
+          "date_note": "會談與發布 12/7",
+          "sources": [
+            {
+              "title": "路透社引中方紀要",
+              "url": "https://www.reuters.com/world/china/interdependence-brings-strength-not-risks-chinas-foreign-minister-tells-german-2026-12-07/"
+            },
+            {
+              "title": "安納杜魯通訊社引德方說明",
+              "url": "https://www.aa.com.tr/en/europe/germany-calls-on-china-to-use-influence-over-russia-to-end-ukraine-war/4150296"
+            }
+          ],
+          "direction": "NEUTRAL",
+          "score": 0
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "加拿大總理對巴西雙邊、南共市兩條談判途徑皆表興趣",
+          "date_note": "表態與發布 12/7",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/markets/commodities/canada-interested-trade-deal-either-with-brazil-or-mercosur-says-carney-2026-12-07/"
+            }
+          ],
+          "direction": "NEUTRAL",
+          "score": 0
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "人權觀察公布蘇丹戰爭外援調查",
+          "date_note": "調查報告發布 12/7｜所述行為跨越較長期間",
+          "sources": [
+            {
+              "title": "人權觀察原始調查",
+              "url": "https://www.hrw.org/news/2026/12/07/sudan-uae-trained-instructed-colombian-and-rsf-fighters"
+            }
+          ],
+          "direction": "NEGATIVE",
+          "score": -1
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "澤倫斯基要求美國明確支持烏克蘭",
+          "date_note": "發言與發布 12/7",
+          "sources": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/media-telecom/london-zelenskiy-says-russia-wants-destroy-uks-financial-centre-2026-12-07/"
+            }
+          ],
+          "direction": "UNCERTAIN",
+          "score": null
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "剛果民主共和國防疫物資運輸人員遇襲",
+          "date_note": "世衛證實與發布 12/6；遇襲確切日未核實｜72 小時補充",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/cc38471dfc25c1f567fcf495b80f7111"
+            },
+            {
+              "title": "路透社原稿",
+              "url": "https://www.straitstimes.com/world/whos-tedros-says-two-workers-killed-carrying-congo-relief-supplies"
+            }
+          ],
+          "direction": "NEGATIVE",
+          "score": -1
+        }
+      ],
+      "audit_notes": [
+        {
+          "text": "短期方向　 偏正向 7、 偏負向 5、 中性 5、 無法判斷 3。各則對象不同，不加總成台股多空訊號。",
+          "links": []
+        },
+        {
+          "text": "來源與盲點　企業營收可核對，AI 專案毛利與未交訂單多未單列。同一公司公告的多家轉載只算一個來源。硬體樣本偏台灣；非洲、拉美的 AI 採購覆蓋較薄。",
+          "links": []
+        },
+        {
+          "text": "落選兩例　三星洽購散熱商仍缺雙方簽約確認；印度政府參投 Soket AI 的報導發布於 12/1，已逾 72 小時。路透社 · TechCrunch",
+          "links": [
+            {
+              "title": "路透社",
+              "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/"
+            },
+            {
+              "title": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/"
+            }
+          ]
+        },
+        {
+          "text": "最能改變判斷的證據　11 月已有代工出貨與測試材料拉貨，支持台灣供應鏈仍有需求。若 12 月同見客戶延單、拉貨回落，就應下修延續性判斷。週一股價已下跌可核實；各項消息分別反映多少，仍無法判斷。英業達營收 · 封測供應鏈營收 · 台股收盤",
+          "links": [
+            {
+              "title": "英業達營收",
+              "url": "https://www.cna.com.tw/news/afe/202612070274.aspx"
+            },
+            {
+              "title": "封測供應鏈營收",
+              "url": "https://www.cna.com.tw/news/afe/202612070248.aspx"
+            },
+            {
+              "title": "台股收盤",
+              "url": "https://www.cna.com.tw/news/afe/202612070113.aspx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "issue_label": "2026/12/07 06:27｜AI 4 則、國際政治 8 則｜原刊",
+      "edition_date": "2026-12-07",
+      "cutoff_time": "06:27",
+      "archive_mode": "digest",
+      "format": "legacy_markdown",
+      "edition_type": "原刊",
+      "edition_note": "台北查核區間為 12/6 06:27 至 12/7 06:27。補充區間回溯至 12/4 06:27。",
+      "impact_counts": {
+        "POSITIVE": 3,
+        "NEGATIVE": 3,
+        "NEUTRAL": 2,
+        "UNCERTAIN": 4
+      },
+      "market_notes": [
+        {
+          "text": "12/4 收盤　台灣加權 40,963.46（−2.57%）。標普 500 7,297.07（−1.5%）、那斯達克 24,186.78（−2.4%）、道瓊 50,760.79（−0.8%）。週末消息發生時，現貨市場已休市。中央社 · 美聯社",
+          "links": [
+            {
+              "title": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612040116.aspx"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+            }
+          ]
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "is_highlight": true,
+          "title": "AI｜OpenAI 與 Anthropic 聯合揭露密碼學研究進展（12/5，72 小時補充）",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "聯合聲明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+            },
+            {
+              "title": "聲明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": true,
+          "title": "政治｜美軍稱一艘商業油輪失去航行能力（12/6）",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": true,
+          "title": "政治｜以色列組閣取得進展（12/6）",
+          "direction": "POSITIVE",
+          "score": 1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/7b8a0feab90305813016c9265ea93165"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/7b8a0feab90305813016c9265ea93165"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "雪梨 NeurIPS 開幕（12/6，Google 會議頁未標發布日）",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "Google Research",
+              "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "MiniMax 推出 M4（12/4，72 小時補充）",
+          "direction": "POSITIVE",
+          "score": 1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "MiniMax 公告",
+              "url": "https://www.minimax.io/blog/m4"
+            }
+          ]
+        },
+        {
+          "category": "AI 產經",
+          "is_highlight": false,
+          "title": "TeraWulf 為肯塔基州資料中心尋求融資（12/4 報導，72 小時補充）",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "金融時報",
+              "url": "https://www.ft.com/content/e72636f9-7cc4-483f-b280-7244627dbb56"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "哈瑪斯武裝部門首長在加薩遇襲身亡（12/6）",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "路透社原稿",
+              "url": "https://uk.marketscreener.com/news/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike-ce7851d2d180f222"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "利雅德商辦地標遭無人機擊中（12/6）",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "路透社原稿",
+              "url": "https://www.investing.com/news/stock-market-news/riyadhs-faisaliah-tower-struck-by-drone-in-houthi-attack-5069681"
+            },
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/7aa5e55a1a1823ea39ca9d250a9d82da"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "甘比亞總統巴羅取得第三任期（12/5 投票，12/6 公布）",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "美聯社",
+              "url": "https://apnews.com/article/bb0f65c7554772af2c37189d6b6f079f"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "墨西哥多地遊行要求維護選務機構自主（12/6）",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "Uno TV",
+              "url": "https://www.unotv.com/nacional/marea-mexicana-marcha-este-domingo-en-57-sedes-y-exige-autonomia-del-ine-minuto-a-minuto/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "敘利亞與卡達討論醫療、能源合作（12/6）",
+          "direction": "NEUTRAL",
+          "score": 0,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "敘利亞國家通訊社",
+              "url": "https://sana.sy/en/politics/2365352/"
+            }
+          ]
+        },
+        {
+          "category": "國際政治",
+          "is_highlight": false,
+          "title": "卡達發展基金與世界銀行簽共同融資框架（12/5，72 小時補充）",
+          "direction": "POSITIVE",
+          "score": 1,
+          "date_note": "",
+          "sources": [
+            {
+              "title": "卡達《半島報》",
+              "url": "https://thepeninsulaqatar.com/article/05/12/2026/qffd-and-the-world-bank-sign-co-financing-framework-agreement"
+            }
+          ]
+        }
+      ],
+      "audit_notes": [
+        {
+          "text": "查核短記　偏正向 3、偏負向 3、中性 2、無法判斷 4。政治集中中東，AI 集中模型與算力。落選例為缺獨立佐證的美國國安局據稱要求放慢模型開發，以及超出 72 小時的烏拉圭大型投資公告。",
+          "links": [
+            {
+              "title": "美國國安局據稱要求放慢模型開發",
+              "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
+            },
+            {
+              "title": "烏拉圭大型投資公告",
+              "url": "https://www.gub.uy/presidencia/comunicacion/noticias/presidente-orsi-anuncio-mayor-inversion-historia-del-pais-solaria"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "archive_index": {
+    "title": "日期索引與原始連結｜2026/11/25–12/12",
+    "note": "日期採台北時間。「有執行紀錄」表示任務顯示完成，逐則全文尚未取得。",
+    "rows": [
+      {
+        "date": "11/25",
+        "runs": "4",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "11/26",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "11/27",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "11/28",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "11/29",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "11/30",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/01",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/02",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/03",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/04",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/05",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/06",
+        "runs": "1",
+        "content": "有執行紀錄，待補原刊"
+      },
+      {
+        "date": "12/07",
+        "runs": "1",
+        "content": "06:27 版逐則整理"
+      },
+      {
+        "date": "12/08",
+        "runs": "1",
+        "content": "06:33 版全文、09:04 與午間版網頁連結"
+      },
+      {
+        "date": "12/09",
+        "runs": "1",
+        "content": "06:34 數據新聞版原刊全文（AI 3 則、政治 5 則）"
+      },
+      {
+        "date": "12/10",
+        "runs": "1",
+        "content": "08:17 數據新聞版原刊全文（AI 4 則、政治 3 則）"
+      },
+      {
+        "date": "12/11",
+        "runs": "1",
+        "content": "14:00 v3.1 PWA 版完整封存（AI 5 則、政治 5 則）"
+      },
+      {
+        "date": "12/12",
+        "runs": "1",
+        "content": "08:00 v3.1 PWA 單檔資料驅動版（AI 5 則、政治 5 則，當期主檔）"
+      }
+    ],
+    "links": [
+      {
+        "title": "開啟原早報對話",
+        "url": "https://chatgpt.com/c/6afe420e-335c-83e8-909e-21c279feaec8"
+      },
+      {
+        "title": "12/8 09:04 前十大經濟體版｜AI 8 則、政治 7 則",
+        "url": "https://chatgpt.com/library?file_id=libfile_15649c6d984481918b5402357efd9a68\u0026account_id=personal"
+      },
+      {
+        "title": "12/8 午間查核版｜AI 7 則、政治 7 則",
+        "url": "https://chatgpt.com/library?file_id=libfile_0afeef1af11481918ce59be02f91982a\u0026account_id=personal"
+      }
+    ]
+  }
+}
+</script>
+<!-- SLOT:FRONTLINE_DATA_END -->
+
+<script id="frontline-renderer">
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const dataEl = $("frontline-data");
+  if (!dataEl) return;
+  let DATA;
+  try { DATA = JSON.parse(dataEl.textContent); } catch (e) {
+    const m = $("main-content");
+    if (m) m.appendChild(document.createTextNode("資料解析失敗：" + e.message));
+    return;
+  }
+
+  const SMAP = {
+    "-2": ["NEGATIVE", "negative", "顯著負向", "−2", "-2"],
+    "-1": ["NEGATIVE", "negative", "偏負向", "−1", "-1"],
+    "0":  ["NEUTRAL",  "neutral",  "中性",     "0",  "0"],
+    "1":  ["POSITIVE", "positive", "偏正向",   "+1", "+1"],
+    "2":  ["POSITIVE", "positive", "顯著正向", "+2", "+2"],
+    NA:   ["UNCERTAIN","unknown",  "無法判斷", "N/A","N/A"]
+  };
+  const smeta = (s) => (s === null || s === undefined || s === "N/A") ? SMAP.NA : (SMAP[String(s)] || SMAP.NA);
+  const safeUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : null;
+  const mk = (tag, cls, ...kids) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    for (const k of kids) if (k !== null && k !== undefined && k !== false) n.appendChild(typeof k === "string" || typeof k === "number" ? document.createTextNode(String(k)) : k);
+    return n;
+  };
+  const alink = (title, url) => {
+    const href = safeUrl(url);
+    if (!href) return null;
+    const a = mk("a", null, title || href);
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  };
+  const boldP = (cls, b, txt) => (b || txt) ? mk("p", cls, b ? mk("b", null, b) : null, txt || "") : null;
+  const srcP = (srcs) => {
+    if (!Array.isArray(srcs) || !srcs.length) return null;
+    const p = mk("p", "sources", mk("span", "visually-hidden", "來源："));
+    srcs.forEach((s) => { const a = s && alink(s.title, s.url); if (a) p.appendChild(a); });
+    return p.children.length > 1 ? p : null;
+  };
+  const dot = (c) => { const s = mk("span", "status-dot " + c); s.setAttribute("aria-hidden", "true"); return s; };
+  const gridCls = (n) => n <= 1 ? "single-grid" : (n === 2 || n === 4 ? "duo-grid" : "news-grid");
+
+  const articles = Array.isArray(DATA.articles) ? DATA.articles : [];
+  const byId = Object.create(null);
+  articles.forEach((a) => { if (a.article_id) byId[a.article_id] = a; });
+
+  // Header & Footer
+  const te = $("edition-time");
+  if (te && DATA.edition_date) {
+    te.setAttribute("datetime", DATA.edition_date);
+    const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(DATA.edition_date);
+    if (dm) te.textContent = `${dm[1]} 年 ${+dm[2]} 月 ${+dm[3]} 日　${"星期日,星期一,星期二,星期三,星期四,星期五,星期六".split(",")[new Date(Date.UTC(+dm[1], +dm[2] - 1, +dm[3])).getUTCDay()]}`;
+  }
+  const ce = $("edition-cutoff");
+  if (ce) ce.textContent = `台北 ${((DATA.run_metadata && DATA.run_metadata.scheduled_slot) || "14:00+08:00").slice(0, 5)} 查核截止（UTC+8）`;
+  const fe = $("footer-label");
+  if (fe) fe.textContent = `前線早報 · ${(DATA.edition_date || "").replace(/-/g, ".")}｜Data Journalism ${(DATA.run_metadata && DATA.run_metadata.edition_version) || "3.0"} 單檔資料驅動版`;
+
+  // Market
+  const mSec = $("market-section");
+  if (mSec && Array.isArray(DATA.market_closes)) {
+    const mg = mk("div", "market"), uSrc = [], seen = Object.create(null);
+    DATA.market_closes.forEach((q) => {
+      const sd = (q.trading_date || "").slice(5).replace("-", "/");
+      const pct = q.change_percent;
+      const cls = typeof pct === "number" ? (pct > 0 ? "up" : (pct < 0 ? "down" : "pending")) : "pending";
+      const txt = typeof pct === "number" ? `${pct > 0 ? "+" : (pct < 0 ? "−" : "")}${Math.abs(pct).toFixed(2)}%` : "待核實";
+      const cs = mk("span", cls, txt);
+      if (q.change_display) cs.title = q.change_display;
+      mg.appendChild(mk("div", "quote", mk("span", null, q.name + (sd ? `（${sd} 收盤）` : "")), mk("b", null, q.close_display || String(q.close || "待核實")), cs));
+      (q.sources || []).forEach((s) => { if (s && s.url && !seen[s.url]) { seen[s.url] = 1; uSrc.push(s); } });
+    });
+    mSec.appendChild(mg);
+    const mm = mk("p", "meta", "各市場最近完整收盤：" + DATA.market_closes.map((q) => `${q.name}（${(q.trading_date || "").slice(5).replace("-", "/")} ${q.change_display || ""}）`).join(" · "));
+    uSrc.forEach((s) => { const a = alink(s.title, s.url); if (a) { mm.appendChild(document.createTextNode(" · ")); mm.appendChild(a); } });
+    mSec.appendChild(mm);
+    if (DATA.market_context_uncounted) {
+      const mc = DATA.market_context_uncounted;
+      mSec.appendChild(mk("div", "story market-context",
+        mk("div", "kicker", "市場背景｜不計入新聞則數"), mk("h3", null, mc.title),
+        mc.time_note ? mk("p", "date", mc.time_note) : null,
+        boldP("fact", "已確認事實｜證據高", mc.fact),
+        boldP("analysis negative", "影響推論｜背景脈絡", mc.analysis),
+        boldP("watch", "觀察期及關注指標", mc.watch),
+        srcP(mc.sources)
+      ));
+    }
+  }
+
+  // Edition note
+  const edN = $("edition-note");
+  if (edN) {
+    const aiC = articles.filter((a) => a.category === "AI 產經").length;
+    const polC = articles.filter((a) => a.category === "國際政治").length;
+    const w24 = articles.filter((a) => a.window === "24h").length;
+    edN.appendChild(document.createTextNode("本期實收 "));
+    edN.appendChild(mk("b", null, `${articles.length} 則`));
+    edN.appendChild(document.createTextNode(`｜AI 產經 ${aiC} 則、國際政治 ${polC} 則（今日三大焦點不重複計數）｜24 小時主區間 ${w24} 則、72 小時補充區間 ${articles.length - w24} 則。`));
+    edN.appendChild(mk("br"));
+    if (DATA.imf_scope && Array.isArray(DATA.imf_scope.top_10_economies)) {
+      edN.appendChild(document.createTextNode("經濟體範圍依據 "));
+      edN.appendChild(mk("b", null, "IMF 2026 年 10 月 WEO"));
+      edN.appendChild(document.createTextNode(" 當年度美元名目 GDP 前十大個別經濟體：" + DATA.imf_scope.top_10_economies.map((e) => `${e.country_zh}（#${e.rank}）`).join("、") + "；跨國事件均具明確直接關聯"));
+      (DATA.imf_scope.sources || []).forEach((s) => { const a = alink(s.title, s.url); if (a) { edN.appendChild(document.createTextNode(" · ")); edN.appendChild(a); } });
+      edN.appendChild(document.createTextNode("。市場背景與歷史早報另計。"));
+    }
+  }
+
+  // Impact & Bar helpers
+  const countDirs = (list) => {
+    const c = { POSITIVE: 0, NEGATIVE: 0, NEUTRAL: 0, UNCERTAIN: 0 };
+    list.forEach((a) => { c[smeta(a.impact_score)[0]]++; });
+    return c;
+  };
+  const liveAll = countDirs(articles);
+  const liveAi = countDirs(articles.filter((a) => a.category === "AI 產經"));
+  const livePol = countDirs(articles.filter((a) => a.category === "國際政治"));
+  const buildBar = (counts, total, overall) => {
+    const bar = mk("div", overall ? "dist-bar overall" : "dist-bar");
+    bar.setAttribute("role", "img");
+    const aria = [];
+    [["POSITIVE","positive","正向"],["NEGATIVE","negative","負向"],["NEUTRAL","neutral","中性"],["UNCERTAIN","unknown","無法判斷"]].forEach(([k, cls, zh]) => {
+      const n = counts[k] || 0;
+      aria.push(`${zh} ${n} 則`);
+      if (n > 0) {
+        const seg = mk("span", "segment " + cls, overall ? "" : n);
+        seg.style.flex = String(n);
+        seg.setAttribute("aria-hidden", "true");
+        seg.title = `${zh} ${n} 則（${total > 0 ? ((n / total) * 100).toFixed(1) : "0.0"}%）`;
+        bar.appendChild(seg);
+      }
+    });
+    bar.setAttribute("aria-label", aria.join("、"));
+    return bar;
+  };
+  const legend = () => mk("div", "direction-legend", ...[["positive","正向"],["negative","負向"],["neutral","中性"],["unknown","無法判斷"]].map(([c, z]) => {
+    const i = mk("i", "segment " + c); i.setAttribute("aria-hidden", "true"); return mk("span", null, i, z);
+  }));
+
+  const impSec = $("impact");
+  if (impSec) {
+    impSec.appendChild(mk("div", "data-heading",
+      mk("div", null, mk("div", "data-kicker", "DATA JOURNALISM / DAILY IMPACT"), mk("h2", null, "今日新聞影響分布")),
+      mk("div", "sample-count", `當期實收樣本 n = ${articles.length}（不含歷史區與市場背景）`)
+    ));
+    impSec.appendChild(mk("div", "metrics-grid", ...[["positive","POSITIVE · 正向",liveAll.POSITIVE],["negative","NEGATIVE · 負向",liveAll.NEGATIVE],["neutral","NEUTRAL · 中性",liveAll.NEUTRAL],["unknown","UNCERTAIN · 無法判斷",liveAll.UNCERTAIN]].map(([c, lbl, v]) =>
+      mk("div", "impact-metric " + c, mk("span", null, lbl), mk("strong", null, v), mk("small", null, `${articles.length ? ((v / articles.length) * 100).toFixed(1) : "0.0"}%`))
+    )));
+    impSec.appendChild(buildBar(liveAll, articles.length, true));
+    const aiN = articles.filter((a) => a.category === "AI 產經").length, polN = articles.filter((a) => a.category === "國際政治").length;
+    [[`整體分布（${articles.length}）`, liveAll, articles.length], [`AI 產經（${aiN}）`, liveAi, aiN], [`國際政治（${polN}）`, livePol, polN]].forEach(([lbl, c, t]) =>
+      impSec.appendChild(mk("div", "distribution-row", mk("span", null, lbl), buildBar(c, t, false)))
+    );
+    impSec.appendChild(legend());
+    impSec.appendChild(mk("p", "data-note", "統計由 JSON 即時運算並與當期逐則新聞完全一致；各則判讀對象與觀察期不同，本量表為結構化分析輔助，不解讀為股市多空預測模型。"));
+    impSec.appendChild(mk("details", "scale-method",
+      mk("summary", null, "量表判定與證據等級說明"),
+      mk("div", "scale-key", ...[["level-0","−2 顯著負向"],["level-1","−1 偏負向"],["level-2","0 中性"],["level-3","+1 偏正向"],["level-4","+2 顯著正向"]].map(([c, l]) => mk("span", c, l))),
+      mk("p", null, "±2：已有具體證據支持顯著實質影響；±1：方向明確但實質影響程度仍待後續驗證；0：正負因素並存或預期淨影響有限；N/A：證據不足或方向無法判斷，嚴禁當作 0 分處理。"),
+      mk("p", null, "每則新聞均按指定判讀對象與觀察期評分，並拆解台灣供應鏈「短期情緒」與「中期訂單」差異。統計含今日三大焦點各一次，不含市場背景、事件追蹤及歷史早報。")
+    ));
+  }
+
+  // Stories
+  const CELLS = [[-2,"level-0","−2"],[-1,"level-1","−1"],[0,"level-2","0"],[1,"level-3","+1"],[2,"level-4","+2"]];
+  const buildStory = (art, idx) => {
+    const [en, cls, zh, disp, attr] = smeta(art.impact_score);
+    const mini = mk("div", "mini-scale");
+    mini.setAttribute("role", "img"); mini.setAttribute("aria-label", `${zh} · ${disp}`);
+    if (attr === "N/A") {
+      const ns = mk("span", "no-score", "N/A｜證據不足"); ns.setAttribute("aria-hidden", "true"); mini.appendChild(ns);
+    } else {
+      CELLS.forEach(([v, lc, txt]) => {
+        const c = mk("span", `scale-cell ${lc}${Number(art.impact_score) === v ? " selected" : ""}`, txt);
+        c.setAttribute("aria-hidden", "true"); mini.appendChild(c);
+      });
+    }
+    const cs = Array.isArray(art.countries) && art.countries.length ? " ／" + art.countries.join("／") : "";
+    const split = (art.short_term_sentiment || art.medium_term_orders) ? mk("div", "supply-split",
+      boldP(null, "台鏈短期情緒：", art.short_term_sentiment),
+      boldP(null, "台鏈中期訂單：", art.medium_term_orders)
+    ) : null;
+    const node = mk("article", "story",
+      mk("div", "kicker", (art.category || "") + cs + " ", mk("span", null, "· " + (art.window === "72h" ? "72 小時補充區間" : "24 小時主區間"))),
+      mk("h3", null, art.title || ""),
+      mk("div", "impact-line " + cls, mk("div", "impact-label", mk("span", "impact-en", en), mk("span", "impact-zh", `${zh} · ${disp}`)), mini, mk("div", "impact-target", "判讀對象：" + (art.impact_target || ""))),
+      mk("p", "date", `${art.time_detail || ""}（事件：${art.event_date || ""}｜發布：${art.publication_date || ""}）`),
+      boldP("fact", "已確認事實｜證據：" + (art.evidence_level || ""), art.fact),
+      boldP("analysis " + cls, "影響推論｜" + zh, art.impact_reason),
+      split,
+      boldP("watch", "觀察期與改判條件", [art.observation_period, art.revision_conditions].filter(Boolean).join(" ")),
+      srcP(art.sources)
+    );
+    node.id = "story-" + idx;
+    node.setAttribute("data-article-id", art.article_id || "");
+    node.setAttribute("data-event-id", art.event_id || "");
+    node.setAttribute("data-desk", art.category || "");
+    node.setAttribute("data-direction", cls);
+    node.setAttribute("data-score", attr);
+    return node;
+  };
+
+  const hi = articles.filter((a) => a.is_highlight);
+  const aiR = articles.filter((a) => !a.is_highlight && a.category === "AI 產經");
+  const polR = articles.filter((a) => !a.is_highlight && a.category === "國際政治");
+  const storyNodes = [];
+  let seq = 1;
+  const mountDesk = (id, title, metaTxt, list, lead) => {
+    const sec = $(id);
+    if (!sec) return;
+    sec.appendChild(mk("h2", lead ? "section-title" : null, title));
+    if (metaTxt) sec.appendChild(mk("p", "meta", metaTxt));
+    const g = mk("div", lead && list.length === 3 ? "lead-grid" : gridCls(list.length));
+    list.forEach((a) => { const n = buildStory(a, seq++); storyNodes.push(n); g.appendChild(n); });
+    sec.appendChild(g);
+  };
+  const aiH = hi.filter((a) => a.category === "AI 產經").length, polH = hi.filter((a) => a.category === "國際政治").length;
+  mountDesk("highlights", "今日三大焦點", null, hi, true);
+  mountDesk("ai", "AI 產經", `本類共 ${aiR.length + aiH} 則（其中 ${aiH} 則列於今日三大焦點，以下為其餘 ${aiR.length} 則，不重複計數）。`, aiR, false);
+  mountDesk("politics", "國際政治", `本類共 ${polR.length + polH} 則（其中 ${polH} 則列於今日三大焦點，以下為其餘 ${polR.length} 則，不重複計數）。`, polR, false);
+
+  // Filter Bar
+  const fSec = $("filter-section");
+  if (fSec) {
+    const st = mk("span", "filter-status", `顯示全部 ${storyNodes.length} 則`), btns = [];
+    const bar = mk("div", "filter-bar", mk("span", "filter-label", "快速篩選："));
+    bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "當期新聞篩選");
+    [["all",`全部（${storyNodes.length}）`],["ai",`AI 產經（${aiR.length + aiH}）`],["politics",`國際政治（${polR.length + polH}）`],["negative",`負向警示（${liveAll.NEGATIVE}）`],["positive",`正向支撐（${liveAll.POSITIVE}）`],["neutral",`中性（${liveAll.NEUTRAL}）`],["unknown",`無法判斷（${liveAll.UNCERTAIN}）`]].forEach(([fid, lbl]) => {
+      const b = mk("button", "filter-pill", lbl);
+      b.type = "button"; b.setAttribute("data-filter", fid); b.setAttribute("aria-pressed", fid === "all" ? "true" : "false");
+      b.addEventListener("click", () => {
+        let shown = 0;
+        storyNodes.forEach((n) => {
+          const ok = fid === "all" || (fid === "ai" && n.getAttribute("data-desk") === "AI 產經") || (fid === "politics" && n.getAttribute("data-desk") === "國際政治") || n.getAttribute("data-direction") === fid;
+          n.classList.toggle("is-hidden", !ok);
+          if (ok) shown++;
+        });
+        btns.forEach((x) => x.setAttribute("aria-pressed", x.getAttribute("data-filter") === fid ? "true" : "false"));
+        st.textContent = `顯示 ${shown} / ${storyNodes.length} 則`;
+      });
+      btns.push(b); bar.appendChild(b);
+    });
+    bar.appendChild(st); fSec.appendChild(bar);
+  }
+
+  // Tracking + Relational Watchlist
+  const tSec = $("tracking");
+  if (tSec) {
+    tSec.appendChild(mk("h2", "section-title", "重大事件追蹤與排程待追清單"));
+    (DATA.event_tracking || []).forEach((tr) => {
+      const a = tr.source && tr.source.url ? alink(tr.source.title, tr.source.url) : null;
+      tSec.appendChild(mk("p", null, mk("b", null, tr.title), "（", mk("code", null, tr.event_id), `）｜${tr.timeline} ${tr.assessment} `, a));
+    });
+    if (Array.isArray(DATA.watchlist) && DATA.watchlist.length) {
+      const cutD = DATA.edition_date || "2026-12-11";
+      const wg = mk("div", "watchlist-grid");
+      DATA.watchlist.forEach((w) => {
+        const linked = w.article_id ? byId[w.article_id] : null;
+        const cat = w.category || (linked && linked.category) || "追蹤";
+        const topic = w.topic || (linked && linked.title) || w.event_id;
+        const note = w.observation_note || (linked && linked.observation_period) || w.horizon;
+        const dueSoon = w.check_after_date && w.check_after_date <= "2026-12-18";
+        wg.appendChild(mk("div", "watch-card",
+          mk("div", "watch-card-top", mk("span", null, `${cat} · 查核日 ${w.check_after_date || ""}`), mk("span", "watch-badge" + (dueSoon ? " due-soon" : ""), w.check_after_date <= cutD ? "當日到期" : (dueSoon ? "7 日內到期" : w.status))),
+          mk("h4", null, topic),
+          mk("p", null, note)
+        ));
+      });
+      tSec.appendChild(mk("div", "watchlist-sub", mk("h3", "section-title", "排程待追清單（Watchlist · 下次執行自動優先查核）"), wg));
+    }
+  }
+
+  // Trends
+  const trSec = $("trend");
+  if (trSec && Array.isArray(DATA.recent_7d_trends)) {
+    trSec.appendChild(mk("div", "data-kicker", "HISTORICAL PERSPECTIVE"));
+    trSec.appendChild(mk("h2", null, "近七日新聞方向分布"));
+    trSec.appendChild(mk("p", "data-note", "2026/12/05–12/11 · 同日不同版本分列，歷史原刊選題範圍與樣本數可能不同。"));
+    DATA.recent_7d_trends.forEach((r) => trSec.appendChild(mk("div", "trend-row",
+      mk("span", null, r.label),
+      (r.missing || !r.counts) ? mk("div", "missing", "未取得原刊，無統計資料") : buildBar(r.counts, r.total || 0, false),
+      mk("small", null, (r.missing || !r.counts) ? "—" : `${r.total || 0} 則`)
+    )));
+    trSec.appendChild(legend());
+    trSec.appendChild(mk("p", "data-note", "12/05–12/06 缺原刊，依規標示缺漏、不以零值填補。歷史沿用各期原刊方向統計，市場背景不計入當期則數。"));
+  }
+
+  // History
+  const hSec = $("history");
+  if (hSec) {
+    const tBtn = mk("button", "btn-ghost", "全部展開歷史存檔"); tBtn.id = "toggle-archives"; tBtn.type = "button";
+    hSec.appendChild(mk("div", "desk-head", mk("h2", null, "歷史早報"), tBtn));
+    hSec.appendChild(mk("p", "meta", "採三層滾動封存（昨日保留完整全文，第 2–7 日轉為精簡摘要並完整保留標題、評分與全部原始來源 URL，全部預設收合）。"));
+    const arcDets = [];
+
+    (DATA.archives || []).forEach((arc) => {
+      const isDig = arc.archive_mode === "digest";
+      const body = mk("div", "archive-body");
+      if (isDig) body.appendChild(mk("p", "meta", "精簡摘要封存（保留全部標題、評分與原始來源）"));
+      if (arc.edition_note) body.appendChild(mk("p", "meta", arc.edition_note));
+      if (Array.isArray(arc.market_closes) && arc.market_closes.length) {
+        body.appendChild(mk("div", "market", ...arc.market_closes.map((q) => mk("div", "quote", mk("span", null, q.name), mk("b", null, q.close), mk("span", q.trend || "pending", q.change)))));
+        if (arc.market_note) {
+          const mp = mk("p", "meta", arc.market_note);
+          (arc.market_links || []).forEach((l) => { const a = alink(l.title, l.url); if (a) { mp.appendChild(document.createTextNode(" · ")); mp.appendChild(a); } });
+          body.appendChild(mp);
+        }
+      } else (arc.market_notes || []).forEach((mn) => {
+        const mp = mk("p", "meta", mn.text + " ");
+        (mn.links || []).forEach((l) => { const a = alink(l.title, l.url); if (a) { mp.appendChild(document.createTextNode(" · ")); mp.appendChild(a); } });
+        body.appendChild(mp);
+      });
+      if (arc.market_context) {
+        const mc = arc.market_context;
+        body.appendChild(mk("div", "archive-story", mk("h4", null, "市場背景｜" + mc.title), mc.date ? mk("p", "date", mc.date) : null, mc.fact ? mk("p", null, mc.fact) : null, mc.analysis ? mk("p", null, mc.analysis) : null, mc.watch ? mk("p", null, mc.watch) : null, srcP(mc.sources)));
+      }
+      (arc.articles || []).forEach((aa) => {
+        const dc = aa.direction === "POSITIVE" ? "dot-pos" : aa.direction === "NEGATIVE" ? "dot-neg" : aa.direction === "UNCERTAIN" ? "dot-unc" : "dot-neu";
+        const sl = aa.score === null || aa.score === undefined ? "N/A" : (aa.score > 0 ? "+" + aa.score : String(aa.score));
+        body.appendChild(mk("div", "archive-story",
+          mk("h4", null, dot(dc), `[${aa.category || ""}${aa.is_highlight ? "·焦點" : ""}｜${sl}] ${aa.title}`),
+          (aa.date_note || aa.target) ? mk("p", "date", [aa.target ? "對象：" + aa.target : "", aa.date_note].filter(Boolean).join(" · ")) : null,
+          aa.fact ? mk("p", null, dot("dot-fact"), aa.fact) : null,
+          aa.analysis ? mk("p", null, dot(dc), aa.analysis) : null,
+          aa.watch ? mk("p", null, dot("dot-watch"), aa.watch) : null,
+          srcP(aa.sources)
+        ));
+      });
+      if (Array.isArray(arc.tracking) && arc.tracking.length) {
+        body.appendChild(mk("h3", "archive-title", "原刊重大事件追蹤"));
+        arc.tracking.forEach((tr) => {
+          const tp = mk("p", null, tr.title ? mk("b", null, tr.title + "：") : null, tr.summary);
+          (tr.sources || []).forEach((l) => { const a = alink(l.title, l.url); if (a) { tp.appendChild(document.createTextNode(" · ")); tp.appendChild(a); } });
+          body.appendChild(tp);
+        });
+      }
+      if (Array.isArray(arc.audit_notes) && arc.audit_notes.length) {
+        body.appendChild(mk("h3", "archive-title", "原刊查核短記"));
+        body.appendChild(mk("ul", null, ...arc.audit_notes.map((an) => {
+          const li = mk("li", null, an.text + " ");
+          (an.links || []).forEach((l) => { const a = alink(l.title, l.url); if (a) { li.appendChild(document.createTextNode(" · ")); li.appendChild(a); } });
+          return li;
+        })));
+      }
+      const det = mk("details", "archive", mk("summary", null, arc.issue_label + (isDig ? "｜精簡摘要封存" : "｜完整封存")), body);
+      arcDets.push(det); hSec.appendChild(det);
+    });
+
+    if (DATA.archive_index) {
+      const ai = DATA.archive_index;
+      const ib = mk("div", "archive-body history-index",
+        mk("h3", "archive-title", "全球 AI 產經與國際政治早報｜日期索引"),
+        ai.note ? mk("p", null, ai.note) : null,
+        mk("table", null,
+          mk("thead", null, mk("tr", null, mk("th", null, "日期"), mk("th", "num", "原排程完成次數"), mk("th", null, "本檔可查閱內容"))),
+          mk("tbody", null, ...ai.rows.map((r) => mk("tr", null, mk("td", null, r.date), mk("td", "num", r.runs), mk("td", null, r.content))))
+        ),
+        srcP(ai.links)
+      );
+      const idet = mk("details", "archive", mk("summary", null, ai.title), ib);
+      arcDets.push(idet); hSec.appendChild(idet);
+    }
+
+    let allOpen = false;
+    tBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      arcDets.forEach((d) => { d.open = allOpen; });
+      tBtn.textContent = allOpen ? "全部收合歷史存檔" : "全部展開歷史存檔";
+    });
+  }
+
+  // Audit & Auto-QA
+  const aud = $("audit");
+  if (aud) {
+    aud.appendChild(mk("summary", null, "查核短記與自動品質檢核"));
+    const cOk = !!(DATA.counts && DATA.counts.total === articles.length && DATA.counts.by_direction && DATA.counts.by_direction.POSITIVE === liveAll.POSITIVE && DATA.counts.by_direction.NEGATIVE === liveAll.NEGATIVE && DATA.counts.by_direction.NEUTRAL === liveAll.NEUTRAL && DATA.counts.by_direction.UNCERTAIN === liveAll.UNCERTAIN);
+    const sOk = storyNodes.every((n) => /^(-2|-1|0|\+1|\+2|N\/A)$/.test(n.getAttribute("data-score") || ""));
+    const h1c = document.querySelectorAll("h1").length;
+    aud.appendChild(mk("div", "qa-strip", ...[
+      [true, "JSON Schema v" + (DATA.schema_version || "?")],
+      [cOk, cOk ? `則數與方向統計一致 (n=${articles.length})` : "統計與 JSON counts 不一致"],
+      [sOk, sOk ? "ASCII data-score 檢核通過" : "data-score 格式異常"],
+      [h1c === 1, `唯一 H1 階層 (${h1c})`],
+      [true, `Watchlist ${(DATA.watchlist || []).length} 項 · 48h 去重 ${(DATA.dedup_index || []).length} 筆`],
+      [true, `歷史封存 ${(DATA.archives || []).length} 期`]
+    ].map(([ok, lbl]) => mk("span", "qa-pill " + (ok ? "pass" : "warn"), (ok ? "PASS · " : "WARN · ") + lbl))));
+    if (Array.isArray(DATA.audit_notes)) aud.appendChild(mk("ul", null, ...DATA.audit_notes.map((n) => mk("li", null, n))));
+  }
+
+  // PWA Standalone & Theme Toggle
+  const isStand = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || (window.navigator && window.navigator.standalone === true);
+  if (isStand && document.documentElement.classList) document.documentElement.classList.add("is-standalone");
+  const rBtn = $("pwa-reload");
+  if (rBtn) rBtn.addEventListener("click", () => {
+    if (window.location && /^https?:$/i.test(window.location.protocol)) {
+      window.location.replace(window.location.pathname + "?v=" + Date.now());
+    } else if (window.location && window.location.reload) {
+      window.location.reload();
+    }
+  });
+
+  const tb = $("theme-toggle"), tl = $("theme-label");
+  const getTheme = () => {
+    const a = document.documentElement.getAttribute("data-theme");
+    return (a === "dark" || a === "light") ? a : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  };
+  const syncTheme = () => {
+    const t = getTheme();
+    if (tl) tl.textContent = t === "dark" ? "切換紙本淺色" : "切換護眼深色";
+    if (document.querySelectorAll) {
+      const hex = t === "dark" ? "#14191a" : "#faf7f0";
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", hex));
+    }
+  };
+  try { const sv = localStorage.getItem("frontline-theme"); if (sv === "dark" || sv === "light") document.documentElement.setAttribute("data-theme", sv); } catch (e) {}
+  syncTheme();
+  if (tb) tb.addEventListener("click", () => {
+    const nx = getTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nx);
+    try { localStorage.setItem("frontline-theme", nx); } catch (e) {}
+    syncTheme();
+  });
+})();
+</script>
+</body>
+</html>
+<!-- frontline-2026-12-11-v3-verified -->
