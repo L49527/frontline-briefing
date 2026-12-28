@@ -23,7 +23,7 @@ Preserves 100% compatibility with v3.0 / v3.1 `frontline-data` schema_version 3.
   <meta name="apple-mobile-web-app-title" content="前線早報">
   <meta name="application-name" content="前線早報">
   <meta name="description" content="前線早報｜全球 AI 產經與國際政治每日數據新聞早報（溫潤紙感編輯室 PWA 版）">
-  <title>前線早報｜2026 年 12 月 28 日</title>
+  <title>前線早報｜2026 年 12 月 29 日</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -682,14 +682,14 @@ footer {
 <script id="frontline-data" type="application/json">
 {
   "schema_version": 3,
-  "issue_id": "frontline-2026-12-28",
-  "edition_date": "2026-12-28",
-  "cutoff_at": "2026-12-28T06:00:00+08:00",
+  "issue_id": "frontline-2026-12-29",
+  "edition_date": "2026-12-29",
+  "cutoff_at": "2026-12-29T06:00:00+08:00",
   "run_metadata": {
     "edition_version": "3.2",
     "scheduled_slot": "06:00+08:00",
-    "previous_issue_id": "frontline-2026-12-27",
-    "previous_cutoff_at": "2026-12-27T06:00:00+08:00",
+    "previous_issue_id": "frontline-2026-12-28",
+    "previous_cutoff_at": "2026-12-28T06:00:00+08:00",
     "window_gap_hours": 24.0,
     "rollover_policy": {
       "max_full_archives": 1,
@@ -699,10 +699,10 @@ footer {
   },
   "coverage_window": {
     "timezone": "Asia/Taipei (UTC+8)",
-    "primary_24h_start": "2026-12-27T06:00:00+08:00",
-    "primary_24h_end": "2026-12-28T06:00:00+08:00",
-    "supplement_72h_start": "2026-12-25T06:00:00+08:00",
-    "note": "銜接前一期截止點（12/27 06:00），本期實收 8 則（AI 產經 4 則、國際政治 4 則），全數落於 24 小時主區間。"
+    "primary_24h_start": "2026-12-28T06:00:00+08:00",
+    "primary_24h_end": "2026-12-29T06:00:00+08:00",
+    "supplement_72h_start": "2026-12-26T06:00:00+08:00",
+    "note": "銜接前一期截止點（12/28 06:00），本期實收 8 則（AI 產經 4 則、國際政治 4 則），全數落於 24 小時主區間。"
   },
   "imf_scope": {
     "weo_version": "IMF World Economic Outlook (WEO), October 2026 — Resilience Under Strain, Urgent Choices",
@@ -787,339 +787,325 @@ footer {
   },
   "market_closes": [
     {
-      "index_id": "TAIEX",
+      "id": "taiex",
       "name": "台灣加權",
-      "trading_date": "2026-12-24",
-      "close": 38040.02,
-      "close_display": "38,040.02",
-      "change_points": 768.89,
-      "change_percent": 2.06,
-      "change_display": "+768.89（+2.06%）",
+      "market": "TWSE",
+      "trade_date": "2026-12-28",
+      "close": 37870.34,
+      "close_display": "37,870.34",
+      "change": -169.68,
+      "change_percent": -0.45,
+      "change_display": "−169.68（−0.45%）",
       "status": "complete",
       "sources": [
         {
-          "title": "群益期貨 12/24 台股收盤快訊",
-          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26122400438"
+          "title": "非凡新聞：12/28 台股收盤 37,870.34（跌 169.68）",
+          "url": "https://news.ustv.com.tw/newsdetail/20261228A001016"
         },
         {
-          "title": "自由財經 12/24 台股收盤報導",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5682216"
-        },
-        {
-          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/26–12/27 週末休市（沿用 12/24 收盤，12/28 週一恢復交易）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/28 開盤前沿用 12/24 收盤（台股 09:00／美股 22:30 開盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          "title": "經濟日報：12/28 台股高低震盪逾千點失守 38K",
+          "url": "https://money.udn.com/money/story/11112/9966998"
         }
       ]
     },
     {
-      "index_id": "SPX",
+      "id": "sp500",
       "name": "標普 500",
-      "trading_date": "2026-12-24",
-      "close": 7430.93,
-      "close_display": "7,430.93",
-      "change_points": 52.49,
-      "change_percent": 0.71,
-      "change_display": "+52.49（+0.71%）",
+      "market": "US",
+      "trade_date": "2026-12-28",
+      "close": 7418.0,
+      "close_display": "7,418（整數位）",
+      "change": -12.93,
+      "change_percent": -0.17,
+      "change_display": "−0.2%（約 −13 點）",
       "status": "complete",
       "sources": [
         {
-          "title": "AP News 12/24 美股平安夜提前收盤",
-          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
-        },
-        {
-          "title": "Nasdaq.com 12/24 盤後摘要",
-          "url": "https://www.nasdaq.com/articles/nasdaq-sp-500-reach-one-month-closing-highs-ahead-holiday-weekend"
-        },
-        {
-          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/26–12/27 週末休市（沿用 12/24 收盤，12/28 週一恢復交易）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/28 開盤前沿用 12/24 收盤（台股 09:00／美股 22:30 開盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          "title": "Kiplinger：12/28 美股收盤總覽（標普收 7,418，跌 0.2%）",
+          "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
         }
       ]
     },
     {
-      "index_id": "IXIC",
+      "id": "nasdaq",
       "name": "那斯達克綜合",
-      "trading_date": "2026-12-24",
-      "close": 25187.15,
-      "close_display": "25,187.15",
-      "change_points": 158.19,
-      "change_percent": 0.63,
-      "change_display": "+158.19（+0.63%）",
+      "market": "US",
+      "trade_date": "2026-12-28",
+      "close": 25090.0,
+      "close_display": "25,090（整數位）",
+      "change": -97.15,
+      "change_percent": -0.39,
+      "change_display": "−0.4%（約 −97 點）",
       "status": "complete",
       "sources": [
         {
-          "title": "AP News 12/24 美股平安夜提前收盤",
-          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
-        },
-        {
-          "title": "Nasdaq.com 12/24 盤後摘要",
-          "url": "https://www.nasdaq.com/articles/nasdaq-sp-500-reach-one-month-closing-highs-ahead-holiday-weekend"
-        },
-        {
-          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/26–12/27 週末休市（沿用 12/24 收盤，12/28 週一恢復交易）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/28 開盤前沿用 12/24 收盤（台股 09:00／美股 22:30 開盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          "title": "Kiplinger：12/28 美股收盤總覽（那指收 25,090，跌 0.4%）",
+          "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
         }
       ]
     },
     {
-      "index_id": "DJI",
+      "id": "dji",
       "name": "道瓊工業",
-      "trading_date": "2026-12-24",
-      "close": 50539.15,
-      "close_display": "50,539.15",
-      "change_points": 432.69,
-      "change_percent": 0.86,
-      "change_display": "+432.69（+0.86%）",
+      "market": "US",
+      "trade_date": "2026-12-28",
+      "close": 50481.0,
+      "close_display": "50,481（整數位）",
+      "change": -58.15,
+      "change_percent": -0.12,
+      "change_display": "−0.1%（約 −58 點）",
       "status": "complete",
       "sources": [
         {
-          "title": "AP News 12/24 美股平安夜提前收盤",
-          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
-        },
-        {
-          "title": "群益期貨 12/24 道瓊收盤快訊",
-          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26122500055"
-        },
-        {
-          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/26–12/27 週末休市（沿用 12/24 收盤，12/28 週一恢復交易）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/28 開盤前沿用 12/24 收盤（台股 09:00／美股 22:30 開盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          "title": "Kiplinger：12/28 美股收盤總覽（道瓊收 50,481，跌 0.1%）",
+          "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
         }
       ]
     },
     {
-      "index_id": "SOX",
+      "id": "sox",
       "name": "費城半導體",
-      "trading_date": "2026-12-24",
+      "market": "US",
+      "trade_date": "2026-12-24",
       "close": 9743.3,
-      "close_display": "9,743.30",
-      "change_points": -88.0,
-      "change_percent": -0.9,
-      "change_display": "−88.00（−0.90%）",
-      "status": "complete",
+      "close_display": "待核實（前收 9,743.30）",
+      "change": null,
+      "change_percent": null,
+      "change_display": "12/28 完整點位待核實（科技股領跌）",
+      "status": "missing_latest",
       "sources": [
         {
-          "title": "Investing.com 費城半導體 12/24 收盤",
-          "url": "https://www.investing.com/indices/phlx-semiconductor-historical-data"
+          "title": "Kiplinger：12/28 半導體股普遍回落（未列 SOX 點位）",
+          "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
         },
         {
-          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/26–12/27 週末休市（沿用 12/24 收盤，12/28 週一恢復交易）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-        },
-        {
-          "title": "12/28 開盤前沿用 12/24 收盤（台股 09:00／美股 22:30 開盤）",
-          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          "title": "Digg / VantageLetter：12/24 SOX 前收參考",
+          "url": "https://digg.com/world-business/lw52zicy"
         }
       ]
     }
   ],
   "market_context_uncounted": {
-    "title": "12/28（週一）開盤前：台美五大指數沿用 12/24 收盤；緊盯白宮晶片法案簡訊衝擊、SK 海力士 HBM4E 與俄烏升級",
-    "direction_label": "NEUTRAL（盤前背景・不計入篇數）",
-    "summary": "截至台北時間週一（12/28）06:00，台股（09:00 開盤，封關前倒數 4 個交易日）與美股（22:30 開盤）皆尚未開盤，本版依紀律完整沿用 2026/12/24 最近完整／提前收盤點位（台股 38,040.02／+2.06%、標普 7,430.93／+0.71%、那指 25,187.15／+0.63%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。盤前多空因素交錯：白宮簡訊警告晶片法恐引發對台衝突（利空風險偏好）、SK 海力士提前量產 HBM4E（利多 AI 硬體）、俄烏互攻升級與伊朗擬倍增軍費佔比（推升能源與避險情緒）。",
+    "title": "12/28 股匯市震盪消化「美軍空襲古巴」與「晶片管制法案自動生效」雙重衝擊，防禦股逆勢走強、VIX 升至 15.47",
+    "direction_label": "NEUTRAL（市場背景・不計入篇數）",
+    "summary": "台股 12/28 早盤受美晶片管制法案衝擊一度重挫 831 點，終場收斂至下跌 169.68 點（−0.45%）收 37,870.34 點，失守 38K 並留長下影線；美軍空襲古巴哈瓦那港事件發生於台股收盤後。美股 12/28 開低走高收斂跌幅，道瓊、標普、那指分別小跌 0.1%、0.2%、0.4%（Kiplinger 整數位收盤，費半 12/28 精確點位待補核實），恐慌指數 VIX 收漲 4.4% 至 15.47，必需消費等防禦類股逆勢領漲。",
     "sources": [
       {
-        "title": "新光證券：12/25 台美股同步休市公告",
-        "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+        "title": "Kiplinger：Stocks End Lower After US Attacks Cuba (Dec 28, 2026)",
+        "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
       },
       {
-        "title": "經濟日報：台股距 2026 封關剩四個交易日",
-        "url": "https://money.udn.com/money/story/5607/9962826"
+        "title": "非凡新聞：12/28 台股收盤",
+        "url": "https://news.ustv.com.tw/newsdetail/20261228A001016"
       }
     ]
   },
   "articles": [
     {
-      "article_id": "20261228-01",
-      "event_id": "trump-wont-sign-chip-bill-let-become-law-white-house-taiwan-text",
+      "article_id": "20261229-01",
+      "event_id": "singapore-charges-megaspeed-international-nvidia-ai-chip-servers",
       "category": "AI 產經",
       "countries": [
         "美國",
         "中國",
         "台灣（供應鏈關聯）"
       ],
-      "title": "川普拒簽《2026 年出口管制現代化法》但放行自動生效；Axios 揭白宮簡訊警告法案恐致中國對台動武並兩度稱台灣屬中國",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間）",
+      "title": "新加坡成為全球首個刑事起訴國家：正式起訴 Megaspeed 涉共謀非法轉移 576 台輝達 AI 晶片伺服器（逾 1.618 億美元）",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（新加坡警方官方公告・24 小時主區間）",
       "window": "24h",
-      "fact": "據美聯社（AP）12/27 報導，川普宣布不會在《2026 年出口管制現代化法》（S.6088，參院無異議、眾院 331–0 通過）上簽字，但也不會動用否決權，允許其於 2027/01/01 期限屆滿後自動成為法律。同日 Axios 獨家披露一則代表川普發給共和黨議員的白宮簡訊，內容警告該法案將使中國攻擊台灣「不可避免」，並兩度稱「台灣是中國的一部分」，明顯偏離美國長期僅「認知」中方立場而未背書之一中政策表述。白宮官員對 Axios 補充稱法案多數將既有政策法典化，在領袖互動與貿易休兵延長之際恐製造不必要摩擦。",
-      "evidence_level": "高（美聯社一手報導川普表態；Axios 獨家取得白宮簡訊並獲白宮官員回應確認，跨平台交叉核實）",
-      "impact_target": "台積電與台灣半導體地緣風險溢價、美中科技出口管制法制化進程與跨太平洋外交信號",
+      "fact": "新加坡警察部隊（SPF）12/28 發布官方新聞稿，宣布依反犯罪所得法對資料中心業者 Megaspeed International Pte Ltd 提出兩項刑事控罪，指控其共謀非法轉移 576 台內含輝達先進 AI 晶片、總值約 1.618 億美元（另據海峽時報稱總涉案金額逾 2.104 億美元）之伺服器至另一家新加坡公司，成為全球首個對輝達晶片轉口案核心企業啟動刑事起訴的司法管轄區。目前全案在星國累計已起訴 7 家公司與 5 名個人，星國另指派特別檢查官擴大清查其他 3 家關聯企業；美國司法部亦同步偵辦中。",
+      "evidence_level": "高（新加坡警方官方新聞稿一手公告，獲 CNN、Al Jazeera、衛報與路透多方交叉核實）",
+      "impact_target": "東南亞雲端資料中心轉口合規風險、輝達與 AI 伺服器 ODM 海外客戶審核成本",
       "impact_direction": "NEGATIVE",
       "impact_score": -2,
-      "impact_reason": "法案自動生效將把先進 AI 晶片與設備管制鎖入聯邦成文法，大幅壓縮白宮後續談判豁免彈性並加劇北京反制風險；同時外洩簡訊中罕見的涉台措辭直接衝擊市場對美國對台安全承諾之穩定預期，放大短線地緣政治風險溢價。",
-      "short_term_sentiment": "明顯偏空：週一（12/28）台股與美股半導體板塊恐面臨政策生效前獲利了結與地緣措辭發酵之雙重壓力。",
-      "medium_term_orders": "結構審慎：長期來看「非中國區」先進製程訂單仍高度集中於台積電台灣與美國廠，但高比重中國營收之設備與封測鏈恐受合規成本與反制清單影響。",
-      "observation_period": "追蹤 2027/01/01 法案自動生效後，白宮是否發布官方澄清聲明，以及中國商務部是否祭出實質稀土或半導體材料反制。",
-      "revision_conditions": "若白宮與國務院公開澄清重申對台承諾不變且中國僅採象徵性抗議未收緊稀土許可，調升至 NEGATIVE（−1）。",
+      "impact_reason": "司法起訴標誌著針對輝達高階晶片繞道東南亞輸中之執法已從行政調查全面升級為刑事追責，直接迫使星馬區域雲端業者與伺服器組裝供應鏈大幅收緊最終用戶盡職調查（KYC）。",
+      "short_term_sentiment": "明顯偏空：壓抑輝達與東南亞資料中心概念股短線評價，強化市場對 2027/01/01 美晶片管制法案自動生效之合規憂慮。",
+      "medium_term_orders": "結構審慎：短期恐凍結部分星馬二線 Neocloud 業者拉貨與轉單進度，但美系超大型雲端巨頭（Hyperscalers）訂單未受影響，台灣伺服器 ODM 須強化出貨目的地稽核。",
+      "observation_period": "未來 1 至 2 個月追蹤新加坡特別檢查官對另外 3 家關聯企業的清查結果，以及美國司法部後續起訴進展。",
+      "revision_conditions": "若美國司法部確認輝達與主要台系 ODM 均無直接涉案且合規成本可控，調升至 NEGATIVE（−1）。",
       "sources": [
         {
-          "title": "AP / Newsday：Trump says he won't sign chips export control bill but it can become law without him (Dec 27, 2026)",
-          "url": "https://www.newsday.com/news/nation/trump-china-chips-nvidia-controls-y10674"
+          "title": "Singapore Police Force：Megaspeed International Charged Over Illegal Transfer of Nvidia Chip Servers (Dec 28, 2026)",
+          "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct"
         },
         {
-          "title": "10TV (AP)：Trump says he won't sign chips export control bill (Dec 27, 2026)",
-          "url": "https://www.10tv.com/article/syndication/associatedpress/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him/616-e4bf1f9c-9795-44d6-9062-9bc6b71698b5"
+          "title": "Al Jazeera：Singapore charges Megaspeed with illegally transferring Nvidia chips (Dec 28, 2026)",
+          "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
         },
         {
-          "title": "StockAnalysis (citing Axios)：White House text tells GOP lawmakers chip bill will lead to Chinese attack on Taiwan (Dec 27, 2026)",
-          "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/"
+          "title": "CNN：Singapore hits Megaspeed with criminal charges over Nvidia chips (Dec 28, 2026)",
+          "url": "https://www.cnn.com/2026/12/28/business/singapore-criminal-charges-megaspeed-nvidia-chips-intl-hnk"
+        },
+        {
+          "title": "The Guardian：Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling (Dec 28, 2026)",
+          "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china"
         }
       ],
       "is_highlight": true
     },
     {
-      "article_id": "20261228-02",
-      "event_id": "sk-hynix-mass-production-8-high-32gb-hbm4e",
-      "category": "AI 產經",
-      "countries": [
-        "台灣（供應鏈關聯）",
-        "美國（客戶關聯）"
-      ],
-      "title": "SK 海力士領先同業提前啟動全球首款 8 層 32GB HBM4E 量產（16Gbps/pin、能效較 HBM4 提升逾 20%）",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（首爾官方公告・24 小時主區間）",
-      "window": "24h",
-      "fact": "SK 海力士（SK hynix）12/27 於首爾官方宣布完成次世代超高效能 AI 記憶體 HBM4E 開發並提前啟動量產。首批投入量產者為 8 層堆疊（8-High）32GB 規格（單引腳傳輸率達 16Gbps、能效較 HBM4 提升逾 20%），目前率先提供量產級單元予多家全球客戶進行系統級資格認證；公司表示提前量產旨在因應 AI 基礎設施演算法效率提升所帶動的緊湊型 HBM 需求，且先前已於 6 月送樣 12 層 48GB 版本。",
-      "evidence_level": "高（SK 海力士官方新聞室正式公告，並獲彭博、Taipei Times 與 KED Global 同步確認）",
-      "impact_target": "次世代 AI 加速器記憶體頻寬與能耗表現、先進封裝 CoWoS 生態鏈與記憶體產業定價權",
-      "impact_direction": "POSITIVE",
-      "impact_score": 2,
-      "impact_reason": "HBM4E 提前量產並率先進入量產級客戶認證，直接驗證全球頂級 AI 晶片客戶對 2027–2028 年高階算力與低能耗記憶體需求依舊強勁，對沖市場對 AI 資本支出放緩的疑慮。",
-      "short_term_sentiment": "明顯正向：有助 12/28 台股與亞股半導體開盤提振先進封裝、載板、測試介面與記憶體相關族群信心，緩衝美中晶片法政策利空。",
-      "medium_term_orders": "結構利多：加速推進輝達與雲端巨頭次世代平台規格升級，直接帶動台積電先進製程與 CoWoS、日月光投控、欣興／南電與探針卡供應鏈中期訂單能見度。",
-      "observation_period": "未來 1 至 2 季追蹤 HBM4E 通過客戶認證時程、良率爬坡進度與三星／美光跟進量產時間點。",
-      "revision_conditions": "若客戶驗證過程出現重大散熱或良率延誤導致商業出貨推遲逾一季，下調至 POSITIVE（+1）。",
-      "sources": [
-        {
-          "title": "SK hynix Newsroom：SK hynix Completes Development and Begins Mass Production of HBM4E (Dec 27, 2026)",
-          "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
-        },
-        {
-          "title": "Taipei Times (Bloomberg)：SK Hynix launches next-gen chip mass production (Dec 28, 2026)",
-          "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/28/2003870184"
-        },
-        {
-          "title": "KED Global：SK Hynix starts mass production of industry-first 8-layer HBM4E (Dec 27, 2026)",
-          "url": "https://www.kedglobal.com/korean-chipmakers/newsView/ked202612270001"
-        }
-      ],
-      "is_highlight": true
-    },
-    {
-      "article_id": "20261228-03",
-      "event_id": "nvidia-rental-model-us-kill-switch-rule-japan-meti-concern",
+      "article_id": "20261229-02",
+      "event_id": "eu-costa-asml-japan-china-taiwan-react-us-chip-bill",
       "category": "AI 產經",
       "countries": [
         "美國",
+        "中國",
+        "德國（歐盟關聯）",
         "日本",
-        "中國"
+        "台灣（供應鏈關聯）"
       ],
-      "title": "輝達為防範走私轉向海外「只租不賣」、美商務部研擬 AI 晶片遠端停用規則；日本經產相赤澤亮正憂損盟國自主管制權",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間）",
+      "title": "美晶片管制法案 1/1 生效倒數引發跨國反彈：歐盟、ASML 與日本批損自主權，中國外交部回應、台灣駁斥涉台措辭",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（24 小時主區間）",
       "window": "24h",
-      "fact": "據 AsiaAI.FYI 與 Tom's Hardware 12/27 報導，為配合美國更嚴格之反走私法規，輝達正針對難以追蹤之海外地區由「買斷銷售」轉向「設備租賃」模式，意味須自行保留硬體所有權並承擔長達 2 至 7 年資產折舊風險，恐對約 75% 高毛利率構成壓力。同時日本經產相赤澤亮正表態關切，指美方新出口管制措施可能削弱其他國家獨立管理自身出口規則的主權。另據 VLSI.kr 核查，商務部長盧特尼克已於 12/17 聽證會預告將於一個月內發布讓違規流入中國之 AI 晶片「自動遠端停用（Kill Switch）」新規（目前尚無條文全文）。",
-      "evidence_level": "中高（多方產業媒體追蹤，盧特尼克聽證會證言獲確認；惟遠端停用新規條文尚未正式公布）",
-      "impact_target": "輝達毛利率結構、海外區域雲端算力供應商業模式與美日歐出口管制協調",
+      "fact": "在川普宣布不簽署但放行《2026 年出口管制現代化法》自動生效後，12/28 全球各方密集表態。中國外交部發言人毛寧於例行記者會敦促美方停止將經貿與科技問題政治化、武器化；台灣外交部則嚴正駁斥川普相關「台灣屬中國一部分」說法，重申兩岸互不隸屬。歐盟理事會主席柯斯塔（António Costa）批評法案干預他國出口管制自主決定；ASML 警告舊機型與維修受限恐進一步擾亂全球晶片供應鏈；日本經產相赤澤亮正亦重申恐損盟國出口管制主權。受消息衝擊，亞股晶片板塊（三星、SK 海力士等）12/28 同步收低。",
+      "evidence_level": "高（中國外交部官網記者會紀錄與歐盟、ASML、台灣外交部及亞洲股市反應多方核實）",
+      "impact_target": "全球半導體設備供應鏈跨國協調、ASML 維修營收與台海地緣外交穩定度",
       "impact_direction": "NEGATIVE",
       "impact_score": -1,
-      "impact_reason": "從「賣斷晶片」轉向「持有資產並遠端監管」，顯著拉高輝達資產負債表負擔與合規成本，並引發日本等盟國對域外管轄權的反彈，增加跨國 AI 算力部署摩擦。",
-      "short_term_sentiment": "偏謹慎：市場擔憂輝達毛利率與估值模型因資產折舊重估而承壓，短線牽動 AI 伺服器代工鏈本益比。",
-      "medium_term_orders": "中性微偏空：超大型美系雲端業者（Hyperscalers）不受租賃制影響，惟二線海外主權雲／區域雲之拉貨與融資節奏恐放緩。",
-      "observation_period": "未來 4 週追蹤美國商務部遠端停用規則草案全文，以及美日對設備出口管制協調談判。",
-      "revision_conditions": "若商務部暫緩強制遠端停用要求或輝達僅對極少數高風險地區試點租賃，回升至 NEUTRAL（0）。",
+      "impact_reason": "法案引發的衝突已從「美中雙邊」外溢至「美歐日盟友協調裂痕」與台海政治措辭爭議，拉高全球半導體設備與晶圓製造業之合規碎片化風險。",
+      "short_term_sentiment": "偏空震盪：台股 12/28 早盤一度跌逾 831 點、亞股半導體同步走軟，短線仍受元旦生效前夕之政策不確定性干擾。",
+      "medium_term_orders": "結構分化：高階算力加速向非中產能集中，但 ASML 等設備商面臨中國舊機型維修受限，間接牽動整體設備產業交期與研發攤提。",
+      "observation_period": "未來 1 至 2 週追蹤 2027/01/01 法案正式生效後，歐日與華府是否啟動 150 天協商豁免機制及中國實質反制。",
+      "revision_conditions": "若美歐日達成一致的過渡豁免條款且北京未動用稀土出口禁令，回升至 NEUTRAL（0）。",
       "sources": [
         {
-          "title": "Tom's Hardware：Nvidia plans to rent out AI hardware and monitor chips for decades (Dec 27, 2026)",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+          "title": "China MFA：Spokesperson Mao Ning's Regular Press Conference (Dec 28, 2026)",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261228_12087572.html"
         },
         {
-          "title": "AsiaAI.FYI：East Asia AI and Chip News (Dec 27, 2026)",
-          "url": "https://asiaai.fyi/east-asia-ai-chip-news-2026-12-27/"
+          "title": "Emergent：Trump Won't Sign Bill Tightening AI Chip Export Limits — International Reaction (Dec 28, 2026)",
+          "url": "https://emergent.sh/news/trump-wont-sign-ai-chip-export-limits-bill"
         },
         {
-          "title": "VLSI.kr：Nvidia Lobbying Spend Up Eightfold; US Drafts AI Chip Kill-Switch Rule (Dec 27, 2026)",
-          "url": "https://www.vlsi.kr/en/nvidia-lobbying-kill-switch-en/"
+          "title": "Fortune：Asian chip stocks slide as Trump lets sweeping U.S. export bill advance (Dec 28, 2026)",
+          "url": "https://fortune.com/2026/12/28/asian-chip-stocks-slide-trump-export-control-bill/"
+        },
+        {
+          "title": "ABS-CBN (AFP)：Taiwan rejects Trump's reported remarks on Chinese invasion (Dec 28, 2026)",
+          "url": "https://news.abs-cbn.com/news/world/2026/12/28/taiwan-rejects-trump-s-reported-remarks-on-chinese-invasion-1355"
         }
       ],
-      "is_highlight": false
+      "is_highlight": true
     },
     {
-      "article_id": "20261228-04",
-      "event_id": "huawei-ascend-hbm-bottleneck-china-payment-ai-cyber-attacks",
+      "article_id": "20261229-03",
+      "event_id": "ft-crowdstrike-90pct-ai-cyberattacks-banks-gemini-crypto-safeguards",
       "category": "AI 產經",
       "countries": [
-        "中國"
+        "美國",
+        "英國（金融時報報導關聯）"
       ],
-      "title": "中國 AI 雙線信號分歧：DeepSeek／Moonshot 擴大導入華為昇騰惟面臨本土 HBM 瓶頸；另傳逾 50 家中國支付機構遭 AI 驅動入侵",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：12/26 財新報導／12/27 彙整分析（24 小時主區間）",
+      "title": "FT／CrowdStrike 揭露 2026 近九成 AI 輔助網攻集中於近三個月，銀行修補視窗驟縮至不足 24 小時；Google 為 Gemini 加裝密碼學防護",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-27–2026-12-28（24 小時主區間）",
       "window": "24h",
-      "fact": "據 AsiaAI.FYI 12/27 分析，華為預估年營收突破 1 兆元人民幣（約 1,500 億美元），DeepSeek 與 Moonshot AI 持續將訓練與推論轉向昇騰（Ascend）晶片，但華為已要求買家自行籌措 HBM 高頻寬記憶體；摩根士丹利估計中國本土 HBM 產能 2027 年僅足支撐約 8 萬顆加速器，與華為 200 萬顆出貨目標落差懸殊。另據財新 12/26 報導、AI Weekly 12/27 彙整，逾 50 家中國支付機構遭遇 AI 驅動網路入侵，攻擊者竄改 ERP 與銀企直連介面發動詐騙轉帳（至少一家損失數百萬元人民幣）。",
-      "evidence_level": "中（摩根士丹利報告與財新報導經產業日報彙整，具體受損名單與華為真實良率尚無官方審計）",
-      "impact_target": "中國國產 AI 算力自主替代可行性與企業端 AI 代理資安防禦成本",
-      "impact_direction": "UNCERTAIN",
-      "impact_score": null,
-      "impact_reason": "國產算力生態雖加速成型，但受制於 HBM 記憶體與鍵合設備瓶頸，且 AI 驅動金融資安攻擊浮現，多空力量與真實數據透明度不足，依紀律列為 UNCERTAIN（impact_score 設為 null）。",
-      "short_term_sentiment": "觀望分歧：資安事件利多防禦與金融稽核軟體題材，但硬體瓶頸壓抑對中國國產算力全面替代的樂觀預期。",
-      "medium_term_orders": "間接觀察：若中國記憶體廠 CXMT 擴產速度優於預期，或美系 HBM 封裝設備禁令進一步加嚴，將決定非中與中系供應鏈分化幅度。",
-      "observation_period": "未來 1 至 2 季追蹤長鑫存儲（CXMT）HBM 擴產進度與中國央行對支付機構資安稽核新規。",
-      "revision_conditions": "若長鑫存儲證實 HBM 產能大幅突破瓶頸，調升為 POSITIVE（+1）；若支付入侵擴大至系統性金融損失，調降為 NEGATIVE（−1）。",
+      "fact": "據《金融時報》（FT）引述資安大廠 CrowdStrike 副總裁 Adam Meyers 12/28 指出，2026 年約九成的 AI 輔助網路攻擊集中發生於過去三個月，銀行業過去擁有約 30 天的漏洞修補視窗已被 AI 壓縮至不到一天；報告並披露 Principal Financial 曾因 AI 攻擊關閉系統達 12 天，摩根大通與摩根士丹利皆延後部分專案以轉向強化資安防禦。同日 Google DeepMind 亦發布專項聲明，宣布旗下最新 Gemini Carbon 與 Neon 模型新增密碼學分析防護，阻斷破解現行加密標準之應用。",
+      "evidence_level": "高（FT 調查報導引述 CrowdStrike 與大型金融機構，並獲 Google DeepMind 官方部落格同步佐證）",
+      "impact_target": "全球金融機構資安資本支出、前沿模型安全護欄與後量子密碼學（PQC）升級時程",
+      "impact_direction": "NEGATIVE",
+      "impact_score": -1,
+      "impact_reason": "AI 攻擊門檻驟降與修補視窗極度壓縮正迫使全球大型銀行與企業重新分配 IT 預算，將原本用於應用開發的資源急轉至資安防禦與系統停機風險控管。",
+      "short_term_sentiment": "板塊分化：對金融股屬營運風險雜音，但直接激勵台美資安軟體與防禦服務族群逆勢轉強。",
+      "medium_term_orders": "防禦剛性支出上升：2027 年企業資安與零信任架構採購需求明確看增，惟壓縮部分非緊急 AI 應用專案預算。",
+      "observation_period": "未來 1 季觀察美歐銀行監理機構是否針對 AI 漏洞修補時效發布強制合規標準。",
+      "revision_conditions": "若自動化 AI 防禦修補工具順利普及並使重大系統停擺案例明顯下降，回升至 NEUTRAL（0）。",
       "sources": [
         {
-          "title": "AsiaAI.FYI：China's rally to Huawei chips may rest on memory buyers must find (Dec 27, 2026)",
-          "url": "https://asiaai.fyi/east-asia-ai-chip-news-2026-12-27/"
+          "title": "Techmeme (citing Financial Times \u0026 CrowdStrike)：Nearly 90% of 2026 AI cyberattacks hit in last 3 months (Dec 28, 2026)",
+          "url": "https://www.techmeme.com/261228/h0135"
         },
         {
-          "title": "AI Weekly：AI News Today (Dec 27, 2026)",
+          "title": "AI Weekly：Google DeepMind dedicated cryptanalysis safeguards for Gemini (Dec 28, 2026)",
           "url": "https://aiweekly.co/ai-news-today"
         }
       ],
       "is_highlight": false
     },
     {
-      "article_id": "20261228-05",
-      "event_id": "russia-attacks-kill-13-ukraine-first-domestic-missile-strike-bryansk",
+      "article_id": "20261229-04",
+      "event_id": "china-81-article-ai-law-draft-openai-bsd-conjecture-lean",
+      "category": "AI 產經",
+      "countries": [
+        "中國",
+        "美國"
+      ],
+      "title": "中國公布 81 條文綜合 AI 立法草案並呼籲國際合作；OpenAI 宣稱模型在 GitHub 提交完整 BSD 猜想證明（待學界同儕審查）",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-27–2026-12-28（24 小時主區間）",
+      "window": "24h",
+      "fact": "據 Tom's Hardware 12/28 報導，中國發布一部自 2017 年醞釀至今、涵蓋 81 條文之全方位 AI 綜合法律草案，強調安全護欄並呼籲展開國際治理合作。同時，AI Weekly 彙整指出 OpenAI 於 12/27 在其 `openai/math` GitHub 儲存庫合併 PR #11，上傳 8 份合計 2,478 頁手稿與 Lean 形式化驗證碼，宣稱其 AI 已完整證明千禧年難題之一的「樺-斯溫納頓-戴爾（BSD）猜想」完整公式（尚待數學界獨立審查驗證）。",
+      "evidence_level": "中高（立法草案與 GitHub PR 均為公開紀錄，惟 BSD 數學證明仍屬公司單方宣稱、尚未獲學界正式背書）",
+      "impact_target": "中國 AI 國內法制框架清晰度與 AI 形式化推理能力邊界",
+      "impact_direction": "NEUTRAL",
+      "impact_score": 0,
+      "impact_reason": "兩者均屬具里程碑意義之治理與科學事件，但在草案三讀通過及數學界完成獨立驗證前，對近期半導體與 AI 商業市場尚無直接盈虧衝擊。",
+      "short_term_sentiment": "中性平穩：屬中長線制度與技術前沿題材，不構成短線盤面主要驅動力。",
+      "medium_term_orders": "無直接台灣硬體訂單影響；長線可觀察 AI 形式化驗證技術是否外溢至晶片設計 EDA 與軟體驗證自動化。",
+      "observation_period": "未來 1 至 2 季追蹤數學界對 OpenAI Lean 證明之驗證結論，以及中國 AI 草案正式立法時程。",
+      "revision_conditions": "若 OpenAI 證明獲頂級數學界獨立確認無誤，AI 推理能力突破將調升為 POSITIVE（+1）。",
+      "sources": [
+        {
+          "title": "Tom's Hardware：China calls for international cooperation in new 81-article AI law draft (Dec 28, 2026)",
+          "url": "https://www.tomshardware.com/tech-industry"
+        },
+        {
+          "title": "AI Weekly：OpenAI merges PR #11 claiming full BSD proof (Dec 28, 2026)",
+          "url": "https://aiweekly.co/ai-news-today"
+        }
+      ],
+      "is_highlight": false
+    },
+    {
+      "article_id": "20261229-05",
+      "event_id": "us-military-airstrikes-cuba-havana-brazil-germany-uk-india-condemn",
+      "category": "國際政治",
+      "countries": [
+        "美國",
+        "巴西",
+        "德國",
+        "英國",
+        "印度"
+      ],
+      "title": "美軍對古巴哈瓦那港發動空襲：巴西譴責違反《聯合國憲章》，德、英、印齊聲呼籲克制並質疑缺乏國際法依據",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（24 小時主區間）",
+      "window": "24h",
+      "fact": "美國總統川普宣布美軍於 12/28 凌晨對古巴哈瓦那港相關軍事／無人機與飛彈計畫設施執行「精準打擊」，並稱若古巴報復美軍已「上膛待命」。全球主要經濟體迅速回應：巴西外交部強烈譴責此舉為「公然違反國際法與《聯合國憲章》」，呼籲立即停火；德國政府表示目前缺乏足夠證據證明軍事干預符合國際法，呼籲降溫；英國外交部強調須維護國際法並避免區域升級；印度外交部呼籲克制、尊重主權與領土完整並回歸對話。大西洋理事會分析指川普政府意圖藉軍事行動重塑拉美威懾。",
+      "evidence_level": "高（美方公開聲明與巴西、德國、英國、印度外交部官方回應經 NPR、嘉信理財與大西洋理事會交叉核實）",
+      "impact_target": "拉美與加勒比海地緣風險、美軍多線軍事負擔與全球農產品／航運避險情緒",
+      "impact_direction": "NEGATIVE",
+      "impact_score": -2,
+      "impact_reason": "繼中東與俄烏衝突外，美國直接對鄰近的古巴發動空襲，大幅加深全球對單邊軍事行動與跨區域連鎖風險的疑慮，並引發歐洲、拉美與印度等主要經濟體罕見一致的公開質疑。",
+      "short_term_sentiment": "明顯偏空：12/28 美股開盤下挫、VIX 上升 4.4% 至 15.47，郵輪與航空股承壓、軍工股逆勢走高，美元指數維持高檔避險。",
+      "medium_term_orders": "防務需求延續：對台灣科技供應鏈無直接訂單衝擊，但加勒比海與美歐航空飛越禁令恐短線影響區域航運與保險費率。",
+      "observation_period": "未來 72 小時追蹤古巴是否採取報復行動、聯合國安理會緊急會議決議及拉美貿易政策後續反應。",
+      "revision_conditions": "若美方確認行動為一次性且未再發動新一波空襲、區域航運迅速恢復正常，調升至 NEGATIVE（−1）。",
+      "sources": [
+        {
+          "title": "NPR Illinois：World leaders react to U.S. attack on Cuba, predominantly with condemnation (Dec 28, 2026)",
+          "url": "https://www.nprillinois.org/2026-12-28/world-leaders-react-to-u-s-attack-on-cuba-predominantly-with-condemnation"
+        },
+        {
+          "title": "Atlantic Council：On Cuba, what is Trump's end goal? (Dec 28, 2026)",
+          "url": "https://www.atlanticcouncil.org/dispatches/on-cuba-what-is-trumps-end-goal/"
+        },
+        {
+          "title": "Charles Schwab：U.S. Strikes Cuba, Stocks Fall, Led by Tech (Dec 28, 2026)",
+          "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+        }
+      ],
+      "is_highlight": true
+    },
+    {
+      "article_id": "20261229-06",
+      "event_id": "putin-calls-finland-stubb-missile-malfunction-ukraine-70-missile-warning",
       "category": "國際政治",
       "countries": [
         "俄羅斯",
@@ -1127,137 +1113,94 @@ footer {
         "英國（歐盟安全關聯）",
         "法國（歐盟安全關聯）"
       ],
-      "title": "俄軍空襲擴及全烏至少釀 13 死；澤倫斯基宣布烏軍首度「純靠國產飛彈」打擊俄境布良斯克軍工零件廠",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間）",
+      "title": "普丁致電芬蘭總統承認俄飛彈上週越界係「技術故障」；俄軍再襲烏釀 4 死，基輔通報聯合國與北約預警跨年前恐遭 70 枚飛彈空襲",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（24 小時主區間）",
       "window": "24h",
-      "fact": "據半島電視台（Al Jazeera）、Arab News 與 Kyiv Independent 12/27 報導，俄軍耶誕停火後空襲擴大至烏克蘭多地（含基輔、札波羅熱、伊萬諾-弗蘭科夫斯克與西部沃倫州），至少造成 13 人死亡。同日烏克蘭總統澤倫斯基宣布，烏軍首度完全使用國產飛彈與彈道飛彈能力（結合 FP-5、海王星、Sapsan 與 FP-7）打擊俄羅斯布良斯克州生產飛彈電子零件之 Elektrodetal 工廠；俄方州長稱攻擊造成 4 人受傷並波及民用設施。普丁同日受訪稱希望儘快達成和平。",
-      "evidence_level": "高（Al Jazeera、Kyiv Independent、Arab News 與路透引述雙方官方說法多方交叉核實）",
-      "impact_target": "俄烏跨年停火前景、歐洲冬季能源安全與長程飛彈升級風險",
-      "impact_direction": "NEGATIVE",
-      "impact_score": -2,
-      "impact_reason": "俄烏互攻力道在 12/31–01/02 第二段跨年停火前夕顯著升級，特別是烏克蘭展現純國產彈道飛彈打擊俄本土軍工能力，恐觸發俄方更劇烈報復與歐洲安全風險外溢。",
-      "short_term_sentiment": "明顯偏空：疊加德國天然氣儲量創同期新低，推升歐洲能源風險溢價與避險情緒。",
-      "medium_term_orders": "防務與韌性需求剛性：強化歐洲防空與本土軍工投資週期，惟高能源成本持續壓抑歐洲製造業與消費電子終端需求。",
-      "observation_period": "未來 4 天緊盯 12/31–01/02 跨年停火是否如期生效及俄軍是否發動大規模報復打擊。",
-      "revision_conditions": "若美方主導下 12/31 跨年停火順利落地且雙方無重大違規，調升至 NEGATIVE（−1）。",
-      "sources": [
-        {
-          "title": "Al Jazeera：Russian attacks kill at least 13 across Ukraine (Dec 27, 2026)",
-          "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
-        },
-        {
-          "title": "Kyiv Independent：For first time, Ukraine strikes Russian plant with exclusively Ukrainian missiles (Dec 27, 2026)",
-          "url": "https://kyivindependent.com/ukraine-war-latest-for-first-time-ukraine-strikes-russian-plant-with-exclusively-ukrainian-missiles/"
-        },
-        {
-          "title": "Arab News：Russian attacks kill 12 in Ukraine as European nations report drone incursions (Dec 27, 2026)",
-          "url": "https://www.arabnews.com/world/russian-attacks-kill-12-in-ukraine-as-european-nations-report-drone-incursions-3017960"
-        }
-      ],
-      "is_highlight": true
-    },
-    {
-      "article_id": "20261228-06",
-      "event_id": "germany-bdi-industrial-output-fifth-year-decline-gas-storage-low",
-      "category": "國際政治",
-      "countries": [
-        "德國",
-        "英國",
-        "印度"
-      ],
-      "title": "德國工業聯會（BDI）預估 2026 年德國工業產出連五年下滑，儲氣率 44.6% 創同期新低；CEBR 估印度 2031 年超車德國",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間）",
-      "window": "24h",
-      "fact": "據 IntelliNews 12/27 報導，德國工業聯會（BDI）預估德國工業產出將於 2026 年連續第五年萎縮，警告高能源與勞動成本正加速工業產能外移。數據顯示德國製造業產量仍較 2017 年 11 月高峰低 18.5%，每小時製造成本達 49.5 歐元（高於歐盟均值 35 歐元與波蘭 17.1 歐元）；截至 12/17 德國天然氣儲量僅 44.6%，創歷年同期新低。英國經濟與商業研究中心（CEBR）並預估印度將於 2031 年超車德國、英國於 2044 年超越德國成為歐洲最大經濟體。",
-      "evidence_level": "中高（引用 BDI 預測、OECD 季節調整指數與 CEBR 年度報告，屬長期結構總經評估）",
-      "impact_target": "歐元區工業引擎競爭力、德國冬季能源財政補貼壓力與全球製造業外移趨勢",
+      "fact": "芬蘭總統史塔布辦公室 12/28 發表聲明指出，俄羅斯總統普丁主動致電史塔布，承認上週飛入芬蘭領空並遭芬蘭戰機擊落之俄製飛彈係因「技術故障」越界。同日俄軍繼續轟炸烏克蘭造成至少 4 人死亡與基輔停電；澤倫斯基與烏軍參謀本部指出，情報顯示俄軍正籌備於跨年（12/31–01/02）第二段臨時停火前夕發動多達 70 枚飛彈之大規模打擊，烏國外交部已正式發函通報聯合國、歐盟與北約。",
+      "evidence_level": "高（芬蘭總統府官方聲明、烏克蘭外交部通報經 AP、Kyiv Independent 與 Washington Times 交叉核實）",
+      "impact_target": "北約東翼邊境誤判風險、歐洲冬季電力安全與 12/31 跨年停火落實率",
       "impact_direction": "NEGATIVE",
       "impact_score": -1,
-      "impact_reason": "天然氣庫存創低疊加俄烏戰火未歇，使德國去工業化風險於 2027 年初進一步顯現，連帶壓抑歐洲整體資本支出與工控／車用市場復甦。",
-      "short_term_sentiment": "偏謹慎：歐股與歐元區工業／汽車板塊承壓，避險資金偏重美元與高成長科技。",
-      "medium_term_orders": "結構影響：歐洲車用與工控訂單動能偏弱，惟印度等高成長新興市場接棒基礎設施與電子製造投資，有助台灣科技鏈分散區域風險。",
-      "observation_period": "未來 1 季追蹤德國冬季天然氣消耗率、歐盟能源價格走勢及歐洲央行（ECB）降息節奏。",
-      "revision_conditions": "若德國新年度工業訂單反彈且能源價格明顯回落，調升至 NEUTRAL（0）。",
+      "impact_reason": "普丁親自致電芬蘭降低北約邊境立即升級風險（正面降溫訊號），但俄烏前線轟炸未停且面臨 70 枚飛彈襲擊預警，整體仍對跨年停火與歐洲能源構成負面壓力。",
+      "short_term_sentiment": "偏謹慎：俄烏消息對歐洲天然氣與避險資產維持支撐。",
+      "medium_term_orders": "歐洲防空與電網韌性資本支出維持剛性。",
+      "observation_period": "未來 72 小時緊盯 12/31–01/02 跨年第二段停火是否順利啟動，以及是否發生大規模飛彈襲擊。",
+      "revision_conditions": "若跨年前確實爆發大規模基礎設施摧毀性攻擊，下調至 NEGATIVE（−2）；若 12/31 停火順利履行，調升至 NEUTRAL（0）。",
       "sources": [
         {
-          "title": "IntelliNews：UK to overtake Germany economy, as it shrinks for a fifth year in a row (Dec 27, 2026)",
-          "url": "https://www.intellinews.com/uk-to-overtake-germany-economy-as-it-shrinks-for-a-fifth-year-in-a-row/"
+          "title": "Kyiv Independent：Putin confesses to missile incursion in call with Finnish president (Dec 28, 2026)",
+          "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president/"
+        },
+        {
+          "title": "Washington Times：Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire (Dec 28, 2026)",
+          "url": "https://www.washingtontimes.com/news/2026/dec/28/russian-strikes-ukraine-kill-four-bring-new-blackouts-ahead-planned/"
+        },
+        {
+          "title": "NV Ukraine：Ukraine alerts UN, NATO and EU to threat of massive new Russian attack (Dec 28, 2026)",
+          "url": "https://english.nv.ua/nation/ukraine-alerts-un-nato-and-eu-to-threat-of-massive-new-russian-missile-and-drone-attack-50671480.html"
         }
       ],
       "is_highlight": false
     },
     {
-      "article_id": "20261228-07",
-      "event_id": "israel-eisenkot-protests-hezbollah-commander-strike-watch-20261214-09",
+      "article_id": "20261229-07",
+      "event_id": "israel-expands-strikes-eastern-lebanon-jeopardizing-june-ceasefire",
       "category": "國際政治",
       "countries": [
         "美國"
       ],
-      "title": "以色列爆反政府暴力示威逾百人被捕、總理艾森科特誓言強硬回應；以軍空襲黎巴嫩擊斃真主黨高官（到期追蹤 `watch-20261214-09`）",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間・到期追蹤更新）",
+      "title": "以色列繼擊斃真主黨高官後將空襲擴大至黎巴嫩東部，危及 6 月以來維持之停火框架",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（24 小時主區間）",
       "window": "24h",
-      "fact": "據美聯社（AP）與 CTV News 12/27 報導，以色列特拉維夫爆發數萬人反對新總理艾森科特（Gadi Eisenkot）政府之示威並演變為衝突，警方逮捕逾 100 人、逾 70 人送醫，艾森科特誓言以「強硬手段」回應暴力。同時，前一日晚間以軍空襲貝魯特東南 Dohet al-Hoss 擊斃真主黨參謀長級指揮官 Hajj Abu Issa，導致貝魯特機場一度暫停航班，真主黨週日舉行葬禮。本次亦同步檢核到期追蹤 `watch-20261214-09`：艾森科特赴美會見川普後，中東加薩與黎巴嫩低強度衝突仍在延續，尚未形成全面停火。",
-      "evidence_level": "高（AP 與 CTV News 一手現場報導，交叉核實傷亡與停飛資訊）",
-      "impact_target": "以色列新政府執政穩定度、美以中東停火協調進度與黎巴嫩邊境復燃風險",
+      "fact": "據 StoneX 12/28 晨間市場評論追蹤，以色列軍方繼週六（12/26）在貝魯特南部擊斃真主黨高階軍事指揮官後，週日進一步將空襲範圍擴大至黎巴嫩東部，使自今年 6 月以來勉強維持的停火協議面臨進一步破裂風險。",
+      "evidence_level": "中高（金融機構晨報追蹤區域戰況，延續前一日 AP 現場報導脈絡）",
+      "impact_target": "中東停火穩定度、區域能源航運風險溢價",
       "impact_direction": "NEGATIVE",
       "impact_score": -1,
-      "impact_reason": "以色列國內政治撕裂加劇疊加定點斬首真主黨高官，壓縮美以推動加薩與區域長久停火之政治空間，使中東局勢持續處於高摩擦狀態。",
-      "short_term_sentiment": "偏謹慎：區域衝突未見全面降溫，維持油價地緣支撐。",
-      "medium_term_orders": "無直接台灣科技供應鏈訂單衝擊；持續觀察紅海航運繞行與歐洲航線運價變化。",
-      "observation_period": "未來 2 週追蹤真主黨是否對以色列北部發動報復，以及以色列內閣對抗議浪潮的後續處置。",
-      "revision_conditions": "若美以與沙烏地正常化談判取得重大突破且黎巴嫩達成實質停火，調升至 NEUTRAL（0）。",
+      "impact_reason": "打擊地理範圍向黎巴嫩東部外擴，拉高真主黨進行報復性火箭或無人機攻擊的機率，延續中東緊張局面。",
+      "short_term_sentiment": "偏謹慎：疊加古巴局勢，共同推升美元與原油地緣底價。",
+      "medium_term_orders": "無直接台灣科技供應鏈訂單衝擊。",
+      "observation_period": "未來 1 週觀察美方是否介入重新穩固 6 月停火框架。",
+      "revision_conditions": "若以色列與真主黨透過斡旋回復停火約束，回升至 NEUTRAL（0）。",
       "sources": [
         {
-          "title": "AP News：Eisenkot vows firm response to Tel Aviv protests, and other Mideast news (Dec 27, 2026)",
-          "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-27-december-2026-06b9ffa293c44917b64384025629e09f"
-        },
-        {
-          "title": "CTV News：Eisenkot vows a 'firm hand' after violent anti-government protests (Dec 27, 2026)",
-          "url": "https://www.ctvnews.ca/world/mideast-conflict/article/eisenkot-vows-a-firm-hand-after-violent-anti-government-protests-and-other-mideast-news/"
+          "title": "StoneX：Morning Commentary for December 28, 2026 (Mideast \u0026 Lebanon Update)",
+          "url": "https://www.stonex.com/en-gb/insights/perspective-morning-commentary-for-december-28-2026-12-28/"
         }
       ],
       "is_highlight": false
     },
     {
-      "article_id": "20261228-08",
-      "event_id": "iran-budget-double-military-spending-centcom-f16-closed",
+      "article_id": "20261229-08",
+      "event_id": "pentagon-removes-cxmt-restricted-list-micron-slides",
       "category": "國際政治",
       "countries": [
-        "美國"
+        "美國",
+        "中國"
       ],
-      "title": "伊朗總統擬將 2027 國防預算佔比倍增至 12.9% 維持飛彈全天候生產；結案確認荷莫茲 F-16 墜毀案係 12/4 美軍誤擊",
-      "event_date": "2026-12-27",
-      "publication_date": "2026-12-27",
-      "time_detail": "事件／發布：2026-12-27（24 小時主區間・含 `watch-20261227-07` 核實結案）",
+      "title": "美國五角大廈將中國記憶體大廠長鑫存儲（CXMT）移出受限名單，美光（Micron）股價應聲下跌 1.8%——與國會晶片法形成政策拉鋸",
+      "event_date": "2026-12-28",
+      "publication_date": "2026-12-28",
+      "time_detail": "事件／發布：2026-12-28（24 小時主區間）",
       "window": "24h",
-      "fact": "據路透引述伊朗國營媒體、JNS 12/27 報導，伊朗總統裴澤斯基安向國會提交預算提案，擬將下一年度軍事支出提高至公共預算 12.9%，為 2024 年通過之五年發展計畫 5% 下限的兩倍以上，並強調將確保「飛彈與無人機全天候生產」（該提案尚待國會辯論表決）。同時針對前一期到期項目 `watch-20261227-07` 完成一手查核：荷莫茲海峽美軍 F-16 墜毀事件實發生於 **2026/12/4**，美軍中央司令部（CENTCOM）已初步認定係友軍「錯誤瞄準（incorrect targeting）」所致而非伊朗擊落，予以更正結案。",
-      "evidence_level": "高（路透引述伊朗官方國會發言影片；CENTCOM 12/6 聲明交叉核實 F-16 案正確日期與原因）",
-      "impact_target": "波斯灣軍備競賽風險、荷莫茲海峽航道安全預期與全球原油風險溢價",
-      "impact_direction": "NEGATIVE",
-      "impact_score": -2,
-      "impact_reason": "即便 F-16 案排除敵火升級因素，伊朗公開提案將國防預算佔比倍增並強調飛彈無人機全天候生產，顯示德黑蘭正為長期高強度區域對抗預作準備，顯著墊高 2027 年中東能源航道與原油風險。",
-      "short_term_sentiment": "偏空警戒：強化市場對中東軍備升級與油價底部支撐之預期。",
-      "medium_term_orders": "無直接科技訂單利多；但能源與海運保險成本維持高檔將牽制全球通膨回落速度與央行降息空間。",
-      "observation_period": "未來 1 至 2 個月追蹤伊朗國會是否正式通過 12.9% 國防預算案及美方新一輪制裁動向。",
-      "revision_conditions": "若伊朗國會大幅刪減軍費提案或美伊透過卡達／巴基斯坦渠道達成實質降溫協議，調升至 NEGATIVE（−1）。",
+      "fact": "據 Kiplinger 12/28 盤後市場報導，美國記憶體大廠美光科技（Micron, MU）當日股價下跌 1.8%，除了受整體晶片出口管制法案即將於元旦生效拖累外，亦受到「五角大廈將中國競爭對手長鑫存儲（CXMT）自受限企業名單移除」消息壓力。惟截至本版查核截止時點，尚待取得五角大廈官方更新名單之正式公報原文說明移出理由。",
+      "evidence_level": "中（Kiplinger 盤後報導揭露，尚待美國國防部官方新聞稿原文進一步交叉核實）",
+      "impact_target": "美中 DRAM／記憶體競爭格局與華府行政部門對中科技管制政策一致性",
+      "impact_direction": "UNCERTAIN",
+      "impact_score": null,
+      "impact_reason": "一方面國會強制推進《出口管制現代化法》全面加嚴封鎖，另一方面卻傳出五角大廈移除長鑫存儲受限名單，行政與立法端政策訊號明顯矛盾且欠缺官方詳細說明，依紀律列為 UNCERTAIN（impact_score 嚴格設為 null）。",
+      "short_term_sentiment": "觀望分歧：壓抑美光與非中 DRAM 族群短線情緒，市場等待五角大廈官方澄清。",
+      "medium_term_orders": "待確認：若 CXMT 獲得更多海外設備與資金管道，將對中低階 DRAM 供給造成中長期變數。",
+      "observation_period": "未來 72 小時追查美國國防部（DoD）1260H 名單更新正式公告原文。",
+      "revision_conditions": "若國防部證實移出屬確定行政決議且開放美系供應商恢復部分合作，調降為 NEGATIVE（−1，對美光）；若屬誤報則撤銷或改判 NEUTRAL（0）。",
       "sources": [
         {
-          "title": "JNS (citing Reuters)：Iran plans to more than double military spending, president says (Dec 27, 2026)",
-          "url": "https://www.jns.org/news/world/iran-plans-to-more-than-double-military-spending-president-says"
-        },
-        {
-          "title": "The Times of Israel：F-16 jet went down after 'incorrect targeting' by friendly aircraft, US military says (Dec 6, 2026)",
-          "url": "https://www.timesofisrael.com/liveblog_entry/f-16-jet-went-down-after-incorrect-targeting-by-friendly-aircraft-us-military-says/"
-        },
-        {
-          "title": "ANI News：CENTCOM Dec 4 F-16 preliminary assessment (Dec 7, 2026)",
-          "url": "https://www.aninews.in/news/world/middle-east/after-centcoms-account-irans-irgc-claims-us-carried-out-precise-strike-on-f-16c20261207052644/"
+          "title": "Kiplinger：Stocks End Lower After US Attacks Cuba — Semis \u0026 Micron / CXMT (Dec 28, 2026)",
+          "url": "https://www.kiplinger.com/investing/stocks/stocks-end-lower-after-us-attacks-cuba-stock-market-today"
         }
       ],
       "is_highlight": false
@@ -1265,30 +1208,30 @@ footer {
   ],
   "event_tracking": [
     {
-      "title": "美晶片法拒簽放行自動生效與白宮涉台簡訊（watch-20261222-01 更新）",
-      "timeline": "12/27 川普宣布拒簽《2026 年出口管制現代化法》但允許 1/1 自動生效；同日 Axios 揭露白宮簡訊警告恐致中國對台動武並兩度稱台灣屬中國。",
-      "assessment": "緊盯 2027/01/01 自動生效後白宮是否澄清涉台措辭，以及中國商務部對稀土許可之反制動作。",
+      "title": "新加坡刑事起訴 Megaspeed，晶片反走私升格刑事執法",
+      "timeline": "12/28 新加坡警方依反犯罪所得法對 Megaspeed 提出兩項刑事控罪（576 台輝達伺服器、逾 1.618 億美元）；星國特別檢查官同步清查另外 3 家關聯企業。",
+      "assessment": "搭配 2027/01/01 美國《出口管制現代化法》自動生效，東南亞雲端客戶 KYC 與伺服器出貨稽核將進入史上最嚴期。",
       "source": {
-        "title": "AP / Newsday 12/27",
-        "url": "https://www.newsday.com/news/nation/trump-china-chips-nvidia-controls-y10674"
+        "title": "Singapore Police Force 12/28",
+        "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct"
       }
     },
     {
-      "title": "俄烏互攻升級：烏克蘭首度純國產飛彈打擊俄本土（watch-20261227-05 更新）",
-      "timeline": "12/27 俄軍空襲擴及全烏釀至少 13 死；烏軍首度純靠國產飛彈打擊布良斯克 Elektrodetal 軍工零件廠。",
-      "assessment": "12/31–01/02 第二段跨年停火前景嚴峻，須密切監控歐洲能源與北約東翼防空警戒。",
+      "title": "美軍空襲古巴引發多國批評（新增追蹤）",
+      "timeline": "12/28 凌晨美軍打擊古巴哈瓦那港軍事設施；巴西強烈譴責違反國際法，德、英、印呼籲克制並要求舉證。",
+      "assessment": "目前市場反應相對克制（VIX 15.47），後續密切觀察古巴是否報復及拉美／航運貿易溢出效應。",
       "source": {
-        "title": "Al Jazeera 12/27",
-        "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
+        "title": "NPR Illinois 12/28",
+        "url": "https://www.nprillinois.org/2026-12-28/world-leaders-react-to-u-s-attack-on-cuba-predominantly-with-condemnation"
       }
     },
     {
-      "title": "到期追蹤結案：荷莫茲 F-16 墜毀案（watch-20261227-07）與美以會談後局勢（watch-20261214-09）",
-      "timeline": "經 CENTCOM 聲明核實 F-16 墜毀實發生於 12/4 且屬友軍「錯誤瞄準」；艾森科特國內爆反政府衝突且以軍擊斃真主黨高官。",
-      "assessment": "watch-20261227-07 更正結案；轉而追蹤伊朗國會 12.9% 國防預算案表決與真主黨報復動向。",
+      "title": "俄烏跨年停火倒數：基輔預警 70 枚飛彈襲擊（watch-20261227-05 追蹤）",
+      "timeline": "12/28 普丁致電芬蘭總統稱越界飛彈係技術故障；俄軍續襲烏克蘭致 4 死，基輔向聯合國、北約與歐盟預警。",
+      "assessment": "持續緊盯 12/31–01/02 第二段臨時停火執行狀況。",
       "source": {
-        "title": "AP News 12/27",
-        "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-27-december-2026-06b9ffa293c44917b64384025629e09f"
+        "title": "Kyiv Independent 12/28",
+        "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president/"
       }
     }
   ],
@@ -1305,12 +1248,23 @@ footer {
       "observation_note": "觀察期：未來 7 天緊盯 2026 年底前是否出現新一波俄軍大規模飛彈攻擊，以及 12/31–01/02 跨年停火協商是否破局。"
     },
     {
+      "watch_id": "watch-20261229-08",
+      "article_id": "20261229-08",
+      "event_id": "pentagon-removes-cxmt-restricted-list-micron-slides",
+      "check_after_date": "2026-12-31",
+      "horizon": "追查美國國防部（DoD）是否正式公告將長鑫存儲（CXMT）移出受限名單與移出理由",
+      "status": "active"
+    },
+    {
       "watch_id": "watch-20261228-01",
       "article_id": "20261228-01",
       "event_id": "trump-wont-sign-chip-bill-let-become-law-white-house-taiwan-text",
       "check_after_date": "2027-01-02",
       "horizon": "追蹤 2027/01/01《出口管制現代化法》自動生效後白宮是否澄清涉台簡訊，及中方實質反制",
-      "status": "active"
+      "status": "active",
+      "category": "AI 產經",
+      "topic": "川普拒簽《2026 年出口管制現代化法》但放行自動生效；Axios 揭白宮簡訊警告法案恐致中國對台動武並兩度稱台灣屬中國",
+      "observation_note": "觀察期：追蹤 2027/01/01 法案自動生效後，白宮是否發布官方澄清聲明，以及中國商務部是否祭出實質稀土或半導體材料反制。"
     },
     {
       "watch_id": "watch-20261225-05",
@@ -1427,7 +1381,10 @@ footer {
       "event_id": "iran-budget-double-military-spending-centcom-f16-closed",
       "check_after_date": "2027-01-15",
       "horizon": "追蹤伊朗國會審議 12.9% 國防預算提案結果及荷莫茲海峽安全動態",
-      "status": "active"
+      "status": "active",
+      "category": "國際政治",
+      "topic": "伊朗總統擬將 2027 國防預算佔比倍增至 12.9% 維持飛彈全天候生產；結案確認荷莫茲 F-16 墜毀案係 12/4 美軍誤擊",
+      "observation_note": "觀察期：未來 1 至 2 個月追蹤伊朗國會是否正式通過 12.9% 國防預算案及美方新一輪制裁動向。"
     },
     {
       "watch_id": "watch-20261218-01",
@@ -1461,6 +1418,14 @@ footer {
       "category": "AI 產經",
       "topic": "美印臨時貿易協議「實質談結」：印度未來五年擬採購 5,000 億美元美貨，涵蓋 GPU 與資料中心設備",
       "observation_note": "觀察期：未來 1 至 2 季追蹤美印正式文本簽署日期、美方對印度現行 10%／25% 關稅豁免幅度及首批資料中心採購合約。"
+    },
+    {
+      "watch_id": "watch-20261229-01",
+      "article_id": "20261229-01",
+      "event_id": "singapore-charges-megaspeed-international-nvidia-ai-chip-servers",
+      "check_after_date": "2027-01-20",
+      "horizon": "追蹤新加坡特別檢查官對 Megaspeed 與另外 3 家關聯企業之調查進展及美國司法部起訴動態",
+      "status": "active"
     },
     {
       "watch_id": "watch-20261219-06",
@@ -1663,41 +1628,6 @@ footer {
   ],
   "dedup_index": [
     {
-      "date": "2026-12-27",
-      "event_id": "ai-safety-researchers-pace-quitting-openai-eim1-metr",
-      "title": "AI 實驗室「節奏離職潮」與安全治理震盪：2026 年至少 16 名安全研究員離開 OpenAI、Anthropic 與 DeepMind，OpenAI 重啟 EIM-1 測試並收緊規範"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "china-nda-ai-training-data-policy-ling-3-3-flash",
-      "title": "中國國家數據局承諾加速政策支持合法資料用於 AI 模型訓練；InclusionAI 推出 560B 參數開源 MoE 模型 Ling-3.3-flash"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "anthropic-saved-logins-nvidia-dory-2-google-anacron-backdoor",
-      "title": "AI 代理與開源基礎設施並進：Anthropic 推出 Claude Saved Logins 支援背景排程任務，輝達發表 Nemotron Dory 2.0，Google 揭露 Debian anacron 潛伏一年後門"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "us-china-ai-chip-bill-rare-earth-license-truce-tension",
-      "title": "美中晶片與稀土許可角力升溫：中國警告川普簽署 AI 晶片法案恐引發經濟「混亂」，外媒分析 2027/07 貿易休兵仍受制於中方稀土出口許可"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "russia-resumes-ballistic-missile-strikes-kyiv-after-christmas-ceasefire",
-      "title": "耶誕停火結束僅約 1 小時俄軍即空襲基輔能源設施（釀死傷），烏克蘭情報總局警告年底前恐再發動大規模飛彈攻擊"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "japan-ambassador-morikawa-iran-pezeshkian-bilateral-ties",
-      "title": "日本新任駐伊朗大使森川徹向伊朗總統遞交口信：儘管中東局勢緊張，雙方強調維持雙邊外交溝通與區域穩定"
-    },
-    {
-      "date": "2026-12-27",
-      "event_id": "strait-of-hormuz-f16-crash-drone-boat-claims-un-lebanon-probe",
-      "title": "荷莫茲海峽美軍 F-16 墜毀與無人艇交鋒消息、聯合國調查指以色列在黎巴嫩恐涉戰爭罪（待一手細節進一步交叉核實）"
-    },
-    {
       "date": "2026-12-28",
       "event_id": "trump-wont-sign-chip-bill-let-become-law-white-house-taiwan-text",
       "title": "川普拒簽《2026 年出口管制現代化法》但放行自動生效；Axios 揭白宮簡訊警告法案恐致中國對台動武並兩度稱台灣屬中國"
@@ -1736,20 +1666,49 @@ footer {
       "date": "2026-12-28",
       "event_id": "iran-budget-double-military-spending-centcom-f16-closed",
       "title": "伊朗總統擬將 2027 國防預算佔比倍增至 12.9% 維持飛彈全天候生產；結案確認荷莫茲 F-16 墜毀案係 12/4 美軍誤擊"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "singapore-charges-megaspeed-international-nvidia-ai-chip-servers",
+      "title": "新加坡成為全球首個刑事起訴國家：正式起訴 Megaspeed 涉共謀非法轉移 576 台輝達 AI 晶片伺服器（逾 1.618 億美元）"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "eu-costa-asml-japan-china-taiwan-react-us-chip-bill",
+      "title": "美晶片管制法案 1/1 生效倒數引發跨國反彈：歐盟、ASML 與日本批損自主權，中國外交部回應、台灣駁斥涉台措辭"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "ft-crowdstrike-90pct-ai-cyberattacks-banks-gemini-crypto-safeguards",
+      "title": "FT／CrowdStrike 揭露 2026 近九成 AI 輔助網攻集中於近三個月，銀行修補視窗驟縮至不足 24 小時；Google 為 Gemini 加裝密碼學防護"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "china-81-article-ai-law-draft-openai-bsd-conjecture-lean",
+      "title": "中國公布 81 條文綜合 AI 立法草案並呼籲國際合作；OpenAI 宣稱模型在 GitHub 提交完整 BSD 猜想證明（待學界同儕審查）"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "us-military-airstrikes-cuba-havana-brazil-germany-uk-india-condemn",
+      "title": "美軍對古巴哈瓦那港發動空襲：巴西譴責違反《聯合國憲章》，德、英、印齊聲呼籲克制並質疑缺乏國際法依據"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "putin-calls-finland-stubb-missile-malfunction-ukraine-70-missile-warning",
+      "title": "普丁致電芬蘭總統承認俄飛彈上週越界係「技術故障」；俄軍再襲烏釀 4 死，基輔通報聯合國與北約預警跨年前恐遭 70 枚飛彈空襲"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "israel-expands-strikes-eastern-lebanon-jeopardizing-june-ceasefire",
+      "title": "以色列繼擊斃真主黨高官後將空襲擴大至黎巴嫩東部，危及 6 月以來維持之停火框架"
+    },
+    {
+      "date": "2026-12-29",
+      "event_id": "pentagon-removes-cxmt-restricted-list-micron-slides",
+      "title": "美國五角大廈將中國記憶體大廠長鑫存儲（CXMT）移出受限名單，美光（Micron）股價應聲下跌 1.8%——與國會晶片法形成政策拉鋸"
     }
   ],
   "recent_7d_trends": [
-    {
-      "label": "12/22 · 06:00",
-      "missing": false,
-      "counts": {
-        "POSITIVE": 1,
-        "NEGATIVE": 7,
-        "NEUTRAL": 1,
-        "UNCERTAIN": 0
-      },
-      "total": 9
-    },
     {
       "label": "12/23 · 06:00",
       "missing": false,
@@ -1815,15 +1774,26 @@ footer {
         "UNCERTAIN": 1
       },
       "total": 8
+    },
+    {
+      "label": "12/29 · 06:00",
+      "missing": false,
+      "counts": {
+        "POSITIVE": 0,
+        "NEGATIVE": 6,
+        "NEUTRAL": 1,
+        "UNCERTAIN": 1
+      },
+      "total": 8
     }
   ],
   "audit_notes": [
-    "本期以台北時間 2026/12/28 06:00（UTC+8，週一）為查核截止基準；實收 8 則（AI 產經 4 則、國際政治 4 則），全數落於 24 小時主區間；三大焦點不重複計數。",
-    "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體（美、中、德、日、英、印、法、俄、義、巴）。跨國事件均具明確直接關聯。",
-    "五大指數收盤核對：台北時間週一 06:00 台股（09:00 開盤）與美股（22:30 開盤）均尚未開盤，依紀律完整沿用 2026/12/24 最近完整／提前收盤（台股 38,040.02／+2.06%、標普 7,430.93／+0.71%、那指 25,187.15／+0.63%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。",
-    "觀察清單檢核：已追查並結案兩項到期項目——watch-20261214-09（艾森科特會談後中東局勢更新至 20261228-07）與 watch-20261227-07（核實更正荷莫茲 F-16 墜毀案係 12/4 美軍誤擊，詳見 20261228-08）。本期新增 watch-20261228-01（1/1 晶片法自動生效）與 watch-20261228-08（伊朗 12.9% 國防預算案）。",
-    "量表與證據獨立原則：20261228-04（華為昇騰 HBM 瓶頸與中國支付機構遭 AI 入侵）因利空利多交錯且欠缺官方審計數據，依紀律列為 UNCERTAIN 且 impact_score 嚴格為 null（N/A，絕不當作 0）；SK 海力士提前量產 HBM4E 列 POSITIVE（+2），川普放行晶片法與涉台簡訊、俄烏互攻升級、伊朗擬倍增軍費佔比列 NEGATIVE（−2）。",
-    "三層滾動封存（AI-ROLLOVER-CONTRACT v3.2 溫潤紙感編輯室 PWA 版）：已自 GitHub Repo 讀取 12/27 v3.2 母版，外殼逐字鎖定不變；12/27 轉入 archives[0]（full 完整封存），12/26 降階為 digest，最舊之 12/20 移出內文存檔（保留於 archive_index），維持 1 full + 6 digest 滿載結構，近七日趨勢滾動至 12/22–12/28。"
+    "本期以台北時間 2026/12/29 06:00（UTC+8，週二）為查核截止基準；實收 8 則（AI 產經 4 則、國際政治 4 則），全數落於 24 小時主區間；三大焦點不重複計數。",
+    "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體（美、中、德、日、英、印、法、俄、義、巴）。跨國事件均具明確直接關聯（新加坡起訴 Megaspeed 直接關聯美國司法部與輝達出口管制；美軍空襲古巴涵蓋美、巴、德、英、印官方回應）。",
+    "五大指數收盤核對：台股 12/28 精確收盤 37,870.34（−169.68 / −0.45%，非凡新聞與經濟日報雙核實）；美股標普 500（7,418 / −0.2%）、那指（25,090 / −0.4%）、道瓊（50,481 / −0.1%）採 Kiplinger 12/28 整數位收盤；費半 12/28 精確收盤點位尚未於查核來源公開，依紀律誠實標註「待核實」並保留 12/24 前收 9,743.30 供參，絕不編造小數。",
+    "觀察清單檢核：本期無 check_after_date \u003c= 2026-12-29 之到期項。新增 watch-20261229-08（12/31 追查五角大廈 CXMT 受限名單公告原文）與 watch-20261229-01（2027/01/20 追蹤新加坡 Megaspeed 清查進度）。",
+    "量表與證據獨立原則：20261229-08（五角大廈傳出移出 CXMT 受限名單）因政策訊號與國會晶片法矛盾且尚欠官方原文，依紀律列為 UNCERTAIN 且 impact_score 嚴格為 null（N/A，絕不當作 0）；新加坡刑事起訴 Megaspeed（20261229-01）與美軍空襲古巴（20261229-05）列 NEGATIVE（−2）。",
+    "三層滾動封存（AI-ROLLOVER-CONTRACT v3.2 溫潤紙感編輯室 PWA 版）：已自 GitHub Repo 讀取 12/28 v3.2 母版，外殼逐字鎖定不變；12/28 轉入 archives[0]（full 完整封存），12/27 降階為 digest，最舊之 12/21 移出內文存檔（保留於 archive_index），維持 1 full + 6 digest 滿載結構，近七日趨勢滾動至 12/23–12/29。"
   ],
   "counts": {
     "total": 8,
@@ -1836,39 +1806,400 @@ footer {
       "72h": 0
     },
     "by_direction": {
-      "POSITIVE": 1,
+      "POSITIVE": 0,
       "NEGATIVE": 6,
-      "NEUTRAL": 0,
+      "NEUTRAL": 1,
       "UNCERTAIN": 1
     },
     "by_direction_percent": {
-      "POSITIVE": 12.5,
+      "POSITIVE": 0.0,
       "NEGATIVE": 75.0,
-      "NEUTRAL": 0.0,
+      "NEUTRAL": 12.5,
       "UNCERTAIN": 12.5
     },
     "by_category_and_direction": {
       "AI 產經": {
-        "POSITIVE": 1,
-        "NEGATIVE": 2,
-        "NEUTRAL": 0,
-        "UNCERTAIN": 1
+        "POSITIVE": 0,
+        "NEGATIVE": 3,
+        "NEUTRAL": 1,
+        "UNCERTAIN": 0
       },
       "國際政治": {
         "POSITIVE": 0,
-        "NEGATIVE": 4,
+        "NEGATIVE": 3,
         "NEUTRAL": 0,
-        "UNCERTAIN": 0
+        "UNCERTAIN": 1
       }
     },
     "highlights_count": 3
   },
   "archives": [
     {
+      "issue_label": "2026/12/28 · 06:00",
+      "edition_date": "2026-12-28",
+      "cutoff_time": "06:00",
+      "archive_mode": "full",
+      "format": "數據新聞 3.2 溫潤紙感 PWA 版",
+      "edition_type": "前一期完整封存",
+      "edition_note": "收錄 8 則（AI 產經 4 則、國際政治 4 則；全數 24h 主區間）。川普拒簽晶片法但放行 1/1 生效、SK 海力士量產 HBM4E、俄烏互攻升級。",
+      "impact_counts": {
+        "POSITIVE": 1,
+        "NEGATIVE": 6,
+        "NEUTRAL": 0,
+        "UNCERTAIN": 1
+      },
+      "market_closes": [
+        {
+          "name": "台灣加權",
+          "close": "38,040.02",
+          "change": "+2.06%",
+          "trend": "up"
+        },
+        {
+          "name": "標普 500",
+          "close": "7,430.93",
+          "change": "+0.71%",
+          "trend": "up"
+        },
+        {
+          "name": "那斯達克綜合",
+          "close": "25,187.15",
+          "change": "+0.63%",
+          "trend": "up"
+        },
+        {
+          "name": "道瓊工業",
+          "close": "50,539.15",
+          "change": "+0.86%",
+          "trend": "up"
+        },
+        {
+          "name": "費城半導體",
+          "close": "9,743.30",
+          "change": "−0.90%",
+          "trend": "down"
+        }
+      ],
+      "market_note": "12/28 06:00 尚未開盤，沿用 12/24 五大指數收盤（台股 38,040.02／+2.06%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。",
+      "market_links": [
+        {
+          "title": "群益期貨 12/24 台股收盤快訊",
+          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26122400438"
+        },
+        {
+          "title": "自由財經 12/24 台股收盤報導",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5682216"
+        },
+        {
+          "title": "12/25 台美同步休市（沿用 12/24 收盤）",
+          "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+        },
+        {
+          "title": "AP News 12/24 美股平安夜提前收盤",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
+        },
+        {
+          "title": "Nasdaq.com 12/24 盤後摘要",
+          "url": "https://www.nasdaq.com/articles/nasdaq-sp-500-reach-one-month-closing-highs-ahead-holiday-weekend"
+        },
+        {
+          "title": "群益期貨 12/24 道瓊收盤快訊",
+          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26122500055"
+        },
+        {
+          "title": "Investing.com 費城半導體 12/24 收盤",
+          "url": "https://www.investing.com/indices/phlx-semiconductor-historical-data"
+        }
+      ],
+      "articles": [
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "中國",
+            "台灣（供應鏈關聯）"
+          ],
+          "is_highlight": true,
+          "title": "川普拒簽《2026 年出口管制現代化法》但放行自動生效；Axios 揭白宮簡訊警告法案恐致中國對台動武並兩度稱台灣屬中國",
+          "direction": "NEGATIVE",
+          "score": -2,
+          "target": "台積電與台灣半導體地緣風險溢價、美中科技出口管制法制化進程與跨太平洋外交信號",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "AP / Newsday：Trump says he won't sign chips export control bill but it can become law without him (Dec 27, 2026)",
+              "url": "https://www.newsday.com/news/nation/trump-china-chips-nvidia-controls-y10674"
+            },
+            {
+              "title": "10TV (AP)：Trump says he won't sign chips export control bill (Dec 27, 2026)",
+              "url": "https://www.10tv.com/article/syndication/associatedpress/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him/616-e4bf1f9c-9795-44d6-9062-9bc6b71698b5"
+            },
+            {
+              "title": "StockAnalysis (citing Axios)：White House text tells GOP lawmakers chip bill will lead to Chinese attack on Taiwan (Dec 27, 2026)",
+              "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/"
+            }
+          ],
+          "fact": "據美聯社（AP）12/27 報導，川普宣布不會在《2026 年出口管制現代化法》（S.6088，參院無異議、眾院 331–0 通過）上簽字，但也不會動用否決權，允許其於 2027/01/01 期限屆滿後自動成為法律。同日 Axios 獨家披露一則代表川普發給共和黨議員的白宮簡訊，內容警告該法案將使中國攻擊台灣「不可避免」，並兩度稱「台灣是中國的一部分」，明顯偏離美國長期僅「認知」中方立場而未背書之一中政策表述。白宮官員對 Axios 補充稱法案多數將既有政策法典化，在領袖互動與貿易休兵延長之際恐製造不必要摩擦。",
+          "analysis": "法案自動生效將把先進 AI 晶片與設備管制鎖入聯邦成文法，大幅壓縮白宮後續談判豁免彈性並加劇北京反制風險；同時外洩簡訊中罕見的涉台措辭直接衝擊市場對美國對台安全承諾之穩定預期，放大短線地緣政治風險溢價。 台灣供應鏈短期情緒：明顯偏空：週一（12/28）台股與美股半導體板塊恐面臨政策生效前獲利了結與地緣措辭發酵之雙重壓力。 中期訂單：結構審慎：長期來看「非中國區」先進製程訂單仍高度集中於台積電台灣與美國廠，但高比重中國營收之設備與封測鏈恐受合規成本與反制清單影響。",
+          "watch": "觀察期：追蹤 2027/01/01 法案自動生效後，白宮是否發布官方澄清聲明，以及中國商務部是否祭出實質稀土或半導體材料反制。。改判條件：若白宮與國務院公開澄清重申對台承諾不變且中國僅採象徵性抗議未收緊稀土許可，調升至 NEGATIVE（−1）。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "台灣（供應鏈關聯）",
+            "美國（客戶關聯）"
+          ],
+          "is_highlight": true,
+          "title": "SK 海力士領先同業提前啟動全球首款 8 層 32GB HBM4E 量產（16Gbps/pin、能效較 HBM4 提升逾 20%）",
+          "direction": "POSITIVE",
+          "score": 2,
+          "target": "次世代 AI 加速器記憶體頻寬與能耗表現、先進封裝 CoWoS 生態鏈與記憶體產業定價權",
+          "date_note": "事件／發布：2026-12-27（首爾官方公告・24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "SK hynix Newsroom：SK hynix Completes Development and Begins Mass Production of HBM4E (Dec 27, 2026)",
+              "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+            },
+            {
+              "title": "Taipei Times (Bloomberg)：SK Hynix launches next-gen chip mass production (Dec 28, 2026)",
+              "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/28/2003870184"
+            },
+            {
+              "title": "KED Global：SK Hynix starts mass production of industry-first 8-layer HBM4E (Dec 27, 2026)",
+              "url": "https://www.kedglobal.com/korean-chipmakers/newsView/ked202612270001"
+            }
+          ],
+          "fact": "SK 海力士（SK hynix）12/27 於首爾官方宣布完成次世代超高效能 AI 記憶體 HBM4E 開發並提前啟動量產。首批投入量產者為 8 層堆疊（8-High）32GB 規格（單引腳傳輸率達 16Gbps、能效較 HBM4 提升逾 20%），目前率先提供量產級單元予多家全球客戶進行系統級資格認證；公司表示提前量產旨在因應 AI 基礎設施演算法效率提升所帶動的緊湊型 HBM 需求，且先前已於 6 月送樣 12 層 48GB 版本。",
+          "analysis": "HBM4E 提前量產並率先進入量產級客戶認證，直接驗證全球頂級 AI 晶片客戶對 2027–2028 年高階算力與低能耗記憶體需求依舊強勁，對沖市場對 AI 資本支出放緩的疑慮。 台灣供應鏈短期情緒：明顯正向：有助 12/28 台股與亞股半導體開盤提振先進封裝、載板、測試介面與記憶體相關族群信心，緩衝美中晶片法政策利空。 中期訂單：結構利多：加速推進輝達與雲端巨頭次世代平台規格升級，直接帶動台積電先進製程與 CoWoS、日月光投控、欣興／南電與探針卡供應鏈中期訂單能見度。",
+          "watch": "觀察期：未來 1 至 2 季追蹤 HBM4E 通過客戶認證時程、良率爬坡進度與三星／美光跟進量產時間點。。改判條件：若客戶驗證過程出現重大散熱或良率延誤導致商業出貨推遲逾一季，下調至 POSITIVE（+1）。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "美國",
+            "日本",
+            "中國"
+          ],
+          "is_highlight": false,
+          "title": "輝達為防範走私轉向海外「只租不賣」、美商務部研擬 AI 晶片遠端停用規則；日本經產相赤澤亮正憂損盟國自主管制權",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "輝達毛利率結構、海外區域雲端算力供應商業模式與美日歐出口管制協調",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "Tom's Hardware：Nvidia plans to rent out AI hardware and monitor chips for decades (Dec 27, 2026)",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+            },
+            {
+              "title": "AsiaAI.FYI：East Asia AI and Chip News (Dec 27, 2026)",
+              "url": "https://asiaai.fyi/east-asia-ai-chip-news-2026-12-27/"
+            },
+            {
+              "title": "VLSI.kr：Nvidia Lobbying Spend Up Eightfold; US Drafts AI Chip Kill-Switch Rule (Dec 27, 2026)",
+              "url": "https://www.vlsi.kr/en/nvidia-lobbying-kill-switch-en/"
+            }
+          ],
+          "fact": "據 AsiaAI.FYI 與 Tom's Hardware 12/27 報導，為配合美國更嚴格之反走私法規，輝達正針對難以追蹤之海外地區由「買斷銷售」轉向「設備租賃」模式，意味須自行保留硬體所有權並承擔長達 2 至 7 年資產折舊風險，恐對約 75% 高毛利率構成壓力。同時日本經產相赤澤亮正表態關切，指美方新出口管制措施可能削弱其他國家獨立管理自身出口規則的主權。另據 VLSI.kr 核查，商務部長盧特尼克已於 12/17 聽證會預告將於一個月內發布讓違規流入中國之 AI 晶片「自動遠端停用（Kill Switch）」新規（目前尚無條文全文）。",
+          "analysis": "從「賣斷晶片」轉向「持有資產並遠端監管」，顯著拉高輝達資產負債表負擔與合規成本，並引發日本等盟國對域外管轄權的反彈，增加跨國 AI 算力部署摩擦。 台灣供應鏈短期情緒：偏謹慎：市場擔憂輝達毛利率與估值模型因資產折舊重估而承壓，短線牽動 AI 伺服器代工鏈本益比。 中期訂單：中性微偏空：超大型美系雲端業者（Hyperscalers）不受租賃制影響，惟二線海外主權雲／區域雲之拉貨與融資節奏恐放緩。",
+          "watch": "觀察期：未來 4 週追蹤美國商務部遠端停用規則草案全文，以及美日對設備出口管制協調談判。。改判條件：若商務部暫緩強制遠端停用要求或輝達僅對極少數高風險地區試點租賃，回升至 NEUTRAL（0）。"
+        },
+        {
+          "category": "AI 產經",
+          "countries": [
+            "中國"
+          ],
+          "is_highlight": false,
+          "title": "中國 AI 雙線信號分歧：DeepSeek／Moonshot 擴大導入華為昇騰惟面臨本土 HBM 瓶頸；另傳逾 50 家中國支付機構遭 AI 驅動入侵",
+          "direction": "UNCERTAIN",
+          "score": null,
+          "target": "中國國產 AI 算力自主替代可行性與企業端 AI 代理資安防禦成本",
+          "date_note": "事件／發布：12/26 財新報導／12/27 彙整分析（24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "AsiaAI.FYI：China's rally to Huawei chips may rest on memory buyers must find (Dec 27, 2026)",
+              "url": "https://asiaai.fyi/east-asia-ai-chip-news-2026-12-27/"
+            },
+            {
+              "title": "AI Weekly：AI News Today (Dec 27, 2026)",
+              "url": "https://aiweekly.co/ai-news-today"
+            }
+          ],
+          "fact": "據 AsiaAI.FYI 12/27 分析，華為預估年營收突破 1 兆元人民幣（約 1,500 億美元），DeepSeek 與 Moonshot AI 持續將訓練與推論轉向昇騰（Ascend）晶片，但華為已要求買家自行籌措 HBM 高頻寬記憶體；摩根士丹利估計中國本土 HBM 產能 2027 年僅足支撐約 8 萬顆加速器，與華為 200 萬顆出貨目標落差懸殊。另據財新 12/26 報導、AI Weekly 12/27 彙整，逾 50 家中國支付機構遭遇 AI 驅動網路入侵，攻擊者竄改 ERP 與銀企直連介面發動詐騙轉帳（至少一家損失數百萬元人民幣）。",
+          "analysis": "國產算力生態雖加速成型，但受制於 HBM 記憶體與鍵合設備瓶頸，且 AI 驅動金融資安攻擊浮現，多空力量與真實數據透明度不足，依紀律列為 UNCERTAIN（impact_score 設為 null）。 台灣供應鏈短期情緒：觀望分歧：資安事件利多防禦與金融稽核軟體題材，但硬體瓶頸壓抑對中國國產算力全面替代的樂觀預期。 中期訂單：間接觀察：若中國記憶體廠 CXMT 擴產速度優於預期，或美系 HBM 封裝設備禁令進一步加嚴，將決定非中與中系供應鏈分化幅度。",
+          "watch": "觀察期：未來 1 至 2 季追蹤長鑫存儲（CXMT）HBM 擴產進度與中國央行對支付機構資安稽核新規。。改判條件：若長鑫存儲證實 HBM 產能大幅突破瓶頸，調升為 POSITIVE（+1）；若支付入侵擴大至系統性金融損失，調降為 NEGATIVE（−1）。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "俄羅斯",
+            "德國（歐盟安全關聯）",
+            "英國（歐盟安全關聯）",
+            "法國（歐盟安全關聯）"
+          ],
+          "is_highlight": true,
+          "title": "俄軍空襲擴及全烏至少釀 13 死；澤倫斯基宣布烏軍首度「純靠國產飛彈」打擊俄境布良斯克軍工零件廠",
+          "direction": "NEGATIVE",
+          "score": -2,
+          "target": "俄烏跨年停火前景、歐洲冬季能源安全與長程飛彈升級風險",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "Al Jazeera：Russian attacks kill at least 13 across Ukraine (Dec 27, 2026)",
+              "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
+            },
+            {
+              "title": "Kyiv Independent：For first time, Ukraine strikes Russian plant with exclusively Ukrainian missiles (Dec 27, 2026)",
+              "url": "https://kyivindependent.com/ukraine-war-latest-for-first-time-ukraine-strikes-russian-plant-with-exclusively-ukrainian-missiles/"
+            },
+            {
+              "title": "Arab News：Russian attacks kill 12 in Ukraine as European nations report drone incursions (Dec 27, 2026)",
+              "url": "https://www.arabnews.com/world/russian-attacks-kill-12-in-ukraine-as-european-nations-report-drone-incursions-3017960"
+            }
+          ],
+          "fact": "據半島電視台（Al Jazeera）、Arab News 與 Kyiv Independent 12/27 報導，俄軍耶誕停火後空襲擴大至烏克蘭多地（含基輔、札波羅熱、伊萬諾-弗蘭科夫斯克與西部沃倫州），至少造成 13 人死亡。同日烏克蘭總統澤倫斯基宣布，烏軍首度完全使用國產飛彈與彈道飛彈能力（結合 FP-5、海王星、Sapsan 與 FP-7）打擊俄羅斯布良斯克州生產飛彈電子零件之 Elektrodetal 工廠；俄方州長稱攻擊造成 4 人受傷並波及民用設施。普丁同日受訪稱希望儘快達成和平。",
+          "analysis": "俄烏互攻力道在 12/31–01/02 第二段跨年停火前夕顯著升級，特別是烏克蘭展現純國產彈道飛彈打擊俄本土軍工能力，恐觸發俄方更劇烈報復與歐洲安全風險外溢。 台灣供應鏈短期情緒：明顯偏空：疊加德國天然氣儲量創同期新低，推升歐洲能源風險溢價與避險情緒。 中期訂單：防務與韌性需求剛性：強化歐洲防空與本土軍工投資週期，惟高能源成本持續壓抑歐洲製造業與消費電子終端需求。",
+          "watch": "觀察期：未來 4 天緊盯 12/31–01/02 跨年停火是否如期生效及俄軍是否發動大規模報復打擊。。改判條件：若美方主導下 12/31 跨年停火順利落地且雙方無重大違規，調升至 NEGATIVE（−1）。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "德國",
+            "英國",
+            "印度"
+          ],
+          "is_highlight": false,
+          "title": "德國工業聯會（BDI）預估 2026 年德國工業產出連五年下滑，儲氣率 44.6% 創同期新低；CEBR 估印度 2031 年超車德國",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "歐元區工業引擎競爭力、德國冬季能源財政補貼壓力與全球製造業外移趨勢",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "IntelliNews：UK to overtake Germany economy, as it shrinks for a fifth year in a row (Dec 27, 2026)",
+              "url": "https://www.intellinews.com/uk-to-overtake-germany-economy-as-it-shrinks-for-a-fifth-year-in-a-row/"
+            }
+          ],
+          "fact": "據 IntelliNews 12/27 報導，德國工業聯會（BDI）預估德國工業產出將於 2026 年連續第五年萎縮，警告高能源與勞動成本正加速工業產能外移。數據顯示德國製造業產量仍較 2017 年 11 月高峰低 18.5%，每小時製造成本達 49.5 歐元（高於歐盟均值 35 歐元與波蘭 17.1 歐元）；截至 12/17 德國天然氣儲量僅 44.6%，創歷年同期新低。英國經濟與商業研究中心（CEBR）並預估印度將於 2031 年超車德國、英國於 2044 年超越德國成為歐洲最大經濟體。",
+          "analysis": "天然氣庫存創低疊加俄烏戰火未歇，使德國去工業化風險於 2027 年初進一步顯現，連帶壓抑歐洲整體資本支出與工控／車用市場復甦。 台灣供應鏈短期情緒：偏謹慎：歐股與歐元區工業／汽車板塊承壓，避險資金偏重美元與高成長科技。 中期訂單：結構影響：歐洲車用與工控訂單動能偏弱，惟印度等高成長新興市場接棒基礎設施與電子製造投資，有助台灣科技鏈分散區域風險。",
+          "watch": "觀察期：未來 1 季追蹤德國冬季天然氣消耗率、歐盟能源價格走勢及歐洲央行（ECB）降息節奏。。改判條件：若德國新年度工業訂單反彈且能源價格明顯回落，調升至 NEUTRAL（0）。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "以色列爆反政府暴力示威逾百人被捕、總理艾森科特誓言強硬回應；以軍空襲黎巴嫩擊斃真主黨高官（到期追蹤 `watch-20261214-09`）",
+          "direction": "NEGATIVE",
+          "score": -1,
+          "target": "以色列新政府執政穩定度、美以中東停火協調進度與黎巴嫩邊境復燃風險",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間・到期追蹤更新） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "AP News：Eisenkot vows firm response to Tel Aviv protests, and other Mideast news (Dec 27, 2026)",
+              "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-27-december-2026-06b9ffa293c44917b64384025629e09f"
+            },
+            {
+              "title": "CTV News：Eisenkot vows a 'firm hand' after violent anti-government protests (Dec 27, 2026)",
+              "url": "https://www.ctvnews.ca/world/mideast-conflict/article/eisenkot-vows-a-firm-hand-after-violent-anti-government-protests-and-other-mideast-news/"
+            }
+          ],
+          "fact": "據美聯社（AP）與 CTV News 12/27 報導，以色列特拉維夫爆發數萬人反對新總理艾森科特（Gadi Eisenkot）政府之示威並演變為衝突，警方逮捕逾 100 人、逾 70 人送醫，艾森科特誓言以「強硬手段」回應暴力。同時，前一日晚間以軍空襲貝魯特東南 Dohet al-Hoss 擊斃真主黨參謀長級指揮官 Hajj Abu Issa，導致貝魯特機場一度暫停航班，真主黨週日舉行葬禮。本次亦同步檢核到期追蹤 `watch-20261214-09`：艾森科特赴美會見川普後，中東加薩與黎巴嫩低強度衝突仍在延續，尚未形成全面停火。",
+          "analysis": "以色列國內政治撕裂加劇疊加定點斬首真主黨高官，壓縮美以推動加薩與區域長久停火之政治空間，使中東局勢持續處於高摩擦狀態。 台灣供應鏈短期情緒：偏謹慎：區域衝突未見全面降溫，維持油價地緣支撐。 中期訂單：無直接台灣科技供應鏈訂單衝擊；持續觀察紅海航運繞行與歐洲航線運價變化。",
+          "watch": "觀察期：未來 2 週追蹤真主黨是否對以色列北部發動報復，以及以色列內閣對抗議浪潮的後續處置。。改判條件：若美以與沙烏地正常化談判取得重大突破且黎巴嫩達成實質停火，調升至 NEUTRAL（0）。"
+        },
+        {
+          "category": "國際政治",
+          "countries": [
+            "美國"
+          ],
+          "is_highlight": false,
+          "title": "伊朗總統擬將 2027 國防預算佔比倍增至 12.9% 維持飛彈全天候生產；結案確認荷莫茲 F-16 墜毀案係 12/4 美軍誤擊",
+          "direction": "NEGATIVE",
+          "score": -2,
+          "target": "波斯灣軍備競賽風險、荷莫茲海峽航道安全預期與全球原油風險溢價",
+          "date_note": "事件／發布：2026-12-27（24 小時主區間・含 `watch-20261227-07` 核實結案） · 24 小時主區間",
+          "sources": [
+            {
+              "title": "JNS (citing Reuters)：Iran plans to more than double military spending, president says (Dec 27, 2026)",
+              "url": "https://www.jns.org/news/world/iran-plans-to-more-than-double-military-spending-president-says"
+            },
+            {
+              "title": "The Times of Israel：F-16 jet went down after 'incorrect targeting' by friendly aircraft, US military says (Dec 6, 2026)",
+              "url": "https://www.timesofisrael.com/liveblog_entry/f-16-jet-went-down-after-incorrect-targeting-by-friendly-aircraft-us-military-says/"
+            },
+            {
+              "title": "ANI News：CENTCOM Dec 4 F-16 preliminary assessment (Dec 7, 2026)",
+              "url": "https://www.aninews.in/news/world/middle-east/after-centcoms-account-irans-irgc-claims-us-carried-out-precise-strike-on-f-16c20261207052644/"
+            }
+          ],
+          "fact": "據路透引述伊朗國營媒體、JNS 12/27 報導，伊朗總統裴澤斯基安向國會提交預算提案，擬將下一年度軍事支出提高至公共預算 12.9%，為 2024 年通過之五年發展計畫 5% 下限的兩倍以上，並強調將確保「飛彈與無人機全天候生產」（該提案尚待國會辯論表決）。同時針對前一期到期項目 `watch-20261227-07` 完成一手查核：荷莫茲海峽美軍 F-16 墜毀事件實發生於 **2026/12/4**，美軍中央司令部（CENTCOM）已初步認定係友軍「錯誤瞄準（incorrect targeting）」所致而非伊朗擊落，予以更正結案。",
+          "analysis": "即便 F-16 案排除敵火升級因素，伊朗公開提案將國防預算佔比倍增並強調飛彈無人機全天候生產，顯示德黑蘭正為長期高強度區域對抗預作準備，顯著墊高 2027 年中東能源航道與原油風險。 台灣供應鏈短期情緒：偏空警戒：強化市場對中東軍備升級與油價底部支撐之預期。 中期訂單：無直接科技訂單利多；但能源與海運保險成本維持高檔將牽制全球通膨回落速度與央行降息空間。",
+          "watch": "觀察期：未來 1 至 2 個月追蹤伊朗國會是否正式通過 12.9% 國防預算案及美方新一輪制裁動向。。改判條件：若伊朗國會大幅刪減軍費提案或美伊透過卡達／巴基斯坦渠道達成實質降溫協議，調升至 NEGATIVE（−1）。"
+        }
+      ],
+      "tracking": [
+        {
+          "title": "美晶片法拒簽放行自動生效與白宮涉台簡訊（watch-20261222-01 更新）",
+          "summary": "美晶片法拒簽放行自動生效與白宮涉台簡訊（watch-20261222-01 更新）｜12/27 川普宣布拒簽《2026 年出口管制現代化法》但允許 1/1 自動生效；同日 Axios 揭露白宮簡訊警告恐致中國對台動武並兩度稱台灣屬中國。 緊盯 2027/01/01 自動生效後白宮是否澄清涉台措辭，以及中國商務部對稀土許可之反制動作。",
+          "sources": [
+            {
+              "title": "AP / Newsday 12/27",
+              "url": "https://www.newsday.com/news/nation/trump-china-chips-nvidia-controls-y10674"
+            }
+          ]
+        },
+        {
+          "title": "俄烏互攻升級：烏克蘭首度純國產飛彈打擊俄本土（watch-20261227-05 更新）",
+          "summary": "俄烏互攻升級：烏克蘭首度純國產飛彈打擊俄本土（watch-20261227-05 更新）｜12/27 俄軍空襲擴及全烏釀至少 13 死；烏軍首度純靠國產飛彈打擊布良斯克 Elektrodetal 軍工零件廠。 12/31–01/02 第二段跨年停火前景嚴峻，須密切監控歐洲能源與北約東翼防空警戒。",
+          "sources": [
+            {
+              "title": "Al Jazeera 12/27",
+              "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
+            }
+          ]
+        },
+        {
+          "title": "到期追蹤結案：荷莫茲 F-16 墜毀案（watch-20261227-07）與美以會談後局勢（watch-20261214-09）",
+          "summary": "到期追蹤結案：荷莫茲 F-16 墜毀案（watch-20261227-07）與美以會談後局勢（watch-20261214-09）｜經 CENTCOM 聲明核實 F-16 墜毀實發生於 12/4 且屬友軍「錯誤瞄準」；艾森科特國內爆反政府衝突且以軍擊斃真主黨高官。 watch-20261227-07 更正結案；轉而追蹤伊朗國會 12.9% 國防預算案表決與真主黨報復動向。",
+          "sources": [
+            {
+              "title": "AP News 12/27",
+              "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-27-december-2026-06b9ffa293c44917b64384025629e09f"
+            }
+          ]
+        }
+      ],
+      "audit_notes": [
+        "本期以台北時間 2026/12/28 06:00（UTC+8，週一）為查核截止基準；實收 8 則（AI 產經 4 則、國際政治 4 則），全數落於 24 小時主區間；三大焦點不重複計數。",
+        "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體（美、中、德、日、英、印、法、俄、義、巴）。跨國事件均具明確直接關聯。",
+        "五大指數收盤核對：台北時間週一 06:00 台股（09:00 開盤）與美股（22:30 開盤）均尚未開盤，依紀律完整沿用 2026/12/24 最近完整／提前收盤（台股 38,040.02／+2.06%、標普 7,430.93／+0.71%、那指 25,187.15／+0.63%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。",
+        "觀察清單檢核：已追查並結案兩項到期項目——watch-20261214-09（艾森科特會談後中東局勢更新至 20261228-07）與 watch-20261227-07（核實更正荷莫茲 F-16 墜毀案係 12/4 美軍誤擊，詳見 20261228-08）。本期新增 watch-20261228-01（1/1 晶片法自動生效）與 watch-20261228-08（伊朗 12.9% 國防預算案）。",
+        "量表與證據獨立原則：20261228-04（華為昇騰 HBM 瓶頸與中國支付機構遭 AI 入侵）因利空利多交錯且欠缺官方審計數據，依紀律列為 UNCERTAIN 且 impact_score 嚴格為 null（N/A，絕不當作 0）；SK 海力士提前量產 HBM4E 列 POSITIVE（+2），川普放行晶片法與涉台簡訊、俄烏互攻升級、伊朗擬倍增軍費佔比列 NEGATIVE（−2）。",
+        "三層滾動封存（AI-ROLLOVER-CONTRACT v3.2 溫潤紙感編輯室 PWA 版）：已自 GitHub Repo 讀取 12/27 v3.2 母版，外殼逐字鎖定不變；12/27 轉入 archives[0]（full 完整封存），12/26 降階為 digest，最舊之 12/20 移出內文存檔（保留於 archive_index），維持 1 full + 6 digest 滿載結構，近七日趨勢滾動至 12/22–12/28。"
+      ],
+      "market_context": {
+        "title": "12/28（週一）開盤前：台美五大指數沿用 12/24 收盤；緊盯白宮晶片法案簡訊衝擊、SK 海力士 HBM4E 與俄烏升級",
+        "direction_label": "NEUTRAL（盤前背景・不計入篇數）",
+        "summary": "截至台北時間週一（12/28）06:00，台股（09:00 開盤，封關前倒數 4 個交易日）與美股（22:30 開盤）皆尚未開盤，本版依紀律完整沿用 2026/12/24 最近完整／提前收盤點位（台股 38,040.02／+2.06%、標普 7,430.93／+0.71%、那指 25,187.15／+0.63%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。盤前多空因素交錯：白宮簡訊警告晶片法恐引發對台衝突（利空風險偏好）、SK 海力士提前量產 HBM4E（利多 AI 硬體）、俄烏互攻升級與伊朗擬倍增軍費佔比（推升能源與避險情緒）。",
+        "sources": [
+          {
+            "title": "新光證券：12/25 台美股同步休市公告",
+            "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
+          },
+          {
+            "title": "經濟日報：台股距 2026 封關剩四個交易日",
+            "url": "https://money.udn.com/money/story/5607/9962826"
+          }
+        ]
+      }
+    },
+    {
       "issue_label": "2026/12/27 · 06:00",
       "edition_date": "2026-12-27",
       "cutoff_time": "06:00",
-      "archive_mode": "full",
+      "archive_mode": "digest",
       "format": "數據新聞 3.2 溫潤紙感 PWA 版",
       "edition_type": "前一期完整封存",
       "edition_note": "收錄 7 則（AI 產經 4 則、國際政治 3 則；全數 24h 主區間）。AI 安全研究員離職潮、美中晶片與稀土許可角力、俄軍耶誕停火後空襲基輔能源設施。",
@@ -1962,10 +2293,7 @@ footer {
               "title": "AI News Digest：Daily Digest (Dec 26, 2026)",
               "url": "https://aienews.org/digest/2026-12-26/"
             }
-          ],
-          "fact": "據 TechCrunch 統計並獲 AI Weekly 12/26 彙整，2026 年以來已有至少 16 名 AI 安全研究人員與工程師因不滿開發節奏過快，相繼離開 OpenAI、Anthropic 與 Google DeepMind。同日 AI News Digest 指出，OpenAI 已在更嚴格的規範下重啟 EIM-1 測試，並將此前安全監測失效歸咎於內部員工事件；白宮科技政策相關顧問 David Sacks 則表示，近期 METR（模型評估與威脅研究機構）的風險警告主要針對 Anthropic。",
-          "analysis": "核心安全人員持續流失疊加監測失效與白宮官員點名，強化華府與監管機關對前沿模型強制第三方評估與放緩部署的要求，短期恐提高合規與延遲風險。 台灣供應鏈短期情緒：偏謹慎：屬治理與監管雜音，未直接改變雲端巨頭既有資本支出承諾，對台股 AI 硬體情緒影響屬輕微逆風。 中期訂單：中性觀望：除非聯邦法規實質延後下一代訓練叢集上線時程，否則對台積電先進製程與伺服器 ODM 中期訂單無直接衝擊。",
-          "watch": "觀察期：未來 1 至 2 個月追蹤美國國會／白宮是否針對前沿模型發布強制安全審查指引。。改判條件：若 OpenAI 與 Anthropic 順利通過 METR 獨立安全稽核且未延後模型發布時程，回升至 NEUTRAL（0）。"
+          ]
         },
         {
           "category": "AI 產經",
@@ -1983,10 +2311,7 @@ footer {
               "title": "AI Weekly：AI News Today (Dec 26, 2026)",
               "url": "https://aiweekly.co/ai-news-today/edition/2026-12-26"
             }
-          ],
-          "fact": "中國國家數據局（NDA）透過央視宣布，將加快推動支持政策，鼓勵企業與研究機構合法合規取得並運用高品質資料進行 AI 模型訓練，作為 2027 年要素市場化改革一環。同時，InclusionAI 發布開源混合專家（MoE）模型 Ling-3.3-flash，總參數達 560B、每次推論啟用 25B 參數並支援 1M tokens 長上下文。",
-          "analysis": "在先進製程晶片受限背景下，中國正透過「國家級合規資料供給」與「高稀疏度 MoE 模型效率優化」兩路並進，補強本土 AI 軟體與應用端競爭力。 台灣供應鏈短期情緒：微幅正向：強化市場對中國本土 AI 應用與資料基礎設施建設的預期。 中期訂單：間接影響：推升中國國內資料中心與網通交換器需求，但台灣先進 AI 晶片代工與美系伺服器鏈仍受出口管制區隔，受惠程度有限。",
-          "watch": "觀察期：未來 1 季觀察中國國家數據局是否發布具體資料定價、授權與跨境合規細則。。改判條件：若後續政策偏重加強內容審查而延誤資料交易落地，下調至 NEUTRAL（0）。"
+          ]
         },
         {
           "category": "AI 產經",
@@ -2005,10 +2330,7 @@ footer {
               "title": "AI Weekly：AI News Today (Dec 26, 2026)",
               "url": "https://aiweekly.co/ai-news-today/edition/2026-12-26"
             }
-          ],
-          "fact": "Anthropic 在美國對 Pro、Max 與 Ultra 訂閱戶推出 Claude Saved Logins 測試功能，允許 AI 代理在使用者離線期間執行需登入驗證之自主排程任務。同日輝達 Nemotron Labs 發布 4B 參數輕量模型 Dory 2.0，提供 4 段可調式算力旋鈕（AIME25 基準測試分數可從 74.8% 拉升至 94.6%）。資安端，Google 團隊揭露 Debian anacron 套件潛伏約一年之後門，波及 Ubuntu 26.10 與 Kali Linux。",
-          "analysis": "AI 代理持久化與輝達小模型算力調節技術屬於常規產品迭代，利於推論普及；惟 Debian anacron 後門提醒企業與雲端供應鏈須加強開源套件稽核，整體正負影響抵銷。 台灣供應鏈短期情緒：中性平穩：產品更新符合市場對 2027 年 Agentic AI 落地預期，資安漏洞尚未釀成重大雲端停擺。 中期訂單：結構性觀察：推論端小模型效能躍升有助邊緣 AI 裝置與企業端推論伺服器普及，對台灣 IPC、網通與散熱模組廠具中長期題材性。",
-          "watch": "觀察期：未來 2 至 4 週追蹤 Ubuntu／Debian 安全性修補進度，以及 Claude Saved Logins 是否開放全球企業帳戶。。改判條件：若 Debian anacron 後門被證實已遭大規模勒索或國家級攻擊利用，下調至 NEGATIVE（−1）。"
+          ]
         },
         {
           "category": "AI 產經",
@@ -2036,10 +2358,7 @@ footer {
               "title": "Denver Gazette：Trump to Sign China AI Chip Crackdown Bill Despite Retaliation Threat (Dec 26, 2026)",
               "url": "https://www.denvergazette.com/2026/12/26/trump-to-sign-china-ai-chip-crackdown-bill-despite-retaliation-threat/"
             }
-          ],
-          "fact": "延續川普承諾簽署國會對中 AI 晶片與設備嚴管法案，24/7 Wall St 與 Denver Gazette 於 12/26 追蹤指出，北京已公開警告美方舉措恐造成全球供應鏈與經濟「混亂」。同日 Crux Investor 發布供應鏈分析指出，即便美中先前將部分關稅休兵延長至 2027 年 7 月，關鍵稀土與加工材料的實際供應仍高度綁定中國商務部的出口許可核發機制。",
-          "analysis": "「美方立法封鎖晶片設備」與「中方握有稀土許可開關」形成不對稱對峙，使 2027 上半年半導體供應鏈仍面臨高度政策與許可證審批不確定性。 台灣供應鏈短期情緒：偏空干擾：12/28（週一）台美恢復交易時，美系晶片設備股與高比重中國營收供應鏈恐持續承壓。 中期訂單：結構分化：高階 AI 算力加速去中化並集中於台灣與美日韓據點，但成熟製程材料與稀土永磁零組件仍須防範交期拉長與報價波動。",
-          "watch": "觀察期：追蹤 2027 年 1 月初白宮正式簽署法案時間，以及中國商務部對稀土／關鍵礦產許可審批是否收緊。。改判條件：若北京宣布全面暫停對美系半導體／國防鏈特定重稀土出口許可，下調至 NEGATIVE（−2）。"
+          ]
         },
         {
           "category": "國際政治",
@@ -2072,10 +2391,7 @@ footer {
               "title": "NV Ukraine：Russia preparing new mass missile attack on Ukraine, HUR warns (Dec 26, 2026)",
               "url": "https://english.nv.ua/nation/russia-preparing-new-mass-missile-attack-on-ukraine-hur-warns-50671103.html"
             }
-          ],
-          "fact": "據 Kyiv Independent、洛杉磯時報（LA Times）與自由歐洲電台（RFE/RL）12/26 報導，在耶誕短暫停火結束僅約一小時後，俄軍立即對基輔及能源基礎設施發動彈道飛彈與無人機攻擊，造成基輔至少 1 死、13 至 14 人受傷（全國範圍至少 2 死、逾 19 傷）；烏方並指出俄軍在停火期間仍對札波羅熱（Zaporizhzhia）發動逾 600 次襲擊。同日烏克蘭國防情報總局（HUR）警告，俄羅斯正籌備於 2026 年最後數日發動新一波大規模飛彈打擊。",
-          "analysis": "首段耶誕停火剛結束即遭彈道飛彈打擊，加上停火期間前線砲擊不斷與年底大規模空襲預警，大幅壓低跨年（12/31–01/02）第二段停火與和談落實機率，加劇歐洲冬季能源與地緣溢價風險。 台灣供應鏈短期情緒：明顯偏空：疊加芬蘭領空飛彈事件餘波，恐推升 12/28 開盤後歐亞能源避險情緒與黃金／軍工題材買盤。 中期訂單：防務需求延續：歐洲各國防空與能源韌性資本支出維持剛性，但高能源帳單恐壓抑歐洲工業與終端消費復甦，間接牽制台灣輸歐消費性電子需求。",
-          "watch": "觀察期：未來 7 天緊盯 2026 年底前是否出現新一波俄軍大規模飛彈攻擊，以及 12/31–01/02 跨年停火協商是否破局。。改判條件：若俄烏於 12/31 前重啟並切實遵守涵蓋能源設施之跨年停火協議，調升至 NEGATIVE（−1）或 UNCERTAIN。"
+          ]
         },
         {
           "category": "國際政治",
@@ -2097,10 +2413,7 @@ footer {
               "title": "Office of the President of Iran (irangov.ir)：New Ambassadors Deployed (Dec 26, 2026)",
               "url": "https://irangov.ir/detail/495794"
             }
-          ],
-          "fact": "據伊朗總統府官網（irangov.ir）12/26 公告，日本新任駐伊朗大使森川徹（Toru Morikawa）拜會伊朗總統裴澤斯基安（Masoud Pezeshkian），遞交日本天皇與首相之口信，表達在區域衝突升溫之際仍盼維持日伊傳統外交與溝通管道。同日伊朗官方亦宣布派遣新任大使赴西班牙、伊拉克與馬來西亞，加強經濟與區域外交佈局。",
-          "analysis": "日本維持與德黑蘭之傳統對話管道有助在荷莫茲海峽局勢緊繃時保留溝通緩衝，但本次遞交國書與口信屬常規外交程序，未宣布任何實質制裁豁免或能源協議。 台灣供應鏈短期情緒：中性：對金融市場與原油價格無立即波動影響。 中期訂單：無直接訂單關聯；僅作為日本中東能源安全與航道外交風向指標。",
-          "watch": "觀察期：未來 1 季觀察日本是否在中東航道安全與核問題外交上扮演進一步斡旋角色。。改判條件：若日伊宣布重啟特定能源或航運安全合作機制，調升至 POSITIVE（+1）。"
+          ]
         },
         {
           "category": "國際政治",
@@ -2122,10 +2435,7 @@ footer {
               "title": "Wikipedia Portal: Current events",
               "url": "https://en.wikipedia.org/wiki/Portal:Current_events"
             }
-          ],
-          "fact": "據維基百科 2026 年 12 月時事摘要（Portal:Current events）彙整 BBC、CBS、Reuters 與 CNN 報導，荷莫茲海峽附近發生一架美軍 F-16 戰機墜毀事件，飛行員獲無人水面艇救起；伊朗伊斯蘭革命衛隊（IRGC）則聲稱摧毀美軍無人艇並持續出現油輪水雷相關宣稱。同日彙整亦提及聯合國調查結論指以色列在黎巴嫩行動可能涉及戰爭罪。由於涉及交戰方互相矛盾之說法且本次查核尚未直接取得美軍中央司令部（CENTCOM）一手聲明全文，證據等級審慎評定為「中」。",
-          "analysis": "戰機墜毀原因（機械故障或敵火）、伊朗宣稱擊毀美軍無人艇真偽，以及美方是否採取實質報復，目前資訊高度不對稱且缺乏一手官方結論，依紀律列為 UNCERTAIN（impact_score 設為 null，不當作 0）。 台灣供應鏈短期情緒：觀望偏警戒：週末中東消息若在週一（12/28）獲美軍證實為軍事衝突所致，恐推升油價與航運避險買盤。 中期訂單：無直接科技訂單影響；但荷莫茲海峽若出現封鎖風險，將透過能源與運價間接影響台灣傳產與通膨預期。",
-          "watch": "觀察期：未來 24 至 48 小時優先追查美軍中央司令部（CENTCOM）或五角大廈正式聲明與油價開盤反應。。改判條件：若美方證實戰機遭擊落或對 IRGC 發動報復打擊，改判為 NEGATIVE（−2）；若證實純屬訓練／機械故障且航道平穩，改判為 NEUTRAL（0）。"
+          ]
         }
       ],
       "tracking": [
@@ -2167,22 +2477,7 @@ footer {
         "觀察清單檢核：本期無 check_after_date \u003c= 2026-12-27 之到期項；明日（12/28）將到期檢核 watch-20261214-09（川普與艾森科特會談與中東停火進度）與本期新增 watch-20261227-07（荷莫茲海峽 F-16 墜毀一手聲明）。",
         "量表與證據獨立原則：20261227-07（荷莫茲海峽 F-16 墜毀與無人艇宣稱）因屬二線彙整且交戰方說法分歧，依紀律列為 UNCERTAIN 且 impact_score 嚴格為 null（N/A，絕不當作 0）；俄軍於耶誕停火結束 1 小時後空襲基輔能源設施（20261227-05）列 NEGATIVE（−2）。",
         "三層滾動封存（AI-ROLLOVER-CONTRACT v3.2 溫潤紙感編輯室 PWA 版）：已自 GitHub Repo 讀取 12/26 v3.2 母版，外殼逐字鎖定不變；12/26 轉入 archives[0]（full 完整封存），12/25 降階為 digest，最舊之 12/19 移出內文存檔（保留於 archive_index），維持 1 full + 6 digest 滿載結構，近七日趨勢滾動至 12/21–12/27。"
-      ],
-      "market_context": {
-        "title": "週末休市（12/26–12/27）：台美五大指數沿用 12/24 完整／提前收盤，12/28（週一）恢復正常交易",
-        "direction_label": "NEUTRAL（休市背景・不計入篇數）",
-        "summary": "週五（12/25）適逢台灣行憲紀念日與美國耶誕節休市，緊接 12/26–12/27 週末休市，本版依紀律完整沿用 2026/12/24 最近完整／提前收盤點位（台股 38,040.02／+2.06%、標普 7,430.93／+0.71%、那指 25,187.15／+0.63%、道瓊 50,539.15／+0.86%、費半 9,743.30／−0.90%）。台美兩地股市皆將於 12/28（週一）恢復正常交易，重點觀察週末俄烏停火破裂與美中 AI 晶片法反制言論對開盤風險偏好之影響。",
-        "sources": [
-          {
-            "title": "新光證券：12/25 台美股同步休市公告",
-            "url": "https://www.skis.com.tw/Report/education/KNW20261221-5.html"
-          },
-          {
-            "title": "經濟日報：台股距 2026 封關剩四個交易日",
-            "url": "https://money.udn.com/money/story/5607/9962826"
-          }
-        ]
-      }
+      ]
     },
     {
       "issue_label": "2026/12/26 · 06:00",
@@ -3868,303 +4163,10 @@ footer {
         "量表與證據獨立原則：本期 9 則皆具美國眾院 331–0 表決紀錄、USTR 與中國外交部官方聲明、UKMTO 通報、金融時報、彭博、路透與美聯社等可靠來源，無須列為 UNCERTAIN／N/A；美眾院全票通過對中晶片管制包裹列 −2、荷莫茲海峽再襲兩船推升布蘭特破 90.6 美元列 −2。首頁統計僅反映當期事件結構，非市場多空預測模型。",
         "三層滾動封存（AI-ROLLOVER-CONTRACT v3.1）：已先於 GitHub Repo 執行 git pull 並讀取 12/21 版 index.html，將 12/21 轉入 archives[0]（full 完整封存），將原 12/20 full 降階為 digest，並將最舊之 12/14 移出內文存檔（保留於 archive_index 索引列），現行維持 1 full + 6 digest 滿載結構，近七日分布滾動至 12/16–12/22。"
       ]
-    },
-    {
-      "issue_label": "2026/12/21 · 06:00",
-      "edition_date": "2026-12-21",
-      "cutoff_time": "06:00",
-      "archive_mode": "digest",
-      "format": "數據新聞 3.1 PWA 版",
-      "edition_type": "前一期完整封存",
-      "edition_note": "收錄 8 則（AI 產經 5 則、國際政治 3 則；全數 24h 主區間）。美參院無異議通過 AI 晶片管制包裹、Anthropic 破 2 兆美元入那指 100。",
-      "impact_counts": {
-        "POSITIVE": 2,
-        "NEGATIVE": 5,
-        "NEUTRAL": 1,
-        "UNCERTAIN": 0
-      },
-      "market_closes": [
-        {
-          "name": "台灣加權",
-          "close": "38,437.38",
-          "change": "+0.44%",
-          "trend": "up"
-        },
-        {
-          "name": "標普 500",
-          "close": "7,301.33",
-          "change": "+1.46%",
-          "trend": "up"
-        },
-        {
-          "name": "那斯達克綜合",
-          "close": "24,888.18",
-          "change": "+1.92%",
-          "trend": "up"
-        },
-        {
-          "name": "道瓊工業",
-          "close": "49,574.63",
-          "change": "+1.23%",
-          "trend": "up"
-        },
-        {
-          "name": "費城半導體",
-          "close": "10,194.40",
-          "change": "+0.14%",
-          "trend": "up"
-        }
-      ],
-      "market_note": "週一盤前沿用 12/18 週五完整收盤（五大指數全齊，費半 10,194.40）。",
-      "market_links": [
-        {
-          "title": "群益期貨 12/18 收盤快訊",
-          "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26121800551"
-        },
-        {
-          "title": "KARE11 / AP 12/18 美股收盤",
-          "url": "https://www.kare11.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-friday-12182026/616-a616f250-6535-435a-a2e2-537d734e037f"
-        },
-        {
-          "title": "Baystreet 12/18 美股盤後",
-          "url": "https://www.baystreet.ca/articles/marketupdates.aspx?articleid=126286"
-        },
-        {
-          "title": "Investing.com 費城半導體 12/18 完整收盤",
-          "url": "https://cn.investing.com/indices/phlx-semiconductor-historical-data"
-        }
-      ],
-      "articles": [
-        {
-          "category": "AI 產經",
-          "countries": [
-            "美國",
-            "中國",
-            "台灣（供應鏈關聯）"
-          ],
-          "is_highlight": true,
-          "title": "美國參議院週日無異議火速通過三項 AI 晶片出口管制法案（涵蓋晶片安全法與 AI OVERWATCH），眾院週一快速表決衝刺年底生效",
-          "direction": "NEGATIVE",
-          "score": -2,
-          "target": "美系 AI 晶片與設備商出口合規立法化、美中貿易報復風險及盟友（含台灣）先進半導體供應鏈",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "9News / AP：Senate unanimously approves AI chip export control legislation",
-              "url": "https://www.9news.com/article/news/nation-world/congress-ai-export-controls-aftermath-nvidia-investigations/507-cc948c17-23ed-46d4-a26d-13817101f55b"
-            },
-            {
-              "title": "Unite.AI / CNBC：Senate Passes AI Chip Export-Control Package, Sending It to House",
-              "url": "https://www.unite.ai/senate-passes-ai-chip-export-control-package-sending-it-to-house/"
-            },
-            {
-              "title": "The Hindu：US Senate passes chip export restrictions in wake of Nvidia scandal",
-              "url": "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece"
-            }
-          ]
-        },
-        {
-          "category": "AI 產經",
-          "countries": [
-            "美國",
-            "台灣（供應鏈關聯）"
-          ],
-          "is_highlight": true,
-          "title": "Anthropic 市值在 12/21 納入那斯達克 100 前夕突破 2 兆美元（CoreWeave 遭剔除）；擬封鎖下代 Opus 助研 LLM 引發輝達與馬斯克反彈",
-          "direction": "POSITIVE",
-          "score": 1,
-          "target": "AI 模型巨頭資本市場定價權、那指 100 被動資金流向及前沿模型商業護城河爭議",
-          "date_note": "事件／發布：2026/12/20（12/21 美股盤前正式生效） · 24 小時主區間",
-          "sources": [
-            {
-              "title": "The Next Web：Anthropic tops $2tn on the eve of its Nasdaq 100 entry",
-              "url": "https://thenextweb.com/news/anthropic-2-trillion-market-cap-nasdaq-100-daniela-amodei-richest-self-made-woman"
-            },
-            {
-              "title": "Times of Startup India：Anthropic Joins Nasdaq-100 Dec 21 as CoreWeave Exits",
-              "url": "https://www.timesofstartupindia.com/post/anthropic-nasdaq-100-inclusion-ant-joins-index-december-21-coreweave-exits"
-            },
-            {
-              "title": "AI Weekly：Anthropic to Block Next Opus From LLM Pretraining Research",
-              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20"
-            }
-          ]
-        },
-        {
-          "category": "AI 產經",
-          "countries": [
-            "美國",
-            "台灣（供應鏈關聯）"
-          ],
-          "is_highlight": false,
-          "title": "輝達要求新興 AI 雲端商（Neoclouds）審查「客戶的客戶」並通報出口違規，層層轉嫁美國晶片合規責任",
-          "direction": "NEGATIVE",
-          "score": -1,
-          "target": "全球二線 AI 雲端商（Neoclouds）營運與法遵成本、海外 GPU 算力租賃周轉率",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "AI Weekly / CNBC：Nvidia Tells Neoclouds to Vet Chip Users, Report Violations",
-              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20"
-            }
-          ]
-        },
-        {
-          "category": "AI 產經",
-          "countries": [
-            "美國"
-          ],
-          "is_highlight": false,
-          "title": "Google 開源 MCP 程式碼圖譜工具 SpannerCG 稱可省五成代理 Token；OpenAI 揭露 Codex 代理研究設計決策八個月暴增 16 倍",
-          "direction": "POSITIVE",
-          "score": 1,
-          "target": "企業 AI 程式代理推論經濟性、軟體開發自動化滲透率與長期 AI 研發加速飛輪",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "AI Weekly：Google open-sources SpannerCG \u0026 OpenAI Codex research decisions up 16x",
-              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20"
-            }
-          ]
-        },
-        {
-          "category": "AI 產經",
-          "countries": [
-            "巴西",
-            "美國（跨國雲端投資關聯）"
-          ],
-          "is_highlight": false,
-          "title": "亞馬遜流域水資源危機考驗巴西 AI 資料中心擴張，水電瓶頸成拉美算力基地新隱憂",
-          "direction": "NEGATIVE",
-          "score": -1,
-          "target": "拉美新興 AI 資料中心建置進度、水電基礎設施限制與無水／閉迴路液冷散熱技術需求",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "The Gazette / AP：Water crisis in the Amazon tests Brazil as data centers expand",
-              "url": "https://gazette.com/2026/12/20/water-crisis-in-the-amazon-tests-brazil-as-data-centers-expand/"
-            }
-          ]
-        },
-        {
-          "category": "國際政治",
-          "countries": [
-            "美國",
-            "伊朗／伊拉克（波斯灣能源通道關聯）"
-          ],
-          "is_highlight": true,
-          "title": "美油週線漲約 5% 站上 81 美元、布蘭特逼近 89 美元；伊朗國會確認新油長、德黑蘭近郊驚傳科技專家遭汽車炸彈暗殺",
-          "direction": "NEGATIVE",
-          "score": -2,
-          "target": "布蘭特 90 美元關卡突破風險、全球通膨二次升溫壓力與各國央行 2027 利率預期",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "Arab News：Iranian lawmakers confirm Oil Minister Hamid Bovard (Dec 20, 2026)",
-              "url": "https://www.arabnews.com/middle-east/iranian-lawmakers-approve-new-oil-minister-3017143"
-            },
-            {
-              "title": "Times of Israel：Iranian 'technological specialist' killed in targeted car blast near Tehran",
-              "url": "https://www.timesofisrael.com/iranian-technological-specialist-killed-in-allegedly-targeted-car-blast-near-tehran/"
-            },
-            {
-              "title": "gCaptain / Reuters：Two Oil Tankers Struck By Drone At Iraq's Basra Ports",
-              "url": "https://gcaptain.com/two-oil-tankers-struck-by-drone-at-iraqs-basra-ports/"
-            }
-          ]
-        },
-        {
-          "category": "國際政治",
-          "countries": [
-            "美國",
-            "以色列／黎巴嫩（中東安全關聯）"
-          ],
-          "is_highlight": false,
-          "title": "中東雙重內政動盪：貝魯特真主黨大規模反政府集會爆槍擊致 2 死；以色列特拉維夫抗議演變暴力、納坦雅胡號召推翻新政府",
-          "direction": "NEGATIVE",
-          "score": -1,
-          "target": "以黎邊境停火穩定度、以色列新政府對美外交談判籌碼及中東地緣風險溢價",
-          "date_note": "事件／發布：2026/12/20 · 24 小時主區間",
-          "sources": [
-            {
-              "title": "Times of Israel / AP：2 killed after mass Beirut rally as Hezbollah chief warns protest has no limits",
-              "url": "https://www.timesofisrael.com/at-mass-beirut-rally-hezbollah-chief-says-protest-against-government-has-no-limits/"
-            },
-            {
-              "title": "CityNews / AP：Israel's prime minister condemns Tel Aviv protest that turned violent",
-              "url": "https://winnipeg.citynews.ca/2026/12/20/israels-prime-minister-condemns-tel-aviv-protest-that-turned-violent/"
-            },
-            {
-              "title": "Arab News：Israeli drone strikes kill 3 in Gaza (Dec 20, 2026)",
-              "url": "https://www.arabnews.com/middle-east/israeli-drone-strikes-kill-3-in-gaza-civil-defense-hospital-3017200"
-            }
-          ]
-        },
-        {
-          "category": "國際政治",
-          "countries": [
-            "俄羅斯",
-            "義大利（梵蒂岡關聯）",
-            "烏克蘭（衝突關聯）"
-          ],
-          "is_highlight": false,
-          "title": "教宗良十四世公開讚許俄烏聖誕節日停火倡議，為 12/24 首段節日停火檢核點釋出溫和外交訊號",
-          "direction": "NEUTRAL",
-          "score": 0,
-          "target": "12/24 俄烏聖誕節日停火落實機率與歐洲冬季能源／地緣安全情緒",
-          "date_note": "事件／發布：2026/12/20（距 12/24 節日停火檢核點倒數 4 天） · 24 小時主區間",
-          "sources": [
-            {
-              "title": "TPR / NPR / AP：Pope welcomes Christmas initiatives of ceasefire in Ukraine",
-              "url": "https://www.tpr.org/religion/2026-12-20/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine"
-            }
-          ]
-        }
-      ],
-      "tracking": [
-        {
-          "title": "美國國會火速立法封堵 AI 晶片輸中（參院 12/20 一致通過→眾院 12/21 快速表決）",
-          "summary": "美國國會火速立法封堵 AI 晶片輸中（參院 12/20 一致通過→眾院 12/21 快速表決）｜12/17 盧特尼克預告推入中變磚新規；12/19 BIS 遠端算力豁免屆滿；12/20 NDAA 失利後參院改以一致同意通過三項 AI 晶片管制法案，輝達同步要求 Neoclouds 嚴查下游客戶。 美東 12/21 眾院三分之二快速通道表決將決定法案能否於年底前成法，為本週半導體族群最大政策變數。",
-          "sources": [
-            {
-              "title": "9News / AP 12/20",
-              "url": "https://www.9news.com/article/news/nation-world/congress-ai-export-controls-aftermath-nvidia-investigations/507-cc948c17-23ed-46d4-a26d-13817101f55b"
-            }
-          ]
-        },
-        {
-          "title": "Anthropic 破 2 兆美元入主那斯達克 100（12/21 美股盤前正式生效）",
-          "summary": "Anthropic 破 2 兆美元入主那斯達克 100（12/21 美股盤前正式生效）｜12/15 挺過 3.03 億股閉鎖期解禁；12/18 摩根士丹利宣布全面導入 Claude；12/20 市值突破 2 兆美元，12/21 正式納入那指 100（取代 CoreWeave 等五檔）。 明日（12/22）watch-20261217-05 到期檢核首日被動資金換手表現，並觀察其封鎖下代 Opus 預訓練研究引發的生態爭議。",
-          "sources": [
-            {
-              "title": "The Next Web 12/20",
-              "url": "https://thenextweb.com/news/anthropic-2-trillion-market-cap-nasdaq-100-daniela-amodei-richest-self-made-woman"
-            }
-          ]
-        },
-        {
-          "title": "波斯灣油價逼近 90 美元與中東內政動盪（油價週漲 5%＋德黑蘭爆炸＋貝魯特／特拉維夫暴力抗議）",
-          "summary": "波斯灣油價逼近 90 美元與中東內政動盪（油價週漲 5%＋德黑蘭爆炸＋貝魯特／特拉維夫暴力抗議）｜12/16–17 波斯灣油輪連環遇襲；12/20 美油收近 81 美元、布蘭特近 89 美元，伊朗確認新油長但德黑蘭近郊驚傳科技專家車爆身亡，貝魯特與特拉維夫同步爆發暴力抗議。 中東戰事與內政雙重不穩壓縮外交降溫空間，本週密切關注布蘭特 90 美元攻防與 12/24 檢核點。",
-          "sources": [
-            {
-              "title": "Times of Israel 12/20",
-              "url": "https://www.timesofisrael.com/iranian-technological-specialist-killed-in-allegedly-targeted-car-blast-near-tehran/"
-            }
-          ]
-        }
-      ],
-      "audit_notes": [
-        "本期以台北時間 2026/12/21 06:00（UTC+8，週一盤前）為查核截止基準；實收 8 則（AI 產經 5 則、國際政治 3 則），全數落於過去 24 小時主區間（12/20 06:00–12/21 06:00），嚴守不湊數原則；三大焦點不重複計數。",
-        "IMF 範圍依據 2026 年 10 月《世界經濟展望》（WEO October 2026）當年度美元名目 GDP 前十大個別經濟體（美、中、德、日、英、印、法、俄、義、巴）。跨國事件均具明確直接關聯（波斯灣油輪與德黑蘭爆炸推升布蘭特逼近 89 美元、牽動全球通膨與美伊緊張；以黎動盪牽動美以月底峰會；教宗談話牽動 12/24 俄烏停火檢核）。",
-        "五大指數收盤核對：週一台北時間 06:00 台美股尚未開盤，全面採用最近完整交易日（2026/12/18 週五）收盤——台股 38,437.38（+170.15／+0.44%）、標普 500 7,301.33（+104.73／+1.46%）、那斯達克綜合 24,888.18（+468.00／+1.92%）、道瓊工業 49,574.63（+600.84／+1.23%）、費城半導體 10,194.40（+14.40／+0.14%），五大指數全數完整無缺漏。",
-        "到期觀察項檢核：今日（2026/12/21）無到期觀察項；明日（12/22）將到期檢核兩項高優先觀察項——(1) watch-20261217-05：Anthropic 12/21 納入那指 100 首日表現；(2) 本期新增 watch-20261221-01：美國眾議院 12/21 快速表決參院 AI 晶片出口管制包裹結果。",
-        "量表與證據獨立原則：本期 8 則皆具美聯社、路透、CNBC、彭博、The Hindu 與 Times of Israel 等可靠來源交叉查核，無須列為 UNCERTAIN／N/A；美參院一致通過對中 AI 晶片管制法案列 −2、伊朗油輪戰事與德黑蘭爆炸推升油價逼近 89 美元列 −2。首頁統計僅反映當期事件結構，非市場多空預測模型。",
-        "三層滾動封存（AI-ROLLOVER-CONTRACT v3.1）：已先於 GitHub Repo 執行 git pull 並讀取 12/20 版 index.html，將 12/20 轉入 archives[0]（full 完整封存），將原 12/19 full 降階為 digest，並將最舊之 12/13 移出內文存檔（保留於 archive_index 索引列），現行維持 1 full + 6 digest 滿載結構，近七日分布滾動至 12/15–12/21。"
-      ]
     }
   ],
   "archive_index": {
-    "title": "日期索引與原始連結｜2026/11/25–12/28",
+    "title": "日期索引與原始連結｜2026/11/25–12/29",
     "note": "日期採台北時間。「有執行紀錄」表示任務顯示完成，逐則全文尚未取得。",
     "rows": [
       {
@@ -4300,7 +4302,7 @@ footer {
       {
         "date": "12/21",
         "runs": "1",
-        "content": "06:00 v3.1 PWA 版摘要封存（AI 5 則、政治 3 則）"
+        "content": "12/21 原刊全文已移入索引與原始連結"
       },
       {
         "date": "12/22",
@@ -4330,10 +4332,15 @@ footer {
       {
         "date": "12/27",
         "runs": "1",
-        "content": "06:00 v3.2 溫潤紙感 PWA 版完整封存（AI 4 則、政治 3 則）"
+        "content": "06:00 v3.2 溫潤紙感 PWA 版摘要封存（AI 4 則、政治 3 則）"
       },
       {
         "date": "12/28",
+        "runs": "1",
+        "content": "06:00 v3.2 溫潤紙感 PWA 版完整封存（AI 4 則、政治 4 則）"
+      },
+      {
+        "date": "12/29",
         "runs": "1",
         "content": "06:00 v3.2 溫潤紙感 PWA 單檔資料驅動版（AI 4 則、政治 4 則，當期主檔）"
       }
